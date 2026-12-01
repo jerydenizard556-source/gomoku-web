@@ -4846,18 +4846,36 @@ function refreshMrjPlayerProfile() {
         const node = document.getElementById(id);
         if (node) node.textContent = value;
     });
-    const player = leaderboardPlayers.find(p => String(p.player_id) === String(currentPlayerId));
+    const playerIndex = leaderboardPlayers.findIndex(p => String(p.player_id) === String(currentPlayerId));
+    const player = playerIndex >= 0 ? leaderboardPlayers[playerIndex] : null;
+    const wins = player ? Number(player.wins || 0) : 0;
+    const matches = player ? Number(player.matches_played || 0) : 0;
+    const level = player ? Math.max(1, Math.min(50, Number(player.level || 1))) : 1;
+    const rankName = playerIndex === 0 ? "CHANPYON MR_JERY" : playerIndex >= 1 && playerIndex <= 3 ? "ELIT TOP 3" : playerIndex >= 0 && playerIndex <= 10 ? "TOP 10 JWÈ" : "JWÈ MR_JERY";
     const stats = {
-        profileWins: player ? Number(player.wins || 0).toLocaleString() : "—",
+        profileWins: player ? wins.toLocaleString() : "—",
         profileLosses: player ? Number(player.losses || 0).toLocaleString() : "—",
-        profileMatches: player ? Number(player.matches_played || 0).toLocaleString() : "—",
+        profileMatches: player ? matches.toLocaleString() : "—",
         profileWinRate: player ? Number(player.win_rate || 0).toFixed(1) + "%" : "—",
-        profileLevel: player ? String(Number(player.level || 1)) : "1"
+        profileLevel: String(level),
+        profilePoints: player ? Number(player.points || 0).toLocaleString() : "—",
+        profileRank: rankName
     };
     Object.entries(stats).forEach(([id, value]) => {
         const node = document.getElementById(id);
         if (node) node.textContent = value;
     });
+    const levelNote = document.getElementById("profileLevelNote");
+    if (levelNote) levelNote.textContent = player ? (playerIndex >= 0 ? "Klasman #" + (playerIndex + 1) : "Nivo aktyèl") : "Done nivo yo poko disponib";
+    const badges = [];
+    badges.push({icon:"♟",title:"Jwè MR_JERY",detail:"Kont jwè sou platfòm nan",unlocked:true});
+    if (matches >= 1) badges.push({icon:"🎮",title:"Premye match",detail:"Ou deja jwe omwen yon match",unlocked:true});
+    if (wins >= 1) badges.push({icon:"🏆",title:"Premye viktwa",detail:"Ou genyen premye match ou",unlocked:true});
+    if (wins >= 10) badges.push({icon:"🔥",title:"10 viktwa",detail:"Ou rive jwenn 10 viktwa",unlocked:true});
+    if (wins >= 50) badges.push({icon:"👑",title:"50 viktwa",detail:"Ou rive jwenn 50 viktwa",unlocked:true});
+    if (playerIndex >= 0 && playerIndex < 10) badges.push({icon:"⭐",title:"Top 10",detail:"Ou nan 10 premye jwè klasman an",unlocked:true});
+    const badgeList = document.getElementById("profileBadgesList");
+    if (badgeList) badgeList.innerHTML = badges.map(b => '<div class="mrjp-badge-item"><span>' + b.icon + '</span><div><strong>' + b.title + '</strong><small>' + b.detail + '</small></div><b class="mrjp-badge-unlocked">DEBLOKE</b></div>').join("");
     const avatar = document.getElementById("profileAvatar");
     if (avatar) {
         avatar.replaceChildren();
