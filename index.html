@@ -2034,6 +2034,24 @@ td, th { overflow-wrap: anywhere; }
 @media(max-width:430px){#onlineGameScreen .mrj-camera-tile-controls{gap:4px;padding:5px 1px 2px}#onlineGameScreen .mrj-camera-control{min-height:29px;padding:5px 6px;font-size:10px}#onlineGameScreen .mrj-camera-volume{width:54px}}
 </style>
     <link rel="stylesheet" href="/games.css">
+
+<style id="mrj-profile-avatar-upload-css">
+#profileScreen .mrjp-avatar{overflow:hidden;position:relative}
+#profileScreen .mrjp-avatar img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
+#profileScreen .mrjp-avatar-upload{position:absolute;right:7px;bottom:22px;z-index:4;width:38px;height:38px;border-radius:50%;border:2px solid #9bd8ff;background:#0d3768;color:white;font-size:18px;cursor:pointer;box-shadow:0 4px 14px #0008}
+.mrjp-avatar-modal[hidden]{display:none!important}
+.mrjp-avatar-modal{position:fixed;inset:0;z-index:10050;background:rgba(2,8,22,.82);display:grid;place-items:center;padding:18px}
+.mrjp-avatar-dialog{width:min(430px,100%);background:#0b1b35;border:1px solid #267bc0;border-radius:20px;padding:22px;color:#eef7ff;box-shadow:0 20px 70px #0009}
+.mrjp-avatar-dialog h2{margin:0 0 8px;font-size:21px}.mrjp-avatar-dialog p{color:#a9c4df;font-size:13px}
+.mrjp-avatar-preview-wrap{width:190px;height:190px;border-radius:50%;overflow:hidden;margin:18px auto;border:4px solid #43aaff;background:#102d50}
+.mrjp-avatar-preview-wrap img{width:100%;height:100%;object-fit:cover}
+.mrjp-avatar-dialog label{display:block;font-size:13px;margin:12px 0 5px}
+.mrjp-avatar-dialog input[type=range]{width:100%}
+.mrjp-avatar-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.mrjp-avatar-actions button{flex:1;min-width:85px;border:1px solid #357eb9;border-radius:10px;padding:11px 9px;background:#14365d;color:white;font-weight:700;cursor:pointer}
+.mrjp-avatar-actions #profileAvatarSave{background:#087bd0;border-color:#35a9ff}
+.online-player-avatar{width:27px;height:27px;border-radius:50%;object-fit:cover;vertical-align:middle;border:2px solid #70bfff;margin:0 3px}
+</style>
 </head>
 
 <body>
@@ -2367,7 +2385,7 @@ td, th { overflow-wrap: anywhere; }
     </header>
 
     <section class="mrjp-hero" id="profileOverview">
-      <div class="mrjp-avatar-wrap"><div class="mrjp-crown">♛</div><div class="mrjp-avatar" id="profileAvatar">♟</div><span class="mrjp-avatar-ring"></span><span class="mrjp-rank-ribbon" id="profileRank">JWÈ MR_JERY</span></div>
+      <div class="mrjp-avatar-wrap"><div class="mrjp-crown">♛</div><div class="mrjp-avatar" id="profileAvatar">♟</div><button type="button" class="mrjp-avatar-upload" id="profileAvatarUploadBtn" aria-label="Chanje foto pwofil">📷</button><input type="file" id="profileAvatarFileInput" accept="image/jpeg,image/png,image/webp" hidden><span class="mrjp-avatar-ring"></span><span class="mrjp-rank-ribbon" id="profileRank">JWÈ MR_JERY</span></div>
       <div class="mrjp-identity">
         <span class="mrjp-eyebrow">PWOFIL JWÈ</span>
         <h1 id="profileUsername">---</h1>
@@ -2419,7 +2437,17 @@ td, th { overflow-wrap: anywhere; }
   </div>
 </section>
 
-
+<div class="mrjp-avatar-modal" id="profileAvatarModal" hidden>
+  <div class="mrjp-avatar-dialog" role="dialog" aria-modal="true" aria-labelledby="profileAvatarModalTitle">
+    <h2 id="profileAvatarModalTitle">Chwazi foto pwofil ou</h2>
+    <p>Ajiste zoom lan, epi sove foto a sou kont MR_JERY ou.</p>
+    <div class="mrjp-avatar-preview-wrap"><img id="profileAvatarPreview" alt="Aperçu foto pwofil"></div>
+    <label for="profileAvatarZoom">Zoom foto</label>
+    <input id="profileAvatarZoom" type="range" min="1" max="2.5" step="0.05" value="1">
+    <p id="profileAvatarUploadStatus" role="status" aria-live="polite"></p>
+    <div class="mrjp-avatar-actions"><button type="button" id="profileAvatarCancel">Anile</button><button type="button" id="profileAvatarRemove">Retire foto</button><button type="button" id="profileAvatarSave">Sove foto</button></div>
+  </div>
+</div>
 
 <!-- PARAMÈTRES -->
 <section id="settingsScreen" class="screen">
@@ -2946,12 +2974,12 @@ td, th { overflow-wrap: anywhere; }
         <div class="score-board">
 
             <div class="score-player">
-                ⚫ <span id="onlineBlackName">Joueur 1</span> :
+                ⚫ <img class="online-player-avatar" id="onlineBlackAvatar" alt="" hidden> <span id="onlineBlackName">Joueur 1</span> :
                 <span id="onlineBlackScore">0</span>
             </div>
 
             <div class="score-player">
-                🔴 <span id="onlineRedName">Joueur 2</span> :
+                🔴 <img class="online-player-avatar" id="onlineRedAvatar" alt="" hidden> <span id="onlineRedName">Joueur 2</span> :
                 <span id="onlineRedScore">0</span>
             </div>
 
@@ -3110,6 +3138,7 @@ const START_TIME = 10 * 60;
 let currentPlayerId = null;
 let currentUsername = null;
 let currentEmail = null;
+let currentAvatarUrl = null;
 let accountToken = null;
 let accountConnected = false;
 let accountRequestInProgress = false;
@@ -4830,7 +4859,11 @@ function refreshMrjPlayerProfile() {
         if (node) node.textContent = value;
     });
     const avatar = document.getElementById("profileAvatar");
-    if (avatar) avatar.textContent = (username && username !== "---" ? username.trim().charAt(0).toUpperCase() : "♟");
+    if (avatar) {
+        avatar.replaceChildren();
+        if (currentAvatarUrl) { const image=document.createElement("img"); image.src=currentAvatarUrl; image.alt="Foto pwofil "+username; avatar.appendChild(image); }
+        else avatar.textContent = (username && username !== "---" ? username.trim().charAt(0).toUpperCase() : "♟");
+    }
     const achievementTitle = document.getElementById("profileAchievementTitle");
     const achievementText = document.getElementById("profileAchievementText");
     if (player && Number(player.wins || 0) > 0) {
@@ -4843,6 +4876,35 @@ function refreshMrjPlayerProfile() {
     const status = document.getElementById("profileDataStatus");
     if (status) status.textContent = player ? "Estatistik mete ajou · " + (leaderboardPeriod === "all" ? "Tout tan" : "Peryòd klasman an") : "Estatistik yo ap tann done klasman ofisyèl yo.";
 }
+
+let mrjPendingAvatarImage=null;
+function closeMrjAvatarEditor(){const modal=document.getElementById("profileAvatarModal");if(modal)modal.hidden=true;mrjPendingAvatarImage=null;}
+document.getElementById("profileAvatarUploadBtn")?.addEventListener("click",()=>{if(!accountConnected){showAccountMessage("Konekte pou mete foto pwofil ou.",false);return;}document.getElementById("profileAvatarFileInput")?.click();});
+document.getElementById("profileAvatarFileInput")?.addEventListener("change",event=>{
+  const file=event.target.files&&event.target.files[0];event.target.value="";if(!file)return;
+  if(!/^image\/(jpeg|png|webp)$/i.test(file.type)||file.size>5*1024*1024){const s=document.getElementById("profileAvatarUploadStatus");if(s)s.textContent="Chwazi yon foto JPG, PNG oswa WEBP ki pi piti pase 5 MB.";document.getElementById("profileAvatarModal").hidden=false;return;}
+  const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{mrjPendingAvatarImage=img;document.getElementById("profileAvatarPreview").src=reader.result;document.getElementById("profileAvatarZoom").value="1";document.getElementById("profileAvatarPreview").style.transform="scale(1)";document.getElementById("profileAvatarUploadStatus").textContent="Ou ka ajiste zoom lan anvan ou sove.";document.getElementById("profileAvatarModal").hidden=false;};img.onerror=()=>alert("Foto sa a pa ka louvri.");img.src=reader.result;};reader.readAsDataURL(file);
+});
+document.getElementById("profileAvatarZoom")?.addEventListener("input",event=>{const preview=document.getElementById("profileAvatarPreview");if(preview)preview.style.transform="scale("+event.target.value+")";});
+document.getElementById("profileAvatarCancel")?.addEventListener("click",closeMrjAvatarEditor);
+document.getElementById("profileAvatarSave")?.addEventListener("click",()=>{
+  if(!mrjPendingAvatarImage)return;
+  if(!socket||socket.readyState!==WebSocket.OPEN){document.getElementById("profileAvatarUploadStatus").textContent="Sèvè a pa konekte. Eseye ankò.";return;}
+  const img=mrjPendingAvatarImage,side=Math.min(img.naturalWidth,img.naturalHeight)/Number(document.getElementById("profileAvatarZoom").value||1);
+  const sx=(img.naturalWidth-side)/2,sy=(img.naturalHeight-side)/2,canvas=document.createElement("canvas");canvas.width=512;canvas.height=512;
+  canvas.getContext("2d").drawImage(img,sx,sy,side,side,0,0,512,512);
+  const data=canvas.toDataURL("image/jpeg",0.82);
+  if(data.length>950000){document.getElementById("profileAvatarUploadStatus").textContent="Foto a twò gwo. Chwazi yon lòt foto.";return;}
+  document.getElementById("profileAvatarUploadStatus").textContent="Ap sove foto a...";
+  socket.send(JSON.stringify({type:"update_avatar",image:data}));
+});
+document.getElementById("profileAvatarRemove")?.addEventListener("click",()=>{
+  if(!currentAvatarUrl){document.getElementById("profileAvatarUploadStatus").textContent="Ou poko mete foto.";return;}
+  if(!socket||socket.readyState!==WebSocket.OPEN){document.getElementById("profileAvatarUploadStatus").textContent="Sèvè a pa konekte.";return;}
+  document.getElementById("profileAvatarUploadStatus").textContent="Ap retire foto a...";
+  socket.send(JSON.stringify({type:"update_avatar",remove:true}));
+});
+
 document.getElementById("profileBtn").addEventListener("click", function() {
     refreshMrjPlayerProfile();
     showScreen("profileScreen");
@@ -5627,6 +5689,7 @@ function connectServer(callback) {
                         currentPlayerId = data.player_id || null;
                         currentUsername = data.username || null;
                         currentEmail = data.email || null;
+                        currentAvatarUrl = data.avatar_url || null;
                         accountToken = data.account_token || null;
                         accountConnected = true;
                         try { if(accountToken) localStorage.setItem("mrjery_account_token", accountToken); } catch(e) {}
@@ -5663,6 +5726,7 @@ function connectServer(callback) {
                         currentPlayerId = data.player_id || null;
                         currentUsername = data.username || null;
                         currentEmail = data.email || null;
+                        currentAvatarUrl = data.avatar_url || null;
                         accountToken = data.account_token || null;
                         accountConnected = true;
                         try { if(accountToken) localStorage.setItem("mrjery_account_token", accountToken); } catch(e) {}
@@ -5686,6 +5750,12 @@ function connectServer(callback) {
                     return;
                 }
 
+                if (data.type === "update_avatar_result") {
+                    const status=document.getElementById("profileAvatarUploadStatus");
+                    if(status) status.textContent=data.message || (data.success ? "Foto sove." : "Upload la pa reyisi.");
+                    if(data.success){currentAvatarUrl=data.avatar_url||null;refreshMrjPlayerProfile();updateOnlineScoreDisplay();const footer=document.getElementById("profileDataStatus");if(footer)footer.textContent=data.message||"Foto pwofil mete ajou.";const modal=document.getElementById("profileAvatarModal");if(modal)modal.hidden=true;mrjPendingAvatarImage=null;}
+                    return;
+                }
                 if (data.type === "restore_session_result") {
                     restoringAccountSession = false;
                     if (restoreSessionTimeout) { clearTimeout(restoreSessionTimeout); restoreSessionTimeout = null; }
@@ -5693,6 +5763,7 @@ function connectServer(callback) {
                         currentPlayerId = data.player_id || null;
                         currentUsername = data.username || null;
                         currentEmail = data.email || null;
+                        currentAvatarUrl = data.avatar_url || null;
                         try { accountToken = data.account_token || localStorage.getItem("mrjery_account_token") || null; } catch(e) { accountToken = data.account_token || accountToken || null; }
                         accountConnected = Boolean(accountToken || currentPlayerId || currentUsername);
                         updateAccountDisplay();
@@ -6342,13 +6413,9 @@ function updateOnlineScoreDisplay() {
     const blackName = document.getElementById("onlineBlackName");
     const redName = document.getElementById("onlineRedName");
 
-    if (blackName) {
-        blackName.textContent = p1.username || p1.name || "Joueur 1";
-    }
-
-    if (redName) {
-        redName.textContent = p2.username || p2.name || "Joueur 2";
-    }
+    if (blackName) blackName.textContent = p1.username || p1.name || "Joueur 1";
+    if (redName) redName.textContent = p2.username || p2.name || "Joueur 2";
+    [["onlineBlackAvatar",p1.avatar_url],["onlineRedAvatar",p2.avatar_url]].forEach(([id,url])=>{const img=document.getElementById(id);if(!img)return;img.hidden=!url;if(url)img.src=url;else img.removeAttribute("src");});
 
     const blackTimerLabel = document.querySelector("#onlineBlackTimer .timer-label");
     const redTimerLabel = document.querySelector("#onlineRedTimer .timer-label");
