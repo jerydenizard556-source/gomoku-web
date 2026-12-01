@@ -2038,7 +2038,7 @@ td, th { overflow-wrap: anywhere; }
 <style id="mrj-profile-avatar-upload-css">
 #profileScreen .mrjp-avatar{overflow:hidden;position:relative}
 #profileScreen .mrjp-avatar img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
-#profileScreen .mrjp-avatar-upload{position:relative;display:block;z-index:5;width:max-content;max-width:100%;height:auto;margin:10px auto 6px;padding:8px 12px;border:2px solid #9bd8ff;border-radius:999px;background:#0d4b83;color:white;font-size:11px;font-weight:900;letter-spacing:.3px;white-space:nowrap;cursor:pointer;box-shadow:0 4px 14px #0008}#profileScreen .mrjp-avatar-upload:hover{background:#087bd0;border-color:#b8e5ff}
+#profileScreen .mrjp-avatar-upload{position:absolute;right:0;bottom:0;z-index:5;width:38px;height:38px;padding:0;border:2px solid #fff;border-radius:50%;background:#087bd0;color:#fff;font-size:17px;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 12px #0008}#profileScreen .mrjp-avatar-upload:hover{background:#1598f4}
 .mrjp-avatar-modal[hidden]{display:none!important}
 .mrjp-avatar-modal{position:fixed;inset:0;z-index:10050;background:rgba(2,8,22,.82);display:grid;place-items:center;padding:18px}
 .mrjp-avatar-dialog{width:min(430px,100%);background:#0b1b35;border:1px solid #267bc0;border-radius:20px;padding:22px;color:#eef7ff;box-shadow:0 20px 70px #0009}
@@ -2385,7 +2385,7 @@ td, th { overflow-wrap: anywhere; }
     </header>
 
     <section class="mrjp-hero" id="profileOverview">
-      <div class="mrjp-avatar-wrap"><div class="mrjp-crown">♛</div><div class="mrjp-avatar" id="profileAvatar">♟</div><button type="button" class="mrjp-avatar-upload" id="profileAvatarUploadBtn" aria-label="Chwazi avatar ou">📷 Chwazi avatar</button><input type="file" id="profileAvatarFileInput" accept="image/jpeg,image/png,image/webp" hidden><span class="mrjp-avatar-ring"></span><span class="mrjp-rank-ribbon" id="profileRank">JWÈ MR_JERY</span></div>
+      <div class="mrjp-avatar-wrap"><div class="mrjp-crown">♛</div><div class="mrjp-avatar" id="profileAvatar">♟</div><button type="button" class="mrjp-avatar-upload" id="profileAvatarUploadBtn" aria-label="Chanje foto pwofil">📷</button><input type="file" id="profileAvatarFileInput" accept="image/jpeg,image/png,image/webp" hidden><span class="mrjp-avatar-ring"></span><span class="mrjp-rank-ribbon" id="profileRank">JWÈ MR_JERY</span></div>
       <div class="mrjp-identity">
         <span class="mrjp-eyebrow">PWOFIL JWÈ</span>
         <h1 id="profileUsername">---</h1>
@@ -4897,7 +4897,9 @@ function refreshMrjPlayerProfile() {
 
 let mrjPendingAvatarImage=null;
 function closeMrjAvatarEditor(){const modal=document.getElementById("profileAvatarModal");if(modal)modal.hidden=true;mrjPendingAvatarImage=null;}
-document.getElementById("profileAvatarUploadBtn")?.addEventListener("click",()=>{if(!accountConnected){showAccountMessage("Konekte pou mete foto pwofil ou.",false);return;}document.getElementById("profileAvatarFileInput")?.click();});
+function openMrjAvatarPicker(){if(!accountConnected){showAccountMessage("Konekte pou mete foto pwofil ou.",false);return;}document.getElementById("profileAvatarFileInput")?.click();}
+document.getElementById("profileAvatarUploadBtn")?.addEventListener("click",openMrjAvatarPicker);
+document.getElementById("profileAvatar")?.addEventListener("click",openMrjAvatarPicker);
 document.getElementById("profileAvatarFileInput")?.addEventListener("change",event=>{
   const file=event.target.files&&event.target.files[0];event.target.value="";if(!file)return;
   if(!/^image\/(jpeg|png|webp)$/i.test(file.type)||file.size>5*1024*1024){const s=document.getElementById("profileAvatarUploadStatus");if(s)s.textContent="Chwazi yon foto JPG, PNG oswa WEBP ki pi piti pase 5 MB.";document.getElementById("profileAvatarModal").hidden=false;return;}
