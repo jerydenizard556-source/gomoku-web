@@ -2396,7 +2396,7 @@ td, th { overflow-wrap: anywhere; }
       <div class="mrjp-identity">
         <span class="mrjp-eyebrow">PWOFIL JWÈ</span>
         <h1 id="profileUsername">---</h1>
-        <span class="mrjp-name-level" id="profileNameLevel" aria-label="Rang ak nivo jwèt"><b class="mrjp-rank-title" id="profileNameLevelSig">DEBUTAN</b><span>NIVO <strong id="profileNameLevelNumber">1</strong></span></span>
+        <span class="mrjp-name-level" id="profileNameLevel" aria-label="Rang ak nivo jwèt"><b class="mrjp-rank-title" id="profileNameLevelSig">DEBUTAN</b><small class="mrjp-rank-code" id="profileNameRankCode" aria-label="Sig rang">DB</small><span>NIVO <strong id="profileNameLevelNumber">1</strong></span></span>
         <p id="profileAccountStatus">Kont MR_JERY</p>
         <div class="mrjp-idline">ID JWÈ <strong id="profilePlayerId">---</strong></div>
       </div>
@@ -4897,9 +4897,13 @@ function refreshMrjPlayerProfile() {
     const nameLevelSig=document.getElementById("profileNameLevelSig");
     if(nameLevelNumber) nameLevelNumber.textContent=String(level);
     const rankTiers=["DEBUTAN","APRANTI","KONBATAN","EKSPÈ","MÈT","GRAN MÈT","ELIT","CHANPYON","LEJANN","LEJANN SIPRÈM"];
+    const rankCodes=["DB","AP","KB","EX","M","GM","EL","CH","LJ","LS"];
     const safeLevel=Math.max(1,Math.min(50,Number(level)||1));
-    const rankTitle=rankTiers[Math.floor((safeLevel-1)/5)];
+    const rankIndex=Math.floor((safeLevel-1)/5);
+    const rankTitle=rankTiers[rankIndex];
     if(nameLevelSig) nameLevelSig.textContent=rankTitle;
+    const rankCodeNode=document.getElementById("profileNameRankCode");
+    if(rankCodeNode){rankCodeNode.textContent=rankCodes[rankIndex];rankCodeNode.setAttribute("aria-label","Sig "+rankTitle+" : "+rankCodes[rankIndex]);}
     const nameLevel=document.getElementById("profileNameLevel");
     if(nameLevel) nameLevel.setAttribute("aria-label",rankTitle+" — nivo "+safeLevel);
 
@@ -10027,7 +10031,7 @@ body{
 #profileScreen .mrjp-eyebrow{color:#62caff;font-size:10px;font-weight:950;letter-spacing:2.2px}
 #profileScreen .mrjp-identity h1{margin:8px 0 4px;color:#fff;font-size:clamp(28px,4vw,43px);line-height:1.1;overflow-wrap:anywhere}
 #profileScreen .mrjp-name-level{display:inline-flex;align-items:center;gap:7px;width:max-content;margin:2px 0 8px;padding:5px 10px;border:1px solid rgba(255,211,79,.55);border-radius:999px;background:linear-gradient(100deg,#163c70,#0a1c3d);color:#ffdf72;font-size:11px;font-weight:950;letter-spacing:.6px}
-#profileScreen .mrjp-name-level>b{font-size:17px;line-height:1}#profileScreen .mrjp-name-level>.mrjp-rank-title{font-size:10px;line-height:1.15;letter-spacing:.7px;color:#ffdf72;white-space:nowrap}
+#profileScreen .mrjp-name-level>b{font-size:17px;line-height:1}#profileScreen .mrjp-name-level>.mrjp-rank-title{font-size:10px;line-height:1.15;letter-spacing:.7px;color:#ffdf72;white-space:nowrap}#profileScreen .mrjp-rank-code{display:inline-grid;place-items:center;min-width:25px;height:21px;padding:0 5px;border:1px solid rgba(255,223,114,.72);border-radius:6px;background:linear-gradient(145deg,#f5d879,#9c7425);color:#111b2d;font-size:10px;font-weight:1000;letter-spacing:.5px;line-height:1;box-shadow:0 2px 7px rgba(0,0,0,.25)}
 #profileScreen .mrjp-name-level strong{color:#fff;font-size:13px}
 
 #profileScreen .mrjp-identity p{margin:0;color:#b9d0f2;font-size:14px}
