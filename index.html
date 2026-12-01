@@ -2050,6 +2050,13 @@ td, th { overflow-wrap: anywhere; }
 .mrjp-avatar-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .mrjp-avatar-actions button{flex:1;min-width:85px;border:1px solid #357eb9;border-radius:10px;padding:11px 9px;background:#14365d;color:white;font-weight:700;cursor:pointer}
 .mrjp-avatar-actions #profileAvatarSave{background:#087bd0;border-color:#35a9ff}
+.mrj-avatar-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.mrj-avatar-choice{min-width:0;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid #2d659b;border-radius:13px;background:linear-gradient(145deg,#173a64,#0c2140);color:#fff;font-size:32px;cursor:pointer}
+.mrj-avatar-choice:hover,.mrj-avatar-choice:focus{border-color:#55c4ff;background:#174b80;outline:2px solid #36aaff}
+.mrj-avatar-choice small{font-size:10px;color:#c4d9f2;font-weight:800}
+.mrj-avatar-own{width:100%;padding:12px;border:1px solid #318ddd;border-radius:11px;background:#0d3970;color:#fff;font-weight:900;cursor:pointer}
+#mrjAvatarPhotoEditor[hidden]{display:none!important}
+@media(max-width:420px){.mrj-avatar-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mrj-avatar-choice{min-height:78px;font-size:29px}}
 .online-player-avatar{width:27px;height:27px;border-radius:50%;object-fit:cover;vertical-align:middle;border:2px solid #70bfff;margin:0 3px}
 </style>
 </head>
@@ -2389,6 +2396,7 @@ td, th { overflow-wrap: anywhere; }
       <div class="mrjp-identity">
         <span class="mrjp-eyebrow">PWOFIL JWÈ</span>
         <h1 id="profileUsername">---</h1>
+        <span class="mrjp-name-level" id="profileNameLevel" aria-label="Nivo jwèt"><b id="profileNameLevelSig">♟</b><span>NIVO <strong id="profileNameLevelNumber">1</strong></span></span>
         <p id="profileAccountStatus">Kont MR_JERY</p>
         <div class="mrjp-idline">ID JWÈ <strong id="profilePlayerId">---</strong></div>
       </div>
@@ -2439,13 +2447,33 @@ td, th { overflow-wrap: anywhere; }
 
 <div class="mrjp-avatar-modal" id="profileAvatarModal" hidden>
   <div class="mrjp-avatar-dialog" role="dialog" aria-modal="true" aria-labelledby="profileAvatarModalTitle">
-    <h2 id="profileAvatarModalTitle">Chwazi foto pwofil ou</h2>
-    <p>Ajiste zoom lan, epi sove foto a sou kont MR_JERY ou.</p>
-    <div class="mrjp-avatar-preview-wrap"><img id="profileAvatarPreview" alt="Aperçu foto pwofil"></div>
-    <label for="profileAvatarZoom">Zoom foto</label>
-    <input id="profileAvatarZoom" type="range" min="1" max="2.5" step="0.05" value="1">
+    <h2 id="profileAvatarModalTitle">Chwazi avatar ou</h2>
+    <p>Chwazi youn nan avatar MR_JERY yo, oswa mete pwòp foto pa ou.</p>
+    <div id="mrjAvatarGallery" class="mrj-avatar-gallery" aria-label="Galri avatar">
+      <button type="button" class="mrj-avatar-choice" data-avatar="♟" aria-label="Echèk">♟<small>Echèk</small></button>
+      <button type="button" class="mrj-avatar-choice" data-avatar="👑" aria-label="Wa">👑<small>Wa</small></button>
+      <button type="button" class="mrj-avatar-choice" data-avatar="🦁" aria-label="Lyon">🦁<small>Lyon</small></button>
+      <button type="button" class="mrj-avatar-choice" data-avatar="🐺" aria-label="Loup">🐺<small>Loup</small></button>
+      <button type="button" class="mrj-avatar-choice" data-avatar="🦅" aria-label="Eagle">🦅<small>Eagle</small></button>
+      <button type="button" class="mrj-avatar-choice" data-avatar="🐉" aria-label="Dragon">🐉<small>Dragon</small></button>
+      <button type="button" class="mrj-avatar-choice" data-avatar="🥷" aria-label="Ninja">🥷<small>Ninja</small></button>
+      <button type="button" class="mrj-avatar-choice" data-avatar="🤖" aria-label="Robot">🤖<small>Robot</small></button>
+      <button type="button" class="mrj-avatar-choice" data-avatar="👨‍🚀" aria-label="Astronot">👨‍🚀<small>Astronot</small></button>
+      <button type="button" class="mrj-avatar-choice" data-avatar="🦊" aria-label="Rena">🦊<small>Rena</small></button>
+      <button type="button" class="mrj-avatar-choice" data-avatar="🐯" aria-label="Tig">🐯<small>Tig</small></button>
+      <button type="button" class="mrj-avatar-choice" data-avatar="⚔️" aria-label="Konbatan">⚔️<small>Konbatan</small></button>
+    </div>
+    <button type="button" id="mrjAvatarUploadOwn" class="mrj-avatar-own">📷 Mete pwòp foto pa ou</button>
+    <div id="mrjAvatarPhotoEditor" hidden>
+      <p>Ajiste zoom foto ou a, epi sove l.</p>
+      <div class="mrjp-avatar-preview-wrap"><img id="profileAvatarPreview" alt="Aperçu foto pwofil"></div>
+      <label for="profileAvatarZoom">Zoom foto</label>
+      <input id="profileAvatarZoom" type="range" min="1" max="2.5" step="0.05" value="1">
+      <button type="button" id="mrjAvatarBackToGallery" class="mrj-avatar-own">← Retounen nan avatar yo</button>
+      <div class="mrjp-avatar-actions"><button type="button" id="profileAvatarSave">Sove foto</button></div>
+    </div>
     <p id="profileAvatarUploadStatus" role="status" aria-live="polite"></p>
-    <div class="mrjp-avatar-actions"><button type="button" id="profileAvatarCancel">Anile</button><button type="button" id="profileAvatarRemove">Retire foto</button><button type="button" id="profileAvatarSave">Sove foto</button></div>
+    <div class="mrjp-avatar-actions"><button type="button" id="profileAvatarCancel">Fèmen</button><button type="button" id="profileAvatarRemove">Retire foto</button></div>
   </div>
 </div>
 
@@ -4865,6 +4893,11 @@ function refreshMrjPlayerProfile() {
         const node = document.getElementById(id);
         if (node) node.textContent = value;
     });
+    const nameLevelNumber=document.getElementById("profileNameLevelNumber");
+    const nameLevelSig=document.getElementById("profileNameLevelSig");
+    if(nameLevelNumber) nameLevelNumber.textContent=String(level);
+    if(nameLevelSig) nameLevelSig.textContent=level>=41?"👑":level>=31?"💎":level>=21?"🥇":level>=11?"🥈":"🥉";
+
     const levelNote = document.getElementById("profileLevelNote");
     if (levelNote) levelNote.textContent = player ? (playerIndex >= 0 ? "Klasman #" + (playerIndex + 1) : "Nivo aktyèl") : "Done nivo yo poko disponib";
     const badges = [];
@@ -4896,14 +4929,26 @@ function refreshMrjPlayerProfile() {
 }
 
 let mrjPendingAvatarImage=null;
-function closeMrjAvatarEditor(){const modal=document.getElementById("profileAvatarModal");if(modal)modal.hidden=true;mrjPendingAvatarImage=null;}
-function openMrjAvatarPicker(){if(!accountConnected){showAccountMessage("Konekte pou mete foto pwofil ou.",false);return;}document.getElementById("profileAvatarFileInput")?.click();}
+function closeMrjAvatarEditor(){const modal=document.getElementById("profileAvatarModal");if(modal)modal.hidden=true;mrjPendingAvatarImage=null;const editor=document.getElementById("mrjAvatarPhotoEditor");if(editor)editor.hidden=true;const gallery=document.getElementById("mrjAvatarGallery");if(gallery)gallery.hidden=false;}
+function openMrjAvatarPicker(){if(!accountConnected){showAccountMessage("Konekte pou chwazi avatar ou.",false);return;}const modal=document.getElementById("profileAvatarModal");if(modal)modal.hidden=false;const gallery=document.getElementById("mrjAvatarGallery");if(gallery)gallery.hidden=false;const editor=document.getElementById("mrjAvatarPhotoEditor");if(editor)editor.hidden=true;const status=document.getElementById("profileAvatarUploadStatus");if(status)status.textContent="";document.getElementById("profileAvatarModalTitle").textContent="Chwazi avatar ou";}
 document.getElementById("profileAvatarUploadBtn")?.addEventListener("click",openMrjAvatarPicker);
 document.getElementById("profileAvatar")?.addEventListener("click",openMrjAvatarPicker);
+document.getElementById("mrjAvatarUploadOwn")?.addEventListener("click",()=>document.getElementById("profileAvatarFileInput")?.click());
+document.getElementById("mrjAvatarBackToGallery")?.addEventListener("click",()=>{document.getElementById("mrjAvatarPhotoEditor").hidden=true;document.getElementById("mrjAvatarGallery").hidden=false;document.getElementById("profileAvatarModalTitle").textContent="Chwazi avatar ou";});
+document.querySelectorAll(".mrj-avatar-choice").forEach(button=>button.addEventListener("click",()=>{
+  if(!socket||socket.readyState!==WebSocket.OPEN){document.getElementById("profileAvatarUploadStatus").textContent="Sèvè a pa konekte. Eseye ankò.";return;}
+  const emoji=button.dataset.avatar,canvas=document.createElement("canvas");canvas.width=512;canvas.height=512;
+  const ctx=canvas.getContext("2d"),gradient=ctx.createLinearGradient(0,0,512,512);gradient.addColorStop(0,"#39a9ff");gradient.addColorStop(.52,"#164b91");gradient.addColorStop(1,"#071b43");ctx.fillStyle=gradient;ctx.fillRect(0,0,512,512);
+  ctx.beginPath();ctx.arc(256,256,224,0,Math.PI*2);ctx.strokeStyle="#f7d56b";ctx.lineWidth=16;ctx.stroke();
+  ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="250px system-ui, Apple Color Emoji, Segoe UI Emoji";ctx.fillText(emoji,256,270);
+  const data=canvas.toDataURL("image/jpeg",.88);document.getElementById("profileAvatarUploadStatus").textContent="Ap sove avatar ou...";
+  socket.send(JSON.stringify({type:"update_avatar",image:data}));
+}));
+
 document.getElementById("profileAvatarFileInput")?.addEventListener("change",event=>{
   const file=event.target.files&&event.target.files[0];event.target.value="";if(!file)return;
   if(!/^image\/(jpeg|png|webp)$/i.test(file.type)||file.size>5*1024*1024){const s=document.getElementById("profileAvatarUploadStatus");if(s)s.textContent="Chwazi yon foto JPG, PNG oswa WEBP ki pi piti pase 5 MB.";document.getElementById("profileAvatarModal").hidden=false;return;}
-  const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{mrjPendingAvatarImage=img;document.getElementById("profileAvatarPreview").src=reader.result;document.getElementById("profileAvatarZoom").value="1";document.getElementById("profileAvatarPreview").style.transform="scale(1)";document.getElementById("profileAvatarUploadStatus").textContent="Ou ka ajiste zoom lan anvan ou sove.";document.getElementById("profileAvatarModal").hidden=false;};img.onerror=()=>alert("Foto sa a pa ka louvri.");img.src=reader.result;};reader.readAsDataURL(file);
+  const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{mrjPendingAvatarImage=img;document.getElementById("profileAvatarPreview").src=reader.result;document.getElementById("profileAvatarZoom").value="1";document.getElementById("profileAvatarPreview").style.transform="scale(1)";document.getElementById("profileAvatarUploadStatus").textContent="Ou ka ajiste zoom lan anvan ou sove.";document.getElementById("mrjAvatarGallery").hidden=true;document.getElementById("mrjAvatarPhotoEditor").hidden=false;document.getElementById("profileAvatarModalTitle").textContent="Ajiste foto pa ou";document.getElementById("profileAvatarModal").hidden=false;};img.onerror=()=>alert("Foto sa a pa ka louvri.");img.src=reader.result;};reader.readAsDataURL(file);
 });
 document.getElementById("profileAvatarZoom")?.addEventListener("input",event=>{const preview=document.getElementById("profileAvatarPreview");if(preview)preview.style.transform="scale("+event.target.value+")";});
 document.getElementById("profileAvatarCancel")?.addEventListener("click",closeMrjAvatarEditor);
@@ -9947,6 +9992,10 @@ body{
 #profileScreen .mrjp-identity{min-width:0;text-align:left}
 #profileScreen .mrjp-eyebrow{color:#62caff;font-size:10px;font-weight:950;letter-spacing:2.2px}
 #profileScreen .mrjp-identity h1{margin:8px 0 4px;color:#fff;font-size:clamp(28px,4vw,43px);line-height:1.1;overflow-wrap:anywhere}
+#profileScreen .mrjp-name-level{display:inline-flex;align-items:center;gap:7px;width:max-content;margin:2px 0 8px;padding:5px 10px;border:1px solid rgba(255,211,79,.55);border-radius:999px;background:linear-gradient(100deg,#163c70,#0a1c3d);color:#ffdf72;font-size:11px;font-weight:950;letter-spacing:.6px}
+#profileScreen .mrjp-name-level>b{font-size:17px;line-height:1}
+#profileScreen .mrjp-name-level strong{color:#fff;font-size:13px}
+
 #profileScreen .mrjp-identity p{margin:0;color:#b9d0f2;font-size:14px}
 #profileScreen .mrjp-idline{margin-top:19px;padding-top:13px;border-top:1px solid rgba(127,177,244,.25);color:#a8c3e8;font-size:11px;letter-spacing:1px}
 #profileScreen .mrjp-idline strong{margin-left:8px;color:#fff;font-size:14px;letter-spacing:0}
