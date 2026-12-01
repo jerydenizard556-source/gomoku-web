@@ -2358,44 +2358,65 @@ td, th { overflow-wrap: anywhere; }
   </div>
 </section>
 
-<!-- PROFIL JOUEUR MR_JERY -->
+<!-- MR_JERY GOMOKU — PLAYER PROFILE DASHBOARD -->
 <section id="profileScreen" class="screen mrj-profile-screen">
-  <div class="mrj-profile-heading">
-    <div><span class="mrj-profile-kicker">MR_JERY PLAYER CENTER</span><h1>Profil du joueur</h1><p>Idantite, pèfòmans ak enfòmasyon kont ou.</p></div>
-    <div class="mrj-profile-mark">♟</div>
-  </div>
-  <div class="mrj-profile-hero">
-    <div class="mrj-profile-avatar" id="profileAvatar">♟</div>
-    <div class="mrj-profile-identity">
-      <span class="mrj-profile-kicker">JWÈ MR_JERY</span>
-      <strong id="profileUsername">---</strong>
-      <span id="profileAccountStatus">Kont jwè</span>
+  <div class="mrjp-shell">
+    <header class="mrjp-topbar">
+      <div class="mrjp-brand"><span class="mrjp-brand-icon">⚫</span><span>MR_JERY <b>Gomoku</b></span></div>
+      <div class="mrjp-top-actions"><span class="mrjp-live-mark"><i></i> PLAYER CENTER</span><button type="button" class="mrjp-home" id="profileHomeTop" aria-label="Retounen nan dashboard">⌂</button></div>
+    </header>
+
+    <section class="mrjp-hero" id="profileOverview">
+      <div class="mrjp-avatar-wrap"><div class="mrjp-crown">♛</div><div class="mrjp-avatar" id="profileAvatar">♟</div><span class="mrjp-avatar-ring"></span><span class="mrjp-rank-ribbon" id="profileRank">JWÈ MR_JERY</span></div>
+      <div class="mrjp-identity">
+        <span class="mrjp-eyebrow">PWOFIL JWÈ</span>
+        <h1 id="profileUsername">---</h1>
+        <p id="profileAccountStatus">Kont MR_JERY</p>
+        <div class="mrjp-idline">ID JWÈ <strong id="profilePlayerId">---</strong></div>
+      </div>
+      <div class="mrjp-rating-card"><span class="mrjp-rating-icon">🏆</span><small>PWEN KLASMAN</small><strong id="profilePoints">—</strong><span class="mrjp-rating-caption">Klasman ofisyèl MR_JERY</span><div class="mrjp-level-row"><span>⭐ NIVO <b id="profileLevel">1</b></span><span id="profileLevelNote">Nivo aktyèl</span></div></div>
+    </section>
+
+    <section class="mrjp-stats" id="profileStatsArea" aria-label="Estatistik jwè">
+      <article class="mrjp-stat mrjp-stat-blue"><span>🎮</span><strong id="profileMatches">—</strong><small>MATCH JWE</small></article>
+      <article class="mrjp-stat mrjp-stat-green"><span>🏆</span><strong id="profileWins">—</strong><small>VIKTWA</small></article>
+      <article class="mrjp-stat mrjp-stat-red"><span>✕</span><strong id="profileLosses">—</strong><small>DEFÈT</small></article>
+      <article class="mrjp-stat mrjp-stat-purple"><span>👥</span><strong id="profileWinRate">—</strong><small>POUSANTAJ VIKTWA</small></article>
+    </section>
+
+    <section class="mrjp-panel mrjp-chart-panel">
+      <div class="mrjp-panel-head"><div><span class="mrjp-section-icon">▥</span><div><h2>Evolisyon Rating</h2><p>Swiv pwogrè pwen ou sou tan.</p></div></div><span class="mrjp-data-tag">DONE OFISYÈL</span></div>
+      <div class="mrjp-chart-empty" id="profileRatingHistory"><span class="mrjp-chart-symbol">⌁</span><strong>Istwa rating lan poko disponib</strong><small>Grafik la ap parèt lè sèvè a bay istorik rating jwè a. Nou pap mete fo done nan grafik la.</small></div>
+    </section>
+
+    <section class="mrjp-panel mrjp-matches-panel">
+      <div class="mrjp-panel-head"><div><span class="mrjp-section-icon">🏆</span><div><h2>Dènye Match yo</h2><p>Rezilta konpetisyon ou yo.</p></div></div><button type="button" class="mrjp-outline-btn" id="profileOpenRanking">Gade klasman →</button></div>
+      <div class="mrjp-match-empty" id="profileRecentMatches"><span>🕘</span><div><strong>Istwa match pèsonèl la poko disponib</strong><small>Rezilta yo ap parèt isit la lè API achiv match la disponib.</small></div></div>
+    </section>
+
+    <div class="mrjp-lower-grid">
+      <section class="mrjp-panel mrjp-account-panel">
+        <div class="mrjp-panel-head"><div><span class="mrjp-section-icon">◉</span><div><h2>Enfòmasyon Kont</h2><p>Detay kont MR_JERY ou.</p></div></div></div>
+        <div class="mrjp-info-row"><span>Non jwè</span><strong id="profileUsernameInfo">---</strong></div>
+        <div class="mrjp-info-row"><span>Imèl</span><strong id="profileEmail">---</strong></div>
+        <div class="mrjp-info-row"><span>ID jwè</span><strong id="profilePlayerIdInfo">---</strong></div>
+        <div class="mrjp-info-note">🔒 Enfòmasyon kont ou rete prive.</div>
+      </section>
+      <section class="mrjp-panel mrjp-badges-panel" id="profileBadges">
+        <div class="mrjp-panel-head"><div><span class="mrjp-section-icon">✦</span><div><h2>Badj & Reyalizasyon</h2><p>Badj ou debloke selon rezilta reyèl ou.</p></div></div></div>
+        <div id="profileBadgesList" class="mrjp-badges-list"><div class="mrjp-badge-item"><span>♟</span><div><strong>Jwè MR_JERY</strong><small>Kont kreye sou platfòm nan</small></div></div></div>
+      </section>
     </div>
-    <div class="mrj-profile-level"><small>NIVO</small><strong id="profileLevel">1</strong></div>
+
+    <nav class="mrjp-bottom-nav" aria-label="Navigasyon pwofil">
+      <button type="button" class="active" data-profile-nav="profile"><span>♟</span><small>Pwofil</small></button>
+      <button type="button" data-profile-nav="stats"><span>▥</span><small>Estatistik</small></button>
+      <button type="button" data-profile-nav="ranking"><span>🏆</span><small>Klasman</small></button>
+      <button type="button" data-profile-nav="badges"><span>✦</span><small>Badj</small></button>
+      <button type="button" data-profile-nav="settings"><span>⚙</span><small>Anviwònman</small></button>
+    </nav>
+    <div class="mrjp-footer"><span id="profileDataStatus" role="status" aria-live="polite">Done estatistik yo ap tann klasman ofisyèl la.</span><button type="button" class="mrjp-back" id="profileBack">← Retounen nan dashboard</button></div>
   </div>
-  <div class="mrj-profile-stats">
-    <div class="mrj-profile-stat"><small>VIKTWA</small><strong id="profileWins">—</strong></div>
-    <div class="mrj-profile-stat"><small>DEFÈT</small><strong id="profileLosses">—</strong></div>
-    <div class="mrj-profile-stat"><small>MATCH JWE</small><strong id="profileMatches">—</strong></div>
-    <div class="mrj-profile-stat"><small>REYISIT</small><strong id="profileWinRate">—</strong></div>
-  </div>
-  <div class="mrj-profile-columns">
-    <div class="mrj-profile-panel">
-      <div class="mrj-profile-panel-title"><span>ENFÒMASYON KONT</span><span class="mrj-profile-live-dot">● AKTIF</span></div>
-      <div class="mrj-profile-info-row"><span>Pseudo</span><strong id="profileUsernameInfo">---</strong></div>
-      <div class="mrj-profile-info-row"><span>Email</span><strong id="profileEmail">---</strong></div>
-      <div class="mrj-profile-info-row"><span>ID jwè</span><strong id="profilePlayerId">---</strong></div>
-      <p class="mrj-profile-note">Pou sekirite kont ou, enfòmasyon koneksyon yo rete pwoteje.</p>
-    </div>
-    <div class="mrj-profile-panel">
-      <div class="mrj-profile-panel-title">BADJ & REYALIZASYON</div>
-      <div class="mrj-profile-achievement"><span class="mrj-profile-achievement-icon">♟</span><div><strong>Jwè MR_JERY</strong><small>Kont kreye sou platfòm nan</small></div></div>
-      <div class="mrj-profile-achievement"><span class="mrj-profile-achievement-icon">🏆</span><div><strong id="profileAchievementTitle">Premye viktwa</strong><small id="profileAchievementText">Jwe yon match pou debloke reyalizasyon</small></div></div>
-      <div class="mrj-profile-history" id="profileHistoryStatus">Istwa match detaye a ap disponib lè sistèm achiv match pèsonèl la konekte.</div>
-    </div>
-  </div>
-  <div class="mrj-profile-footer"><span>Done estatistik yo baze sou klasman ofisyèl MR_JERY.</span><button class="back-button" id="profileBack">← Retounen nan dashboard</button></div>
-  <div id="profileDataStatus" class="mrj-profile-data-status" role="status" aria-live="polite"></div>
 </section>
 
 <!-- PARAMÈTRES -->
@@ -4784,30 +4805,30 @@ document.getElementById("accountPlayBtn").addEventListener("click", function() {
 
 function refreshMrjPlayerProfile() {
     const username = currentUsername || "---";
+    const player = leaderboardPlayers.find(p => String(p.player_id) === String(currentPlayerId));
+    const ownRank = leaderboardPlayers.findIndex(p => String(p.player_id) === String(currentPlayerId));
     const values = {
         profileUsername: username,
         profileUsernameInfo: username,
         profileEmail: currentEmail || "---",
-        profilePlayerId: currentPlayerId || "---"
+        profilePlayerId: currentPlayerId || "---",
+        profilePlayerIdInfo: currentPlayerId || "---",
+        profilePoints: player && Number.isFinite(Number(player.points)) ? Number(player.points).toLocaleString() : "—",
+        profileWins: player ? Number(player.wins || 0).toLocaleString() : "—",
+        profileLosses: player ? Number(player.losses || 0).toLocaleString() : "—",
+        profileMatches: player ? Number(player.matches_played || 0).toLocaleString() : "—",
+        profileWinRate: player ? Number(player.win_rate || 0).toFixed(1) + "%" : "—",
+        profileLevel: player ? String(Number(player.level || 1)) : "1",
+        profileRank: ownRank >= 0 ? "RANG #" + (ownRank + 1) : "JWÈ MR_JERY"
     };
     Object.entries(values).forEach(([id, value]) => {
         const node = document.getElementById(id);
         if (node) node.textContent = value;
     });
-    const player = leaderboardPlayers.find(p => String(p.player_id) === String(currentPlayerId));
-    const stats = {
-        profileWins: player ? Number(player.wins || 0).toLocaleString() : "—",
-        profileLosses: player ? Number(player.losses || 0).toLocaleString() : "—",
-        profileMatches: player ? Number(player.matches_played || 0).toLocaleString() : "—",
-        profileWinRate: player ? Number(player.win_rate || 0).toFixed(1) + "%" : "—",
-        profileLevel: player ? String(Number(player.level || 1)) : "1"
-    };
-    Object.entries(stats).forEach(([id, value]) => {
-        const node = document.getElementById(id);
-        if (node) node.textContent = value;
-    });
     const avatar = document.getElementById("profileAvatar");
     if (avatar) avatar.textContent = (username && username !== "---" ? username.trim().charAt(0).toUpperCase() : "♟");
+    const levelNote = document.getElementById("profileLevelNote");
+    if (levelNote) levelNote.textContent = player ? "Nivo verifye sou klasman" : "Done nivo poko disponib";
     const achievementTitle = document.getElementById("profileAchievementTitle");
     const achievementText = document.getElementById("profileAchievementText");
     if (player && Number(player.wins || 0) > 0) {
@@ -4817,8 +4838,18 @@ function refreshMrjPlayerProfile() {
         if (achievementTitle) achievementTitle.textContent = "Premye viktwa";
         if (achievementText) achievementText.textContent = "Jwe epi genyen yon match pou debloke l";
     }
+    const badgeList = document.getElementById("profileBadgesList");
+    if (badgeList) {
+        const wins = player ? Number(player.wins || 0) : 0;
+        const badges = [{min:0,icon:"♟",title:"Jwè MR_JERY",desc:"Kont kreye sou platfòm nan"}];
+        if (wins >= 1) badges.push({min:1,icon:"🏆",title:"Premye viktwa",desc:"Omwen 1 viktwa anrejistre"});
+        if (wins >= 10) badges.push({min:10,icon:"⚔️",title:"Konbatan",desc:"Omwen 10 viktwa anrejistre"});
+        if (wins >= 50) badges.push({min:50,icon:"👑",title:"Chanpyon",desc:"Omwen 50 viktwa anrejistre"});
+        badgeList.innerHTML = badges.map(b => '<div class="mrjp-badge-item"><span>'+b.icon+'</span><div><strong>'+b.title+'</strong><small>'+b.desc+'</small></div><b class="mrjp-badge-unlocked">DEBLOKE</b></div>').join("");
+        if (!player) badgeList.innerHTML += '<div class="mrjp-badge-hint">Badj pèfòmans yo ap parèt lè klasman an retounen done kont ou.</div>';
+    }
     const status = document.getElementById("profileDataStatus");
-    if (status) status.textContent = player ? "Estatistik mete ajou · " + (leaderboardPeriod === "all" ? "Tout tan" : "Peryòd klasman an") : "Estatistik yo ap tann done klasman ofisyèl yo.";
+    if (status) status.textContent = player ? "Estatistik mete ajou · Tout tan · Done klasman ofisyèl" : "Estatistik yo poko disponib pou kont sa a; nou pa ranplase yo ak chif envante.";
 }
 document.getElementById("profileBtn").addEventListener("click", function() {
     refreshMrjPlayerProfile();
@@ -4829,7 +4860,17 @@ document.getElementById("profileBtn").addEventListener("click", function() {
         loadPlayerLeaderboard("all");
     }
 });
-
+document.getElementById("profileHomeTop")?.addEventListener("click", showAccountMenu);
+document.getElementById("profileOpenRanking")?.addEventListener("click", openRankingScreen);
+document.querySelectorAll("[data-profile-nav]").forEach(button => button.addEventListener("click", () => {
+    document.querySelectorAll("[data-profile-nav]").forEach(item => item.classList.toggle("active", item === button));
+    const target = button.dataset.profileNav;
+    if (target === "ranking") { openRankingScreen(); return; }
+    if (target === "settings") { showScreen("settingsScreen"); return; }
+    const anchor = target === "stats" ? document.getElementById("profileStatsArea") :
+        target === "badges" ? document.getElementById("profileBadges") : document.getElementById("profileOverview");
+    anchor?.scrollIntoView({behavior:"smooth",block:"start"});
+}));
 document.getElementById("accountOnlineBtn").addEventListener("click", function() {
     onlineOpenedFromAccountMenu = true;
     document.getElementById("onlineError").textContent = "";
@@ -9790,5 +9831,114 @@ body{
   </div>
 </div>
 
+<style id="mrj-profile-esports-v2">
+#profileScreen.mrj-profile-screen{width:100%;max-width:1240px;margin:0 auto;padding:12px 14px 28px;background:transparent;border:0;box-shadow:none;color:#f5f8ff}
+#profileScreen .mrjp-shell{--p-blue:#075be8;--p-cyan:#26b9ff;--p-line:rgba(64,142,255,.42);--p-muted:#a9bfdf;max-width:1160px;margin:0 auto;padding:0 0 18px;border:1px solid rgba(35,106,230,.38);border-radius:22px;background:radial-gradient(ellipse at 80% 0,rgba(0,91,255,.22),transparent 34%),linear-gradient(145deg,#061a42,#020b20 62%,#071b43);box-shadow:0 22px 65px rgba(0,0,0,.38);overflow:hidden}
+#profileScreen .mrjp-topbar{min-height:66px;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(93,157,255,.2);background:linear-gradient(100deg,#0752cf,#071a42 58%,#030d27)}
+#profileScreen .mrjp-brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:950;letter-spacing:.3px}
+#profileScreen .mrjp-brand b{color:#ffd84a}
+#profileScreen .mrjp-brand-icon{font-size:26px;color:#ffd84a}
+#profileScreen .mrjp-top-actions{display:flex;align-items:center;gap:14px}
+#profileScreen .mrjp-live-mark{font-size:10px;font-weight:900;letter-spacing:1.8px;color:#b8d7ff}
+#profileScreen .mrjp-live-mark i{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#2fe28b;box-shadow:0 0 10px #2fe28b}
+#profileScreen .mrjp-home{width:38px;height:38px;border:1px solid #4489ee;border-radius:10px;background:#0b2b66;color:#fff;font-size:22px;cursor:pointer}
+#profileScreen .mrjp-hero{display:grid;grid-template-columns:190px minmax(0,1fr) minmax(210px,.75fr);gap:22px;align-items:center;margin:20px 20px 16px;padding:22px;border:1px solid #1767e6;border-radius:19px;background:radial-gradient(circle at 10% 50%,rgba(17,112,255,.24),transparent 32%),linear-gradient(110deg,#06183d,#07132e 62%,#0b2454);box-shadow:inset 0 1px rgba(255,255,255,.06),0 12px 30px rgba(0,0,0,.24)}
+#profileScreen .mrjp-avatar-wrap{position:relative;width:150px;margin:auto;text-align:center}
+#profileScreen .mrjp-crown{position:relative;z-index:2;margin-bottom:-8px;color:#ffdc4f;font-size:40px;text-shadow:0 0 16px rgba(255,206,41,.5)}
+#profileScreen .mrjp-avatar{width:118px;height:118px;margin:auto;display:grid;place-items:center;border:4px solid #5bbdff;border-radius:50%;background:radial-gradient(circle at 35% 25%,#a5dfff,#246aa8 65%,#092b60);color:#061b3c;font-size:54px;font-weight:950;box-shadow:0 0 0 7px rgba(35,144,255,.13),0 0 30px rgba(31,153,255,.55)}
+#profileScreen .mrjp-rank-ribbon{display:inline-block;position:relative;margin-top:-2px;padding:7px 15px;border:1px solid #ffe27b;border-radius:4px;background:linear-gradient(90deg,#ffeb8b,#d69a13);color:#17213a;font-size:11px;font-weight:1000;letter-spacing:.5px;box-shadow:0 5px 16px #0006}
+#profileScreen .mrjp-identity{min-width:0;text-align:left}
+#profileScreen .mrjp-eyebrow{color:#62caff;font-size:10px;font-weight:950;letter-spacing:2.2px}
+#profileScreen .mrjp-identity h1{margin:8px 0 4px;color:#fff;font-size:clamp(28px,4vw,43px);line-height:1.1;overflow-wrap:anywhere}
+#profileScreen .mrjp-identity p{margin:0;color:#b9d0f2;font-size:14px}
+#profileScreen .mrjp-idline{margin-top:19px;padding-top:13px;border-top:1px solid rgba(127,177,244,.25);color:#a8c3e8;font-size:11px;letter-spacing:1px}
+#profileScreen .mrjp-idline strong{margin-left:8px;color:#fff;font-size:14px;letter-spacing:0}
+#profileScreen .mrjp-rating-card{padding:17px;border:1px solid rgba(117,166,255,.4);border-radius:15px;background:linear-gradient(145deg,rgba(11,43,102,.85),rgba(4,19,53,.92));text-align:left}
+#profileScreen .mrjp-rating-icon{float:right;font-size:31px}
+#profileScreen .mrjp-rating-card>small{display:block;color:#a9c8f1;font-size:10px;font-weight:900;letter-spacing:1.4px}
+#profileScreen .mrjp-rating-card>strong{display:block;margin:5px 0;color:#fff;font-size:39px;font-weight:1000;font-variant-numeric:tabular-nums}
+#profileScreen .mrjp-rating-caption{display:block;color:#a8c0e4;font-size:11px}
+#profileScreen .mrjp-level-row{display:flex;justify-content:space-between;gap:8px;margin-top:15px;padding-top:12px;border-top:1px solid rgba(126,172,245,.2);color:#ffdf63;font-size:12px;font-weight:900}
+#profileScreen .mrjp-level-row span:last-child{color:#b6c9e5;font-size:10px;font-weight:600}
+#profileScreen .mrjp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 20px 17px}
+#profileScreen .mrjp-stat{min-width:0;min-height:116px;padding:14px 15px;border:1px solid;border-radius:15px;text-align:center;background:#071b43;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+#profileScreen .mrjp-stat>span{display:block;font-size:21px}
+#profileScreen .mrjp-stat>strong{display:block;margin:4px 0;font-size:30px;line-height:1.1;font-weight:1000;color:#fff;font-variant-numeric:tabular-nums}
+#profileScreen .mrjp-stat>small{color:#c5d7f2;font-size:10px;font-weight:900;letter-spacing:.7px}
+#profileScreen .mrjp-stat-blue{border-color:#0877ff;background:linear-gradient(145deg,#073e9b,#061d4a)}
+#profileScreen .mrjp-stat-green{border-color:#08b86b;background:linear-gradient(145deg,#075d45,#052c35)}
+#profileScreen .mrjp-stat-red{border-color:#ec3455;background:linear-gradient(145deg,#8c1737,#39152d)}
+#profileScreen .mrjp-stat-purple{border-color:#8b48ff;background:linear-gradient(145deg,#4820a3,#20114e)}
+#profileScreen .mrjp-panel{margin:0 20px 16px;padding:17px;border:1px solid var(--p-line);border-radius:16px;background:linear-gradient(145deg,#081c43,#06132e);box-shadow:0 10px 25px rgba(0,0,0,.2)}
+#profileScreen .mrjp-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+#profileScreen .mrjp-panel-head>div{display:flex;align-items:center;gap:11px;min-width:0}
+#profileScreen .mrjp-section-icon{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border-radius:11px;background:#0b3b83;color:#62d3ff;font-size:20px}
+#profileScreen .mrjp-panel h2{margin:0;color:#fff;font-size:18px;font-weight:950}
+#profileScreen .mrjp-panel-head p{margin:3px 0 0;color:#9db6d8;font-size:11px}
+#profileScreen .mrjp-data-tag{padding:6px 9px;border:1px solid rgba(43,191,255,.25);border-radius:99px;color:#85dfff;font-size:9px;font-weight:900;letter-spacing:1px}
+#profileScreen .mrjp-chart-empty{min-height:165px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;border:1px dashed rgba(90,153,233,.32);border-radius:12px;background:repeating-linear-gradient(0deg,rgba(46,108,190,.07) 0,rgba(46,108,190,.07) 1px,transparent 1px,transparent 38px),#061632;text-align:center}
+#profileScreen .mrjp-chart-symbol{color:#3ebaff;font-size:42px}
+#profileScreen .mrjp-chart-empty strong{color:#e7f2ff;font-size:14px}
+#profileScreen .mrjp-chart-empty small{max-width:520px;color:#9fb6d7;font-size:11px;line-height:1.55}
+#profileScreen .mrjp-outline-btn{padding:9px 12px;border:1px solid #287de6;border-radius:9px;background:#0b2d67;color:#e7f4ff;font-size:11px;font-weight:900;cursor:pointer}
+#profileScreen .mrjp-match-empty{display:flex;align-items:center;gap:12px;padding:15px;border:1px dashed rgba(90,153,233,.3);border-radius:12px;background:#061632}
+#profileScreen .mrjp-match-empty>span{font-size:25px}
+#profileScreen .mrjp-match-empty strong,#profileScreen .mrjp-match-empty small{display:block}
+#profileScreen .mrjp-match-empty strong{color:#eaf3ff;font-size:13px}
+#profileScreen .mrjp-match-empty small{margin-top:4px;color:#9fb6d7;font-size:11px;line-height:1.5}
+#profileScreen .mrjp-lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+#profileScreen .mrjp-info-row{display:flex;justify-content:space-between;gap:10px;padding:12px 2px;border-bottom:1px solid rgba(117,160,222,.14);font-size:12px}
+#profileScreen .mrjp-info-row span{color:#9db6d8}
+#profileScreen .mrjp-info-row strong{color:#fff;overflow-wrap:anywhere;text-align:right}
+#profileScreen .mrjp-info-note{margin-top:12px;color:#8faed7;font-size:10px}
+#profileScreen .mrjp-badges-list{display:grid;gap:8px}
+#profileScreen .mrjp-badge-item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid rgba(95,148,218,.2);border-radius:11px;background:#061632}
+#profileScreen .mrjp-badge-item>span{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:10px;background:#123a77;color:#ffe07a;font-size:18px}
+#profileScreen .mrjp-badge-item>div{min-width:0;flex:1}
+#profileScreen .mrjp-badge-item strong,#profileScreen .mrjp-badge-item small{display:block}
+#profileScreen .mrjp-badge-item strong{color:#f3f7ff;font-size:11px}
+#profileScreen .mrjp-badge-item small{margin-top:3px;color:#9fb6d7;font-size:10px}
+#profileScreen .mrjp-badge-unlocked{color:#58e6a0;font-size:8px;letter-spacing:.6px}
+#profileScreen .mrjp-badge-hint{padding:9px;color:#9fb6d7;font-size:10px;line-height:1.5}
+#profileScreen .mrjp-bottom-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:18px 20px 0;border:1px solid rgba(69,130,219,.25);border-radius:14px;background:#03102a;overflow:hidden}
+#profileScreen .mrjp-bottom-nav button{min-width:0;min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-right:1px solid rgba(69,130,219,.12);background:transparent;color:#b5c8e5;cursor:pointer}
+#profileScreen .mrjp-bottom-nav button:last-child{border-right:0}
+#profileScreen .mrjp-bottom-nav button.active{background:linear-gradient(145deg,#075be8,#123ba4);color:#fff;box-shadow:inset 0 1px rgba(255,255,255,.15)}
+#profileScreen .mrjp-bottom-nav button span{font-size:20px}
+#profileScreen .mrjp-bottom-nav button small{font-size:10px;font-weight:850}
+#profileScreen .mrjp-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 20px 0;color:#9fb6d7;font-size:10px}
+#profileScreen .mrjp-back{padding:9px 12px;border:1px solid #315d9b;border-radius:9px;background:#0c2c60;color:#e9f3ff;font-size:11px;font-weight:800;cursor:pointer}
+@media(max-width:760px){
+ #profileScreen.mrj-profile-screen{padding:6px 5px 20px}
+ #profileScreen .mrjp-shell{border-radius:16px}
+ #profileScreen .mrjp-topbar{padding:10px 13px;min-height:55px}
+ #profileScreen .mrjp-brand{font-size:16px}
+ #profileScreen .mrjp-live-mark{font-size:8px;letter-spacing:1px}
+ #profileScreen .mrjp-hero{grid-template-columns:100px minmax(0,1fr);gap:12px;margin:12px 10px;padding:14px}
+ #profileScreen .mrjp-avatar-wrap{width:96px}
+ #profileScreen .mrjp-crown{font-size:28px}
+ #profileScreen .mrjp-avatar{width:78px;height:78px;font-size:35px;border-width:3px}
+ #profileScreen .mrjp-rank-ribbon{padding:5px 7px;font-size:8px}
+ #profileScreen .mrjp-identity h1{font-size:25px}
+ #profileScreen .mrjp-identity p{font-size:11px}
+ #profileScreen .mrjp-idline{margin-top:10px;padding-top:8px;font-size:9px}
+ #profileScreen .mrjp-idline strong{font-size:11px}
+ #profileScreen .mrjp-rating-card{grid-column:1/-1;padding:12px}
+ #profileScreen .mrjp-rating-card>strong{font-size:29px}
+ #profileScreen .mrjp-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 10px 12px}
+ #profileScreen .mrjp-stat{min-height:95px;padding:10px}
+ #profileScreen .mrjp-stat>strong{font-size:25px}
+ #profileScreen .mrjp-panel{margin:0 10px 12px;padding:13px}
+ #profileScreen .mrjp-panel h2{font-size:15px}
+ #profileScreen .mrjp-lower-grid{grid-template-columns:1fr}
+ #profileScreen .mrjp-bottom-nav{margin:14px 10px 0}
+ #profileScreen .mrjp-bottom-nav button{min-height:59px;gap:2px}
+ #profileScreen .mrjp-bottom-nav button span{font-size:17px}
+ #profileScreen .mrjp-bottom-nav button small{font-size:9px}
+ #profileScreen .mrjp-footer{padding:12px 12px 0;flex-direction:column;align-items:stretch}
+ #profileScreen .mrjp-back{width:100%}
+}
+@media(max-width:380px){#profileScreen .mrjp-hero{grid-template-columns:84px minmax(0,1fr);gap:9px;padding:11px}#profileScreen .mrjp-avatar{width:70px;height:70px}#profileScreen .mrjp-identity h1{font-size:21px}}
+</style>
 </body>
 </html>
