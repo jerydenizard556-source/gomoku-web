@@ -4883,7 +4883,7 @@ document.getElementById("profileAvatarUploadBtn")?.addEventListener("click",()=>
 document.getElementById("profileAvatarFileInput")?.addEventListener("change",event=>{
   const file=event.target.files&&event.target.files[0];event.target.value="";if(!file)return;
   if(!/^image\/(jpeg|png|webp)$/i.test(file.type)||file.size>5*1024*1024){const s=document.getElementById("profileAvatarUploadStatus");if(s)s.textContent="Chwazi yon foto JPG, PNG oswa WEBP ki pi piti pase 5 MB.";document.getElementById("profileAvatarModal").hidden=false;return;}
-  const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{mrjPendingAvatarImage=img;document.getElementById("profileAvatarPreview").src=reader.result;document.getElementById("profileAvatarZoom").value="1";document.getElementById("profileAvatarUploadStatus").textContent="Ou ka ajiste zoom lan anvan ou sove.";document.getElementById("profileAvatarModal").hidden=false;};img.onerror=()=>alert("Foto sa a pa ka louvri.");img.src=reader.result;};reader.readAsDataURL(file);
+  const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{mrjPendingAvatarImage=img;document.getElementById("profileAvatarPreview").src=reader.result;document.getElementById("profileAvatarZoom").value="1";document.getElementById("profileAvatarPreview").style.transform="scale(1)";document.getElementById("profileAvatarUploadStatus").textContent="Ou ka ajiste zoom lan anvan ou sove.";document.getElementById("profileAvatarModal").hidden=false;};img.onerror=()=>alert("Foto sa a pa ka louvri.");img.src=reader.result;};reader.readAsDataURL(file);
 });
 document.getElementById("profileAvatarZoom")?.addEventListener("input",event=>{const preview=document.getElementById("profileAvatarPreview");if(preview)preview.style.transform="scale("+event.target.value+")";});
 document.getElementById("profileAvatarCancel")?.addEventListener("click",closeMrjAvatarEditor);
@@ -5753,7 +5753,7 @@ function connectServer(callback) {
                 if (data.type === "update_avatar_result") {
                     const status=document.getElementById("profileAvatarUploadStatus");
                     if(status) status.textContent=data.message || (data.success ? "Foto sove." : "Upload la pa reyisi.");
-                    if(data.success){currentAvatarUrl=data.avatar_url||null;refreshMrjPlayerProfile();updateOnlineScoreDisplay();if(data.remove){const modal=document.getElementById("profileAvatarModal");if(modal)modal.hidden=true;}}
+                    if(data.success){currentAvatarUrl=data.avatar_url||null;refreshMrjPlayerProfile();updateOnlineScoreDisplay();const footer=document.getElementById("profileDataStatus");if(footer)footer.textContent=data.message||"Foto pwofil mete ajou.";const modal=document.getElementById("profileAvatarModal");if(modal)modal.hidden=true;mrjPendingAvatarImage=null;}
                     return;
                 }
                 if (data.type === "restore_session_result") {
