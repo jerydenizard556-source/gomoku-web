@@ -2127,6 +2127,11 @@ td, th { overflow-wrap: anywhere; }
 @media(max-width:700px){#tournamentScreen .mrj-calendar-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#tournamentScreen .mrj-calendar-menu-card{min-height:132px;padding:11px}}
 @media(max-width:380px){#tournamentScreen .mrj-calendar-menu-grid{grid-template-columns:1fr}}
 </style>
+<style id="mrj-tournament-stage-back">
+#tournamentScreen .mrj-stage-back{display:flex;justify-content:flex-start;margin:0 0 13px}
+#tournamentScreen .mrj-stage-back button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:9px 15px;border:1px solid #397ee8;border-radius:11px;background:linear-gradient(135deg,#103b78,#071b3d);color:#fff;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px #0004}
+#tournamentScreen .mrj-stage-back button:hover{border-color:#ffcf3e;color:#ffdf75}
+</style>
 <style id="mrj-tournament-simple-inside">
 #tournamentScreen .tournament-list-tools{display:none!important}
 #tournamentScreen .tournament-list-meta{margin:8px 0 12px;font-size:12px;color:#a9bfdf}
@@ -2823,6 +2828,17 @@ td, th { overflow-wrap: anywhere; }
       <div><span>MR_JERY ARENA • GOMOKU COMPETITION</span><h2>KALANDRIYE TOUNWA</h2><p>Swiv match ak konpetisyon yo</p></div>
       <div class="mrj-calendar-board" aria-hidden="true">⚫ ⚪ ⚫<br>⚪ ⚫ ⚪<br>⚫ ⚪ ⚫</div>
     </section>
+    <section class="mrj-calendar-menu">
+      <div class="mrj-calendar-section-title"><h3>⚡ ESPAS JWÈ A</h3><span>Chwazi sa ou vle fè</span></div>
+      <div class="mrj-calendar-menu-grid">
+        <button type="button" class="mrj-calendar-menu-card" data-t-join="1"><span>🏆</span><b>Tounwa disponib</b><small>Chèche yon tounwa epi enskri.</small><i>Wè tounwa yo →</i></button>
+        <button type="button" class="mrj-calendar-menu-card" data-t-my="1"><span>🎯</span><b>Tounwa mwen ladan yo</b><small>Swiv enskripsyon ak pwogrè ou.</small><i>Wè patisipasyon mwen →</i></button>
+        <button type="button" class="mrj-calendar-menu-card" data-t-go="3"><span>＋</span><b>Kreye tounwa</b><small>Òganize pwòp konpetisyon ou.</small><i>Kreye kounye a →</i></button>
+        <button type="button" class="mrj-calendar-menu-card" data-t-live="1"><span>📺</span><b>Match an dirèk</b><small>Gade match k ap jwe kounye a.</small><i>Gade match yo →</i></button>
+        <button type="button" class="mrj-calendar-menu-card" data-t-feature="ranking"><span>🥇</span><b>Klasman</b><small>Wè pozisyon ak pèfòmans jwè yo.</small><i>Wè klasman an →</i></button>
+      </div>
+      <button type="button" class="mrj-calendar-organizer" data-t-created="1" hidden>⚙️ Jere tounwa mwen kreye</button>
+    </sect
     <section class="mrj-calendar-main">
       <div class="mrj-calendar-calendar">
         <div class="mrj-calendar-monthbar">
@@ -2839,21 +2855,12 @@ td, th { overflow-wrap: anywhere; }
       <div class="mrj-calendar-section-title"><h3>🏆 TOUNWA KI DISPONIB</h3><button type="button" data-t-join="1">Tout tounwa yo →</button></div>
       <div class="mrj-calendar-cards" id="mrjCalendarCards"><div class="mrj-calendar-empty">Lis tounwa yo ap chaje...</div></div>
     </section>
-    <section class="mrj-calendar-menu">
-      <div class="mrj-calendar-section-title"><h3>⚡ ESPAS JWÈ A</h3><span>Chwazi sa ou vle fè</span></div>
-      <div class="mrj-calendar-menu-grid">
-        <button type="button" class="mrj-calendar-menu-card" data-t-join="1"><span>🏆</span><b>Tounwa disponib</b><small>Chèche yon tounwa epi enskri.</small><i>Wè tounwa yo →</i></button>
-        <button type="button" class="mrj-calendar-menu-card" data-t-my="1"><span>🎯</span><b>Tounwa mwen ladan yo</b><small>Swiv enskripsyon ak pwogrè ou.</small><i>Wè patisipasyon mwen →</i></button>
-        <button type="button" class="mrj-calendar-menu-card" data-t-go="3"><span>＋</span><b>Kreye tounwa</b><small>Òganize pwòp konpetisyon ou.</small><i>Kreye kounye a →</i></button>
-        <button type="button" class="mrj-calendar-menu-card" data-t-live="1"><span>📺</span><b>Match an dirèk</b><small>Gade match k ap jwe kounye a.</small><i>Gade match yo →</i></button>
-        <button type="button" class="mrj-calendar-menu-card" data-t-feature="ranking"><span>🥇</span><b>Klasman</b><small>Wè pozisyon ak pèfòmans jwè yo.</small><i>Wè klasman an →</i></button>
-      </div>
-      <button type="button" class="mrj-calendar-organizer" data-t-created="1" hidden>⚙️ Jere tounwa mwen kreye</button>
-    </section>
+ion>
     <section class="mrj-calendar-info"><b>ℹ ENFÒMASYON ENPÒTAN</b><p>Enfòmasyon sou dat ak lè yo ap parèt lè òganizatè a fikse orè tounwa a. Nan mòd TEST, tounwa yo gratis — pa gen peman ni pri lajan.</p></section>
   </div>
 </section>
 <section class="tournament-stage" data-t-stage="7">
+<div class="mrj-stage-back"><button type="button" data-t-go="2">← Retounen nan meni tounwa</button></div>
   <div class="mrj-feature-page">
     <button type="button" class="mrj-feature-back" data-t-go="2">← Retounen nan meni tounwa</button>
     <div class="mrj-feature-title"><span id="mrjFeatureIcon">✨</span><div><small>MR_JERY ARENA</small><h2 id="mrjFeatureTitle">Fonksyon</h2><p id="mrjFeatureDescription"></p></div></div>
@@ -2861,6 +2868,7 @@ td, th { overflow-wrap: anywhere; }
   </div>
 </section>
 <section class="tournament-stage" data-t-stage="3">
+<div class="mrj-stage-back"><button type="button" data-t-go="2">← Retounen nan meni tounwa</button></div>
   <div class="tournament-create-pro">
     <div class="create-pro-heading">
       <div class="create-pro-kicker"><span>MR_JERY ARENA</span><i>•</i><span>TOURNAMENT SETUP</span></div>
@@ -2894,6 +2902,7 @@ td, th { overflow-wrap: anywhere; }
 
 </section>
   <section class="tournament-stage" data-t-stage="4" hidden>
+<div class="mrj-stage-back"><button type="button" data-t-go="3">← Retounen nan kreasyon</button></div>
     <div class="tournament-confirm-card">
       <div class="tournament-section-title"><span>02</span><div><h2>Verifye konpetisyon an</h2><p>Verifye enfòmasyon yo anvan ou kreye tournoi a.</p></div></div>
       <div id="tournamentConfirmSummary" class="tournament-confirm-summary"></div>
@@ -2904,6 +2913,7 @@ td, th { overflow-wrap: anywhere; }
     </div>
   </section>
   <section class="tournament-stage" data-t-stage="5">
+<div class="mrj-stage-back"><button type="button" data-t-go="2">← Retounen nan meni tounwa</button></div>
     <section class="tournament-list-card">
       <div class="tournament-section-title"><span>02</span><div><h2 id="tournamentListHeading">Tout tounwa</h2><p id="tournamentListDescription">Chwazi yon tounwa pou wè detay li epi antre ladan l.</p></div></div>
       <div class="tournament-list-tools">
@@ -2916,6 +2926,7 @@ td, th { overflow-wrap: anywhere; }
     </section>
   </section>
   <section class="tournament-stage" data-t-stage="6">
+<div class="mrj-stage-back"><button type="button" data-t-go="5">← Retounen nan lis tounwa yo</button></div>
   <section id="tournamentDetail" class="tournament-detail-card" style="display:none">
     <div id="tournamentDetailContent"></div>
     <div class="tournament-tabs" role="tablist">
