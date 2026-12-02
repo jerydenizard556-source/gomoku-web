@@ -2059,6 +2059,58 @@ td, th { overflow-wrap: anywhere; }
 @media(max-width:420px){.mrj-avatar-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mrj-avatar-choice{min-height:98px}.mrj-avatar-thumb{width:66px;height:66px}}
 .online-player-avatar{width:27px;height:27px;border-radius:50%;object-fit:cover;vertical-align:middle;border:2px solid #70bfff;margin:0 3px}
 </style>
+<style id="mrj-calendar-model2">
+#tournamentScreen .tournament-top{display:none!important}
+#tournamentScreen .mrj-calendar-page{width:100%;color:#f5f8ff}
+#tournamentScreen .mrj-calendar-brand{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 12px 17px;border-bottom:2px solid #087bff}
+#tournamentScreen .mrj-calendar-logo{display:flex;align-items:center;gap:8px;color:#fff;font-size:25px;font-weight:1000;font-style:italic;line-height:.9;text-shadow:0 2px 12px #1479ff}
+#tournamentScreen .mrj-calendar-logo:first-letter{font-size:34px}
+#tournamentScreen .mrj-calendar-logo b{color:#ffd43b;font-size:21px}
+#tournamentScreen .mrj-calendar-brand nav{display:flex;align-items:center;justify-content:center;gap:7px}
+#tournamentScreen .mrj-calendar-brand nav span,#tournamentScreen .mrj-calendar-brand nav b{min-width:68px;padding:9px 8px;border-radius:12px;color:#dceaff;text-align:center;font-size:21px}
+#tournamentScreen .mrj-calendar-brand nav small{display:block;font-size:10px;font-weight:850}
+#tournamentScreen .mrj-calendar-brand nav .active{background:linear-gradient(145deg,#087cff,#073eaa);box-shadow:0 0 18px #087cff;color:white}
+#tournamentScreen .mrj-calendar-back{padding:10px 14px;border:1px solid #397ee8;border-radius:11px;background:#092454;color:#fff;font-weight:850}
+#tournamentScreen .mrj-calendar-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:142px;margin:15px 0;padding:16px 24px;border:1px solid #167bff;border-radius:17px;background:radial-gradient(ellipse at 50% 50%,#1258bd 0%,#071b49 55%,#020b20 100%);box-shadow:0 0 24px #0758e866,inset 0 0 20px #0a55bb55;overflow:hidden}
+#tournamentScreen .mrj-calendar-trophy{font-size:76px;filter:drop-shadow(0 5px 12px #e6a900)}
+#tournamentScreen .mrj-calendar-hero span{color:#ffdf64;font-size:10px;font-weight:950;letter-spacing:2px}
+#tournamentScreen .mrj-calendar-hero h2{margin:5px 0;color:white;font-size:clamp(23px,4vw,42px);font-weight:1000;font-style:italic;text-shadow:0 4px 16px #000}
+#tournamentScreen .mrj-calendar-hero p{margin:0;color:#e3efff;font-size:15px;font-style:italic}
+#tournamentScreen .mrj-calendar-board{padding:13px 18px;border:1px solid #b8d9ff66;border-radius:13px;background:linear-gradient(145deg,#b7792a,#f0d18c 48%,#5c3519);color:#081b37;font-size:28px;line-height:1.25;letter-spacing:7px;transform:rotate(-5deg);box-shadow:0 9px 25px #0008}
+#tournamentScreen .mrj-calendar-main{margin-top:10px}
+#tournamentScreen .mrj-calendar-calendar{padding:12px;border:1px solid #167bff;border-radius:16px;background:linear-gradient(155deg,#071b43,#020b20);box-shadow:0 12px 30px #0006}
+#tournamentScreen .mrj-calendar-monthbar{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 auto 12px}
+#tournamentScreen .mrj-calendar-monthbar h3{margin:0;min-width:220px;text-align:center;color:#f7faff;font-size:23px}
+#tournamentScreen .mrj-calendar-monthbar button{width:48px;height:42px;border:1px solid #247fff;border-radius:12px;background:linear-gradient(145deg,#1458bd,#061c49);color:white;font-size:32px;line-height:1;cursor:pointer;box-shadow:0 4px 14px #00133d}
+#tournamentScreen .mrj-calendar-weekdays,#tournamentScreen .mrj-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+#tournamentScreen .mrj-calendar-weekdays span{padding:12px 4px;border:1px solid #2864b5;background:linear-gradient(180deg,#124ba3,#09285e);color:#f2f7ff;text-align:center;font-size:12px;font-weight:950}
+#tournamentScreen .mrj-calendar-day{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:75px;padding:9px 3px;border:1px solid #234d89;background:rgba(3,16,43,.86);color:#f4f7ff;text-align:center}
+#tournamentScreen .mrj-calendar-day.outside{color:#7186ad;background:#07132a}
+#tournamentScreen .mrj-calendar-day.today{outline:2px solid #16a4ff;outline-offset:-3px;background:#073c91}
+#tournamentScreen .mrj-calendar-day.has-event{background:linear-gradient(145deg,#1c4d8c,#071a42)}
+#tournamentScreen .mrj-calendar-day .day-number{font-size:16px;font-weight:950}
+#tournamentScreen .mrj-calendar-event{max-width:100%;padding:5px 6px;border:1px solid #f2c84d;border-radius:8px;background:linear-gradient(120deg,#72500c,#30220a);color:#ffe17a;font-size:9px;font-weight:950;line-height:1.2;overflow-wrap:anywhere}
+#tournamentScreen .mrj-calendar-legend{margin:10px 3px 0;color:#9db6df;font-size:10px}
+#tournamentScreen .mrj-calendar-legend i{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:#ffd43b}
+#tournamentScreen .mrj-calendar-upcoming{margin-top:18px;padding:14px;border:1px solid #0b8aff;border-radius:16px;background:linear-gradient(150deg,#061b43,#020b20);box-shadow:0 8px 25px #0006}
+#tournamentScreen .mrj-calendar-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+#tournamentScreen .mrj-calendar-section-title h3{margin:0;color:#ffcf3e;font-size:19px;font-style:italic}
+#tournamentScreen .mrj-calendar-section-title button{padding:9px 13px;border:1px solid #218cff;border-radius:20px;background:#082c69;color:#fff;font-weight:850}
+#tournamentScreen .mrj-calendar-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#tournamentScreen .mrj-calendar-card{min-width:0;padding:14px;border:1px solid #2779df;border-radius:14px;background:linear-gradient(140deg,#123d82,#061631 70%);box-shadow:inset 0 1px #ffffff18}
+#tournamentScreen .mrj-calendar-card h4{margin:0 0 8px;color:white;font-size:15px}
+#tournamentScreen .mrj-calendar-card p{margin:5px 0;color:#c9dcfa;font-size:11px;line-height:1.45}
+#tournamentScreen .mrj-calendar-card .status{display:inline-block;margin-bottom:8px;padding:5px 8px;border-radius:20px;background:#075f36;color:#b9ffcf;font-size:9px;font-weight:950}
+#tournamentScreen .mrj-calendar-card button{width:100%;margin-top:10px;padding:10px;border:1px solid #ffe17a;border-radius:10px;background:linear-gradient(100deg,#ffe56b,#f4ad00);color:#18213a;font-weight:950}
+#tournamentScreen .mrj-calendar-empty{grid-column:1/-1;padding:20px;border:1px dashed #3976c1;border-radius:12px;color:#b8cbea;text-align:center;font-size:12px}
+#tournamentScreen .mrj-calendar-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+#tournamentScreen .mrj-calendar-actions button{flex:1 1 180px;min-height:43px;padding:10px;border:1px solid #287fff;border-radius:11px;background:linear-gradient(130deg,#104a9f,#071e4a);color:white;font-weight:900}
+#tournamentScreen .mrj-calendar-info{margin-top:14px;padding:13px 16px;border:1px solid #176bce;border-radius:13px;background:#061a3d;color:#d8e7ff;font-size:12px}
+#tournamentScreen .mrj-calendar-info b{color:#ffdb5d}
+#tournamentScreen .mrj-calendar-info p{margin:7px 0 0;line-height:1.5}
+@media(max-width:760px){#tournamentScreen .mrj-calendar-brand nav{gap:0}#tournamentScreen .mrj-calendar-brand nav span,#tournamentScreen .mrj-calendar-brand nav b{min-width:43px;padding:8px 4px;font-size:17px}#tournamentScreen .mrj-calendar-logo{font-size:18px}#tournamentScreen .mrj-calendar-logo b{font-size:16px}#tournamentScreen .mrj-calendar-back{font-size:10px;padding:8px}#tournamentScreen .mrj-calendar-hero{min-height:112px;padding:12px}#tournamentScreen .mrj-calendar-trophy{font-size:48px}#tournamentScreen .mrj-calendar-board{font-size:18px;padding:9px;letter-spacing:3px}#tournamentScreen .mrj-calendar-day{min-height:64px;padding:7px 2px}#tournamentScreen .mrj-calendar-weekdays span{font-size:9px;padding:9px 1px}#tournamentScreen .mrj-calendar-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){#tournamentScreen .mrj-calendar-brand nav span:nth-child(3),#tournamentScreen .mrj-calendar-brand nav span:nth-child(4),#tournamentScreen .mrj-calendar-brand nav span:nth-child(5){display:none}#tournamentScreen .mrj-calendar-logo{font-size:15px}#tournamentScreen .mrj-calendar-hero{gap:8px}#tournamentScreen .mrj-calendar-hero h2{font-size:20px}#tournamentScreen .mrj-calendar-hero p{font-size:11px}#tournamentScreen .mrj-calendar-trophy{font-size:38px}#tournamentScreen .mrj-calendar-board{font-size:13px;padding:7px}#tournamentScreen .mrj-calendar-monthbar h3{min-width:0;font-size:18px}#tournamentScreen .mrj-calendar-monthbar button{width:38px;height:36px;font-size:25px}#tournamentScreen .mrj-calendar-calendar{padding:7px}#tournamentScreen .mrj-calendar-day{min-height:53px}#tournamentScreen .mrj-calendar-day .day-number{font-size:13px}#tournamentScreen .mrj-calendar-event{font-size:7px;padding:3px 2px}#tournamentScreen .mrj-calendar-cards{grid-template-columns:1fr}}
+</style>
 </head>
 
 <body>
@@ -2734,27 +2786,41 @@ td, th { overflow-wrap: anywhere; }
     <button type="button" class="active" data-t-step="2"><span>01</span><b>Chwazi</b></button><i></i><button type="button" data-t-step="3"><span>02</span><b>Kreye</b></button><i></i><button type="button" data-t-step="4"><span>03</span><b>Konfime</b></button><i></i><button type="button" data-t-step="5"><span>04</span><b>Disponib</b></button><i></i><button type="button" data-t-step="6"><span>05</span><b>Detay</b></button>
   </nav>
   <section class="tournament-stage active" data-t-stage="2">
-  <div class="mrj-hub">
-    <header class="mrj-hub-hero"><div class="mrj-hub-cup">🏆</div><div><span>MR_JERY ARENA</span><h2>TOUNWA GOMOKU</h2><p>Chwazi sa ou vle fè a. Tout bagay senp, yon meni alafwa.</p></div><div class="mrj-hero-spark">✦</div></header>
-    <div class="mrj-main-actions">
-      <button type="button" class="mrj-main-card gold" data-t-created="1" hidden><span class="mrj-main-icon">🎯</span><strong>Tounwa mwen kreye</strong><small>Jere tounwa ou yo epi gade match k ap jwe yo.</small><b>Jere tounwa yo <i>→</i></b></button>
-      <button type="button" class="mrj-main-card blue" data-t-live="1"><span class="mrj-main-icon">📺</span><strong>Gade match an dirèk</strong><small>Wè tout match k ap jwe yo, menm si ou pa enskri nan tounwa a.</small><b>Gade match yo <i>→</i></b></button>
-      <button type="button" class="mrj-main-card gold" data-t-my="1"><span class="mrj-main-icon">🏆</span><strong>Tounwa mwen ladan yo</strong><small>Wè tout tounwa ou deja enskri ladan yo, estati yo ak match ou.</small><b>Wè lis tounwa yo <i>→</i></b></button>
-      <button type="button" class="mrj-main-card blue" data-t-go="3"><span class="mrj-main-icon">＋</span><strong>Kreye tounwa</strong><small>Kreye pwòp tounwa ou, chwazi non, kantite jwè ak règ yo.</small><b>Kreye tounwa <i>→</i></b></button>
-      <button type="button" class="mrj-main-card purple" data-t-join="1"><span class="mrj-main-icon">👥</span><strong>Rejoindre tounwa</strong><small>Gade tounwa ki ouvè epi enskri nan youn.</small><b>Chèche tounwa <i>→</i></b></button>
-    </div>
-    <section class="mrj-tools">
-      <div class="mrj-tools-heading"><div><span>MR_JERY TOOLS</span><h3>Fonksyon avanse</h3></div><small>Tout zouti ou bezwen pou jwe ak kominote a.</small></div>
-      <div class="mrj-feature-grid">
-        <button type="button" data-t-feature="notifications"><span>🔔</span><b>Notifikasyon</b><small>Alèt sou match, tounwa ak rezilta.</small></button>
-        <button type="button" data-t-feature="tracking"><span>🧭</span><b>Swivi tounwa</b><small>Wè wonn ou, advèsè ou ak pwogrè.</small></button>
-        <button type="button" data-t-feature="ranking"><span>🏅</span><b>Klasman</b><small>Gade jwè ki gen plis viktwa.</small></button>
-        <button type="button" data-t-feature="history"><span>🕘</span><b>Istorik match</b><small>Retounen sou match ou te jwe.</small></button>
-        <button type="button" data-t-feature="support"><span>🎧</span><b>Sipò / Rapò pwoblèm</b><small>Jwenn èd epi siyale yon pwoblèm.</small></button>
-        <button type="button" data-t-feature="anticheat"><span>🛡️</span><b>Sistèm anti-triche</b><small>Règ fair-play ak rapò konpòtman.</small></button>
-        <button type="button" data-t-feature="chat"><span>💬</span><b>Chat ant jwè yo</b><small>Diskite ak lòt jwè nan tounwa ou.</small></button>
+  <div class="mrj-calendar-page">
+    <header class="mrj-calendar-brand">
+      <div class="mrj-calendar-logo">👑 <span>MR_JERY<br><b>GOMOKU</b></span></div>
+      <nav aria-label="Navigasyon tounwa"><span>⌂<small>Akèy</small></span><b class="active">🏆<small>Tounwa</small></b><span>⚔<small>Match</small></span><span>▥<small>Rankings</small></span><span>♙<small>Profil</small></span></nav>
+      <button type="button" class="mrj-calendar-back" id="mrjCalendarBack">← Retounen</button>
+    </header>
+    <section class="mrj-calendar-hero">
+      <div class="mrj-calendar-trophy">🏆</div>
+      <div><span>MR_JERY ARENA • GOMOKU COMPETITION</span><h2>KALANDRIYE TOUNWA</h2><p>Swiv match ak konpetisyon yo</p></div>
+      <div class="mrj-calendar-board" aria-hidden="true">⚫ ⚪ ⚫<br>⚪ ⚫ ⚪<br>⚫ ⚪ ⚫</div>
+    </section>
+    <section class="mrj-calendar-main">
+      <div class="mrj-calendar-calendar">
+        <div class="mrj-calendar-monthbar">
+          <button type="button" id="mrjCalendarPrev" aria-label="Mwa anvan">‹</button>
+          <h3>▦ <span id="mrjCalendarMonth">Kalandriye</span></h3>
+          <button type="button" id="mrjCalendarNext" aria-label="Mwa apre">›</button>
+        </div>
+        <div class="mrj-calendar-weekdays"><span>Lendi</span><span>Madi</span><span>Mèkredi</span><span>Jedi</span><span>Vandredi</span><span>Samdi</span><span>Dimanch</span></div>
+        <div class="mrj-calendar-days" id="mrjCalendarDays" aria-live="polite"></div>
+        <p class="mrj-calendar-legend"><i></i> Dat tounwa ki gen orè konfime ap make sou kalandriye a.</p>
       </div>
     </section>
+    <section class="mrj-calendar-upcoming">
+      <div class="mrj-calendar-section-title"><h3>🏆 TOUNWA KI DISPONIB</h3><button type="button" data-t-join="1">Tout tounwa yo →</button></div>
+      <div class="mrj-calendar-cards" id="mrjCalendarCards"><div class="mrj-calendar-empty">Lis tounwa yo ap chaje...</div></div>
+    </section>
+    <section class="mrj-calendar-actions">
+      <button type="button" data-t-go="3">＋ Kreye tounwa</button>
+      <button type="button" data-t-join="1">👥 Rejoindre tounwa</button>
+      <button type="button" data-t-live="1">📺 Gade match an dirèk</button>
+      <button type="button" data-t-my="1">🏆 Tounwa mwen ladan yo</button>
+      <button type="button" data-t-created="1" hidden>🎯 Tounwa mwen kreye</button>
+    </section>
+    <section class="mrj-calendar-info"><b>ℹ ENFÒMASYON ENPÒTAN</b><p>Enfòmasyon sou dat ak lè yo ap parèt lè òganizatè a fikse orè tounwa a. Nan mòd TEST, tounwa yo gratis — pa gen peman ni pri lajan.</p></section>
   </div>
 </section>
 <section class="tournament-stage" data-t-stage="7">
@@ -8118,7 +8184,7 @@ function loadTournamentList(){
 function loadTournamentState(id){if(id)tournamentSend("tournament_state",{tournament_id:id});}
 function openTournamentScreen(){
   // Lis match an dirèk la piblik; aksyon ki mande kont yo verifye apa.
-  showScreen("tournamentScreen");setTournamentStage(2);tournamentListView="all";loadTournamentList();
+  showScreen("tournamentScreen");setTournamentStage(2);tournamentListView="all";renderTournamentCalendar();loadTournamentList();
 }
 document.getElementById("dashboardTournamentCard")?.addEventListener("click",openTournamentScreen);
 document.getElementById("tournamentBack")?.addEventListener("click",()=>showAccountMenu());
@@ -8185,9 +8251,45 @@ function findTournamentPlayerName(tournaments,id){
  return "Jwè "+id;
 }
 
+let mrjCalendarCursor=new Date();mrjCalendarCursor.setDate(1);
+function mrjTournamentDate(t){
+ const raw=t.scheduled_at||t.start_at||t.starts_at||t.start_time||t.start_date||t.date||"";
+ if(!raw)return null;
+ const d=new Date(raw);
+ return Number.isNaN(d.getTime())?null:d;
+}
+function renderTournamentCalendar(){
+ const monthLabel=document.getElementById("mrjCalendarMonth"),daysRoot=document.getElementById("mrjCalendarDays"),cardsRoot=document.getElementById("mrjCalendarCards");
+ if(!monthLabel||!daysRoot||!cardsRoot)return;
+ const year=mrjCalendarCursor.getFullYear(),month=mrjCalendarCursor.getMonth();
+ monthLabel.textContent=new Intl.DateTimeFormat("ht-HT",{month:"long",year:"numeric"}).format(mrjCalendarCursor);
+ const first=new Date(year,month,1),offset=(first.getDay()+6)%7,start=new Date(year,month,1-offset),today=new Date();
+ const scheduled=(Array.isArray(tournamentListCache)?tournamentListCache:[]).map(t=>({t,date:mrjTournamentDate(t)})).filter(x=>x.date);
+ const monthEvents=scheduled.filter(x=>x.date.getFullYear()===year&&x.date.getMonth()===month);
+ let html="";
+ for(let i=0;i<42;i++){
+  const d=new Date(start);d.setDate(start.getDate()+i);
+  const events=monthEvents.filter(x=>x.date.getDate()===d.getDate());
+  const cls=["mrj-calendar-day",d.getMonth()!==month?"outside":"",d.toDateString()===today.toDateString()?"today":"",events.length?"has-event":""].filter(Boolean).join(" ");
+  html+='<div class="'+cls+'"><span class="day-number">'+d.getDate()+'</span>'+events.slice(0,2).map(x=>'<span class="mrj-calendar-event" title="'+escTournament(x.t.title||"Tounwa")+'">🏆 '+escTournament(x.t.title||"Tounwa")+'</span>').join("")+'</div>';
+ }
+ daysRoot.innerHTML=html;
+ const visible=(Array.isArray(tournamentListCache)?tournamentListCache:[]).filter(t=>String(t.status||"").toLowerCase()!=="finished").slice(0,6);
+ if(!visible.length){cardsRoot.innerHTML='<div class="mrj-calendar-empty">Pa gen tounwa disponib pou kounye a. Ou ka kreye premye tounwa a.</div>';return;}
+ cardsRoot.innerHTML=visible.slice(0,3).map(t=>{
+  const date=mrjTournamentDate(t),dateLabel=date?new Intl.DateTimeFormat("ht-HT",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(date):"Dat ak lè poko fikse";
+  const status=String(t.status||"").toLowerCase(),statusLabel=tournamentStatusLabel(status),players=Array.isArray(t.players)?t.players.length:Number(t.paid_count??t.verified_players??0);
+  return '<article class="mrj-calendar-card"><span class="status">'+escTournament(statusLabel)+'</span><h4>🏆 '+escTournament(t.title||"Tounwa san non")+'</h4><p>📅 '+escTournament(dateLabel)+'</p><p>👥 '+players+' jwè • Òganizatè: '+escTournament(t.organizer||"MR_JERY")+'</p><button type="button" data-calendar-open="'+escTournament(t.tournament_id)+'">WÈ DETAY →</button></article>';
+ }).join("");
+}
+document.getElementById("mrjCalendarPrev")?.addEventListener("click",()=>{mrjCalendarCursor.setMonth(mrjCalendarCursor.getMonth()-1);renderTournamentCalendar();});
+document.getElementById("mrjCalendarNext")?.addEventListener("click",()=>{mrjCalendarCursor.setMonth(mrjCalendarCursor.getMonth()+1);renderTournamentCalendar();});
+document.getElementById("mrjCalendarBack")?.addEventListener("click",()=>showAccountMenu());
+document.getElementById("mrjCalendarCards")?.addEventListener("click",e=>{const b=e.target.closest("[data-calendar-open]");if(!b)return;const id=b.dataset.calendarOpen;if(id){activeTournamentId=id;loadTournamentState(id);}});
 function renderTournamentList(items){
   const root=document.getElementById("tournamentList"); if(!root)return;
   tournamentListCache=Array.isArray(items)?items:[];
+  renderTournamentCalendar();
   const heading=document.getElementById("tournamentListHeading"),description=document.getElementById("tournamentListDescription");
   if(heading)heading.textContent=tournamentListView==="live"?"Gade match an dirèk":tournamentListView==="created"?"Tounwa mwen kreye":tournamentListView==="mine"?"Tounwa mwen ladan yo":"Tounwa ki disponib";
   if(description)description.textContent=tournamentListView==="live"?"Men tout match tounwa ki an kou. Chwazi youn pou antre kòm espektatè.":tournamentListView==="created"?"Men tounwa ou menm ki kreye yo. Louvri youn pou jere l epi gade match an kou.":tournamentListView==="mine"?"Men tout tounwa kote kont ou deja enskri.":"Men sèlman tounwa ki ouvè pou enskripsyon.";
