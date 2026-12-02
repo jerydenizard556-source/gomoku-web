@@ -2838,7 +2838,7 @@ td, th { overflow-wrap: anywhere; }
         <button type="button" class="mrj-calendar-menu-card" data-t-feature="ranking"><span>🥇</span><b>Klasman</b><small>Wè pozisyon ak pèfòmans jwè yo.</small><i>Wè klasman an →</i></button>
       </div>
       <button type="button" class="mrj-calendar-organizer" data-t-created="1" hidden>⚙️ Jere tounwa mwen kreye</button>
-    </sect
+    </section>
     <section class="mrj-calendar-main">
       <div class="mrj-calendar-calendar">
         <div class="mrj-calendar-monthbar">
@@ -2855,14 +2855,12 @@ td, th { overflow-wrap: anywhere; }
       <div class="mrj-calendar-section-title"><h3>🏆 TOUNWA KI DISPONIB</h3><button type="button" data-t-join="1">Tout tounwa yo →</button></div>
       <div class="mrj-calendar-cards" id="mrjCalendarCards"><div class="mrj-calendar-empty">Lis tounwa yo ap chaje...</div></div>
     </section>
-ion>
     <section class="mrj-calendar-info"><b>ℹ ENFÒMASYON ENPÒTAN</b><p>Enfòmasyon sou dat ak lè yo ap parèt lè òganizatè a fikse orè tounwa a. Nan mòd TEST, tounwa yo gratis — pa gen peman ni pri lajan.</p></section>
   </div>
 </section>
 <section class="tournament-stage" data-t-stage="7">
 <div class="mrj-stage-back"><button type="button" data-t-go="2">← Retounen nan meni tounwa</button></div>
   <div class="mrj-feature-page">
-    <button type="button" class="mrj-feature-back" data-t-go="2">← Retounen nan meni tounwa</button>
     <div class="mrj-feature-title"><span id="mrjFeatureIcon">✨</span><div><small>MR_JERY ARENA</small><h2 id="mrjFeatureTitle">Fonksyon</h2><p id="mrjFeatureDescription"></p></div></div>
     <div id="mrjFeatureContent" class="mrj-feature-content" aria-live="polite"></div>
   </div>
@@ -8124,7 +8122,11 @@ function applyTournamentModeUI(){
 }
 function setTournamentStage(stage){
   tournamentStage=Math.max(1,Math.min(7,Number(stage)||1));
-  document.querySelectorAll("#tournamentScreen [data-t-stage]").forEach(el=>el.classList.toggle("active",Number(el.dataset.tStage)===tournamentStage));
+  document.querySelectorAll("#tournamentScreen [data-t-stage]").forEach(el=>{
+    const isActive=Number(el.dataset.tStage)===tournamentStage;
+    el.classList.toggle("active",isActive);
+    el.hidden=!isActive;
+  });
   document.querySelectorAll("#tournamentScreen [data-t-step]").forEach(el=>{
     const n=Number(el.dataset.tStep);el.classList.toggle("active",n===tournamentStage);el.classList.toggle("done",n<tournamentStage);
   });
