@@ -2449,19 +2449,11 @@ td, th { overflow-wrap: anywhere; }
   <div class="mrjp-avatar-dialog" role="dialog" aria-modal="true" aria-labelledby="profileAvatarModalTitle">
     <h2 id="profileAvatarModalTitle">Chwazi avatar ou</h2>
     <p>Chwazi youn nan avatar MR_JERY yo, oswa mete pwòp foto pa ou.</p>
-    <div id="mrjAvatarGallery" class="mrj-avatar-gallery" aria-label="Galri avatar">
-      <button type="button" class="mrj-avatar-choice" data-avatar="player-blue" aria-label="Jwè ble"><canvas class="mrj-avatar-thumb" width="128" height="128"></canvas><small>Jwè ble</small></button>
-      <button type="button" class="mrj-avatar-choice" data-avatar="champion" aria-label="Chanpyon"><canvas class="mrj-avatar-thumb" width="128" height="128"></canvas><small>Chanpyon</small></button>
-      <button type="button" class="mrj-avatar-choice" data-avatar="lion-guard" aria-label="Gadyen lyon"><canvas class="mrj-avatar-thumb" width="128" height="128"></canvas><small>Gadyen lyon</small></button>
-      <button type="button" class="mrj-avatar-choice" data-avatar="wolf" aria-label="Gèrye lou"><canvas class="mrj-avatar-thumb" width="128" height="128"></canvas><small>Gèrye lou</small></button>
-      <button type="button" class="mrj-avatar-choice" data-avatar="eagle" aria-label="Eagle"><canvas class="mrj-avatar-thumb" width="128" height="128"></canvas><small>Eagle</small></button>
-      <button type="button" class="mrj-avatar-choice" data-avatar="dragon" aria-label="Dragon"><canvas class="mrj-avatar-thumb" width="128" height="128"></canvas><small>Dragon</small></button>
-      <button type="button" class="mrj-avatar-choice" data-avatar="ninja" aria-label="Ninja"><canvas class="mrj-avatar-thumb" width="128" height="128"></canvas><small>Ninja</small></button>
-      <button type="button" class="mrj-avatar-choice" data-avatar="cyber" aria-label="Cyber"><canvas class="mrj-avatar-thumb" width="128" height="128"></canvas><small>Cyber</small></button>
-      <button type="button" class="mrj-avatar-choice" data-avatar="pilot" aria-label="Pilòt"><canvas class="mrj-avatar-thumb" width="128" height="128"></canvas><small>Pilòt</small></button>
-      <button type="button" class="mrj-avatar-choice" data-avatar="fox" aria-label="Rena"><canvas class="mrj-avatar-thumb" width="128" height="128"></canvas><small>Rena</small></button>
-      <button type="button" class="mrj-avatar-choice" data-avatar="tiger" aria-label="Tig"><canvas class="mrj-avatar-thumb" width="128" height="128"></canvas><small>Tig</small></button>
-      <button type="button" class="mrj-avatar-choice" data-avatar="knight" aria-label="Chevalye"><canvas class="mrj-avatar-thumb" width="128" height="128"></canvas><small>Chevalye</small></button>
+    <div id="mrjAvatarGallery" class="mrj-avatar-gallery" aria-label="Galri foto jwè">
+      <button type="button" class="mrj-avatar-choice" data-avatar-photo="football-blue" aria-label="Jwè foutbòl ble"><img class="mrj-avatar-thumb" crossorigin="anonymous" src="https://images.unsplash.com/photo-1607080033100-8c851026fc8f?auto=format&fit=crop&crop=faces&w=512&h=512&q=85" alt="Jwè foutbòl"/><small>Foutbòl • Ble</small></button>
+      <button type="button" class="mrj-avatar-choice" data-avatar-photo="football-field" aria-label="Jwè foutbòl sou teren"><img class="mrj-avatar-thumb" crossorigin="anonymous" src="https://images.unsplash.com/photo-1751394213750-7d27c3c943f9?auto=format&fit=crop&crop=faces&w=512&h=512&q=85" alt="Jwè foutbòl sou teren"/><small>Foutbòl • Teren</small></button>
+      <button type="button" class="mrj-avatar-choice" data-avatar-photo="basketball-black" aria-label="Jwè baskètbòl"><img class="mrj-avatar-thumb" crossorigin="anonymous" src="https://images.unsplash.com/photo-1649030703033-c808aec37666?auto=format&fit=crop&crop=faces&w=512&h=512&q=85" alt="Jwè baskètbòl"/><small>Baskètbòl • Gason</small></button>
+      <button type="button" class="mrj-avatar-choice" data-avatar-photo="basketball-woman" aria-label="Jwèz baskètbòl"><img class="mrj-avatar-thumb" crossorigin="anonymous" src="https://images.unsplash.com/photo-1646673441780-4de41405031a?auto=format&fit=crop&crop=faces&w=512&h=512&q=85" alt="Jwèz baskètbòl"/><small>Baskètbòl • Fanm</small></button>
     </div>
     <button type="button" id="mrjAvatarUploadOwn" class="mrj-avatar-own">📷 Mete pwòp foto pa ou</button>
     <div id="mrjAvatarPhotoEditor" hidden>
@@ -4944,42 +4936,30 @@ document.getElementById("profileAvatarUploadBtn")?.addEventListener("click",open
 document.getElementById("profileAvatar")?.addEventListener("click",openMrjAvatarPicker);
 document.getElementById("mrjAvatarUploadOwn")?.addEventListener("click",()=>document.getElementById("profileAvatarFileInput")?.click());
 document.getElementById("mrjAvatarBackToGallery")?.addEventListener("click",()=>{document.getElementById("mrjAvatarPhotoEditor").hidden=true;document.getElementById("mrjAvatarGallery").hidden=false;document.getElementById("profileAvatarModalTitle").textContent="Chwazi avatar ou";});
-function drawMrjPortrait(canvas,kind){
-  const c=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
-  const palettes={
-    "player-blue":["#102d55","#48b9ff","#9a5d3e","#171b2b"],champion:["#34204e","#e8bd55","#bd805d","#281a24"],
-    "lion-guard":["#422719","#d89a42","#8b5235","#2c1b17"],wolf:["#172a42","#aab8c8","#c58d6a","#1b2636"],
-    eagle:["#203c4e","#d8ad61","#9a6447","#20212a"],dragon:["#321c3c","#d85b45","#a96b50","#231729"],
-    ninja:["#101c31","#42b8c9","#b77d5d","#111722"],cyber:["#142d45","#54e1e7","#9b6b55","#182338"],
-    pilot:["#263b57","#c8d8e8","#c58c68","#29394c"],fox:["#482b21","#e48b45","#bb7956","#33201b"],
-    tiger:["#452719","#e8a23e","#a96849","#241b1b"],knight:["#26374b","#c5a66b","#a97456","#28313e"]
-  };
-  const p=palettes[kind]||palettes["player-blue"],bg=c.createLinearGradient(0,0,w,h);
-  bg.addColorStop(0,p[0]);bg.addColorStop(1,"#071323");c.fillStyle=bg;c.fillRect(0,0,w,h);
-  for(let k=0;k<18;k++){c.fillStyle="rgba(255,255,255,.035)";c.beginPath();c.arc((k*47)%w,(k*71)%h,3+(k%4)*2,0,Math.PI*2);c.fill();}
-  c.strokeStyle=p[1];c.lineWidth=8;c.beginPath();c.arc(w/2,h/2,w*.44,0,Math.PI*2);c.stroke();
-  c.fillStyle=p[3];c.beginPath();c.ellipse(w/2,h*.91,w*.39,h*.28,0,Math.PI,Math.PI*2);c.fill();
-  c.fillStyle=p[2];c.fillRect(w*.43,h*.65,w*.14,h*.19);
-  c.fillStyle=p[2];c.beginPath();c.ellipse(w/2,h*.46,w*.255,h*.31,0,0,Math.PI*2);c.fill();
-  c.fillStyle=p[3];c.beginPath();c.ellipse(w/2,h*.29,w*.27,h*.17,0,Math.PI,Math.PI*2);c.fill();
-  c.fillRect(w*.235,h*.31,w*.09,h*.16);c.fillRect(w*.675,h*.31,w*.09,h*.16);
-  c.fillStyle="#f5eee3";c.beginPath();c.ellipse(w*.405,h*.46,w*.045,h*.025,0,0,Math.PI*2);c.ellipse(w*.595,h*.46,w*.045,h*.025,0,0,Math.PI*2);c.fill();
-  c.fillStyle="#18202b";c.beginPath();c.arc(w*.405,h*.46,w*.018,0,Math.PI*2);c.arc(w*.595,h*.46,w*.018,0,Math.PI*2);c.fill();
-  c.strokeStyle="#432b27";c.lineWidth=3;c.beginPath();c.moveTo(w*.35,h*.405);c.lineTo(w*.45,h*.39);c.moveTo(w*.55,h*.39);c.lineTo(w*.65,h*.405);c.stroke();
-  c.strokeStyle="#663e35";c.lineWidth=3;c.beginPath();c.moveTo(w*.44,h*.59);c.quadraticCurveTo(w*.5,h*.62,w*.56,h*.59);c.stroke();
-  if(kind==="ninja"){c.fillStyle="#111923";c.fillRect(w*.23,h*.42,w*.54,h*.13);c.fillStyle="#f5eee3";c.fillRect(w*.35,h*.455,w*.3,h*.025);}
-  if(kind==="champion"||kind==="knight"){c.fillStyle=p[1];c.beginPath();c.moveTo(w*.32,h*.28);c.lineTo(w*.36,h*.12);c.lineTo(w*.46,h*.22);c.lineTo(w*.5,h*.08);c.lineTo(w*.55,h*.22);c.lineTo(w*.66,h*.12);c.lineTo(w*.68,h*.29);c.closePath();c.fill();}
-  if(kind==="cyber"){c.strokeStyle=p[1];c.lineWidth=5;c.strokeRect(w*.28,h*.39,w*.44,h*.14);}
-  if(kind==="pilot"){c.fillStyle="#1b2b42";c.fillRect(w*.25,h*.25,w*.5,h*.06);c.fillStyle=p[1];c.fillRect(w*.3,h*.28,w*.4,h*.025);}
-  if(kind==="lion-guard"||kind==="wolf"||kind==="eagle"||kind==="dragon"||kind==="fox"||kind==="tiger"){c.strokeStyle=p[1];c.lineWidth=5;c.beginPath();c.arc(w/2,h*.46,w*.29,Math.PI*1.08,Math.PI*1.92);c.stroke();}
-}
-document.querySelectorAll(".mrj-avatar-choice").forEach(button=>{
-  const thumb=button.querySelector("canvas");if(thumb)drawMrjPortrait(thumb,button.dataset.avatar);
+document.querySelectorAll(".mrj-avatar-choice[data-avatar-photo]").forEach(button=>{
   button.addEventListener("click",()=>{
-    if(!socket||socket.readyState!==WebSocket.OPEN){document.getElementById("profileAvatarUploadStatus").textContent="Sèvè a pa konekte. Eseye ankò.";return;}
-    const canvas=document.createElement("canvas");canvas.width=512;canvas.height=512;drawMrjPortrait(canvas,button.dataset.avatar);
-    const data=canvas.toDataURL("image/jpeg",.9);document.getElementById("profileAvatarUploadStatus").textContent="Ap sove avatar ou...";
-    socket.send(JSON.stringify({type:"update_avatar",image:data}));
+    const thumb=button.querySelector("img");
+    const status=document.getElementById("profileAvatarUploadStatus");
+    if(!socket||socket.readyState!==WebSocket.OPEN){if(status)status.textContent="Sèvè a pa konekte. Eseye ankò.";return;}
+    if(!thumb||!thumb.complete||!thumb.naturalWidth){if(status)status.textContent="Foto a poko chaje. Tann yon ti moman epi eseye ankò.";return;}
+    if(status)status.textContent="Ap prepare foto jwè a...";
+    const canvas=document.createElement("canvas");canvas.width=512;canvas.height=512;
+    const ctx=canvas.getContext("2d");
+    try{
+      const image=new Image();image.crossOrigin="anonymous";
+      image.onload=()=>{
+        try{
+          const scale=Math.max(512/image.width,512/image.height);
+          const sw=512/scale,sh=512/scale,sx=(image.width-sw)/2,sy=(image.height-sh)/2;
+          ctx.drawImage(image,sx,sy,sw,sh,0,0,512,512);
+          const data=canvas.toDataURL("image/jpeg",.9);
+          if(status)status.textContent="Ap sove foto jwè ou...";
+          socket.send(JSON.stringify({type:"update_avatar",image:data}));
+        }catch(error){if(status)status.textContent="Foto sa a pa ka sove. Eseye yon lòt foto.";}
+      };
+      image.onerror=()=>{if(status)status.textContent="Foto a pa disponib kounye a. Eseye yon lòt."};
+      image.src=thumb.src;
+    }catch(error){if(status)status.textContent="Gen yon pwoblèm pandan preparasyon foto a.";}
   });
 });
 
