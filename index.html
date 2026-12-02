@@ -2127,6 +2127,16 @@ td, th { overflow-wrap: anywhere; }
 @media(max-width:700px){#tournamentScreen .mrj-calendar-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#tournamentScreen .mrj-calendar-menu-card{min-height:132px;padding:11px}}
 @media(max-width:380px){#tournamentScreen .mrj-calendar-menu-grid{grid-template-columns:1fr}}
 </style>
+<style id="mrj-tournament-simple-inside">
+#tournamentScreen .tournament-list-tools{display:none!important}
+#tournamentScreen .tournament-list-meta{margin:8px 0 12px;font-size:12px;color:#a9bfdf}
+#tournamentScreen .mrj-simple-tournament-item{padding:14px;border-radius:13px}
+#tournamentScreen .mrj-simple-tournament-item .tournament-item-head{align-items:center;gap:10px}
+#tournamentScreen .mrj-simple-tournament-item h3{margin:0 0 6px;font-size:17px}
+#tournamentScreen .mrj-simple-tournament-item .tournament-organizer,#tournamentScreen .mrj-simple-tournament-item .tournament-card-description{margin:4px 0;font-size:12px}
+#tournamentScreen .mrj-simple-tournament-item .tournament-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#tournamentScreen .mrj-simple-tournament-item .tournament-actions button{min-height:40px;padding:9px 13px}
+</style>
 </head>
 
 <body>
@@ -8348,19 +8358,13 @@ function renderTournamentList(items){
     const minutes=Math.max(1,Math.round((Number(t.duration_seconds)||600)/60));
     const canJoin=state==="registration";
     const actionLabel=canJoin?"Gade detay epi enskri":state==="live"?"Gade match ak klasman":"Gade rezilta tournoi";
-    return '<article class="tournament-item">'+
-      '<div class="tournament-item-head"><div>'+
-      '<h3>🏆 '+escTournament(t.title||"Tournoi san non")+'</h3>'+
+    const liveButtons=state==="live"&&Array.isArray(t.matches)?t.matches.filter(m=>m.room_code&&String(m.status||"").toLowerCase()==="playing").map(m=>'<button type="button" class="tournament-primary" data-t-action="watch" data-id="'+escTournament(t.tournament_id)+'" data-room="'+escTournament(m.room_code)+'">▶ Gade match</button>').join(""):"";
+    return '<article class="tournament-item mrj-simple-tournament-item">'+
+      '<div class="tournament-item-head"><div><h3>🏆 '+escTournament(t.title||"Tounwa san non")+'</h3>'+
       '<p class="tournament-organizer">Òganizatè: <strong>'+escTournament(t.organizer||"MR_Jery")+'</strong></p>'+
-      '<p class="tournament-fee">'+fee+' <small>· frè pou chak jwè</small></p>'+
-      '</div><span class="tournament-pill status-'+(["registration","live","finished"].includes(state)?state:"unknown")+'">'+escTournament(tournamentStatusLabel(state))+'</span></div>'+
-      '<div class="tournament-card-stats">'+
-      '<div class="tournament-card-stat"><small>Jwè ki gen peman verifye</small><strong>'+paid+'</strong></div>'+
-      '<div class="tournament-card-stat"><small>Demann k ap tann verifikasyon</small><strong>'+pending+'</strong></div>'+
-      '<div class="tournament-card-stat"><small>Konfigirasyon match</small><strong>'+size+' × '+size+' · '+minutes+' min</strong></div>'+
-      '</div><p class="tournament-card-description">Peman: '+escTournament(tournamentMethodLabel(t.payment_method))+' · Avantaj òganizatè: '+escTournament(t.commission_percent??0)+'% · '+(canJoin?"Enskripsyon toujou ouvè.":state==="live"?"Konpetisyon an deja kòmanse.":"Konpetisyon sa a fini.")+'</p>'+
-      '<div class="tournament-actions"><button data-t-action="detail" data-id="'+escTournament(t.tournament_id)+'" class="gold">'+actionLabel+' <span aria-hidden="true">→</span></button>'+(state==="live"&&Array.isArray(t.matches)?t.matches.filter(m=>m.room_code&&String(m.status).toLowerCase()==="playing").map(m=>'<button type="button" class="tournament-primary" data-t-action="watch" data-id="'+escTournament(t.tournament_id)+'" data-room="'+escTournament(m.room_code)+'">👁️ Gade match la</button>').join(""):"")+'</div>'+
-      '</article>';
+      '<p class="tournament-card-description">👥 '+paid+' jwè konfime</p></div>'+
+      '<span class="tournament-pill status-'+(["registration","live","finished"].includes(state)?state:"unknown")+'">'+escTournament(tournamentStatusLabel(state))+'</span></div>'+
+      '<div class="tournament-actions"><button data-t-action="detail" data-id="'+escTournament(t.tournament_id)+'" class="gold">'+(canJoin?"Wè detay / Enskri":state==="live"?"Wè detay":"Wè rezilta")+' →</button>'+liveButtons+'</div></article>';
   }).join("");
 }
 document.getElementById("tournamentSearch")?.addEventListener("input",()=>renderTournamentList(tournamentListCache));
