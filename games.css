@@ -335,3 +335,6 @@
 @keyframes mrjgRouteIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:650px){.mrjg-category-nav{grid-template-columns:1fr;gap:7px;margin-bottom:19px}.mrjg-category-nav button{min-height:46px}.mrjg-in-game .mrjg-play{min-height:75vh;padding:13px;border-radius:13px}.mrjg-route-top span{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.mrjg-in-game .mrjg-play{animation:none}}
+
+/* Keep in-game controls visible; the hub navigation stays hidden. */
+.mrjg-in-game .mrjg-play .mrjg-controls{display:flex!important;}
