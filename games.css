@@ -1,5 +1,5 @@
 
-/* MR JERY GAMES HUB */
+/* Flash Games HUB */
 .mrjg-screen{width:min(1100px,100%);margin:0 auto;padding:22px 14px;color:#f8fafc;text-align:left}
 .mrjg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .mrjg-head h1{margin:0;color:#f5bd32;font-size:clamp(25px,4vw,36px)}
@@ -235,7 +235,7 @@
 
 
 /* =========================================================
-   MR JERY ELITE — PREMIUM BLACK & GOLD GAME HUB
+   Flash Elite — PREMIUM BLACK & GOLD GAME HUB
    ========================================================= */
 #mrjGamesScreen{background:radial-gradient(ellipse at 82% 8%,rgba(170,119,38,.12),transparent 34%),#080d16}
 #mrjGamesScreen .mrjg-screen{width:min(1180px,100%);padding:18px 18px 42px}
