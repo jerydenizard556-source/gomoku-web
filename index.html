@@ -2486,6 +2486,7 @@ td, th { overflow-wrap: anywhere; }
       <div class="mrjp-rating-card"><span class="mrjp-rating-icon">🏆</span><small>PWEN KLASMAN</small><strong id="profilePoints">—</strong><span class="mrjp-rating-caption">Klasman ofisyèl MR_JERY</span><div class="mrjp-level-row"><span>⭐ NIVO <b id="profileLevel">1</b></span><span id="profileLevelNote">Nivo aktyèl</span></div></div>
     </section>
 
+    <details id="gomokuVictoryArchive" style="margin:14px auto;padding:14px;border:1px solid #405778;border-radius:12px;background:#101d35;color:#e5edff;text-align:left"><summary style="cursor:pointer;font-weight:800;color:#f4d57e">🏆 Achiv viktwa MR_JERY Gomoku</summary><p>Viktwa match sou entènèt — 30 dènye jou yo.</p><p id="gomokuArchiveCount"></p><div id="gomokuArchiveList"></div></details>
     <section class="mrjp-stats" id="profileStatsArea" aria-label="Estatistik jwè">
       <article class="mrjp-stat mrjp-stat-blue"><span>🎮</span><strong id="profileMatches">—</strong><small>MATCH JWE</small></article>
       <article class="mrjp-stat mrjp-stat-green"><span>🏆</span><strong id="profileWins">—</strong><small>VIKTWA</small></article>
@@ -6501,6 +6502,10 @@ function connectServer(callback) {
                             data.game_number || 1
                         );
 
+                    if (onlineGameOver && !onlineDraw && !onlineAbandonment && onlineConnectionMode !== "spectator" && Number(onlineWinner) === Number(onlinePlayer)) {
+                        recordGomokuVictory(data);
+                    }
+
                     onlineLastMove =
                         data.last_move ||
                         null;
@@ -10269,5 +10274,15 @@ body{
 }
 @media(max-width:380px){#profileScreen .mrjp-hero{grid-template-columns:84px minmax(0,1fr);gap:9px;padding:11px}#profileScreen .mrjp-avatar{width:70px;height:70px}#profileScreen .mrjp-identity h1{font-size:21px}}
 </style>
+<script>
+(function(){
+ const ttl=30*24*60*60*1000;
+ function key(){return currentPlayerId == null ? null : 'mrjGomokuVictoryV1:'+String(currentPlayerId);}
+ function read(){const k=key();if(!k)return [];let rows=[];try{rows=JSON.parse(localStorage.getItem(k)||'[]');}catch(e){}if(!Array.isArray(rows))rows=[];const now=Date.now();rows=rows.filter(r=>r&&Number.isFinite(r.at)&&r.at>now-ttl&&r.at<=now);try{localStorage.setItem(k,JSON.stringify(rows));}catch(e){}return rows;}
+ function render(){const count=document.getElementById('gomokuArchiveCount'),list=document.getElementById('gomokuArchiveList');if(!count||!list)return;const rows=read();count.textContent=rows.length+' viktwa';list.replaceChildren();if(!rows.length){list.textContent='Pa gen viktwa anrejistre pou kounye a.';return;}const ul=document.createElement('ul');rows.slice().reverse().forEach(r=>{const li=document.createElement('li');li.textContent='🏆 '+new Date(r.at).toLocaleString('fr-HT')+(r.opponent?' — Kont '+r.opponent:'');ul.appendChild(li);});list.appendChild(ul);}
+ window.recordGomokuVictory=function(data){const k=key();if(!k||!onlineRoom)return;const rows=read();const id=String(onlineRoom)+':'+String(data.game_number||1)+':'+String(onlineSessionToken||'');if(rows.some(r=>r.id===id))return;const other=onlinePlayersState[String(Number(onlinePlayer)===1?2:1)]||{};rows.push({id,at:Date.now(),opponent:String(other.name||other.username||'')});try{localStorage.setItem(k,JSON.stringify(rows));}catch(e){}render();};
+ const details=document.getElementById('gomokuVictoryArchive');if(details)details.addEventListener('toggle',()=>{if(details.open)render();});
+})();
+</script>
 </body>
 </html>
