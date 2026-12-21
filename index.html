@@ -5690,8 +5690,10 @@ function scheduleAccountReconnect() {
     let token = null;
     try { token = localStorage.getItem("mrjery_account_token"); } catch(e) {}
     if (!token || accountReconnectTimer || reconnecting) return;
-    reconnectAttempts = Math.min((reconnectAttempts || 0) + 1, 6);
-    const delay = Math.min(1000 * Math.pow(2, reconnectAttempts - 1), 15000);
+    reconnectAttempts = (reconnectAttempts || 0) + 1;
+    const delay = Math.min(1000 * Math.pow(2, Math.min(reconnectAttempts - 1, 5)), 30000);
+    const status = document.getElementById("onlineStatus");
+    if (status) status.textContent = "Koneksyon pèdi. N ap rekonekte otomatikman...";
     accountReconnectTimer = setTimeout(function() {
         accountReconnectTimer = null;
         if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) return;
@@ -5734,6 +5736,7 @@ function connectServer(callback) {
             showAccountMessage("❌ Enposib louvri koneksyon ak sèvè a. Verifye entènèt ou epi rekòmanse paj la.", false);
         }
         console.error("WebSocket creation failed:", connectionError);
+        scheduleAccountReconnect();
         return;
     }
 
@@ -5764,12 +5767,17 @@ function connectServer(callback) {
                 if (restoreSessionTimeout) clearTimeout(restoreSessionTimeout);
                 restoreSessionTimeout = setTimeout(function(){
                     if (!restoringAccountSession) return;
-                    // Erè tanporè: konsève sesyon an epi rekonekte san mande modpas.
+                    // Sèvè a poko reponn (souvan li t ap reveye sou Render).
+                    // Fèmen socket sa a pou onclose lan relanse tantativ otomatik la.
                     restoringAccountSession = false;
                     const cb = pendingRestoreCallback;
                     pendingRestoreCallback = null;
                     if (typeof cb === "function") cb();
-                    scheduleAccountReconnect();
+                    if (socket && socket.readyState !== WebSocket.CLOSED) {
+                        try { socket.close(); } catch(e) {}
+                    } else {
+                        scheduleAccountReconnect();
+                    }
                 }, 7000);
                 socket.send(JSON.stringify({type:"restore_session", account_token:savedToken}));
             } else {
@@ -5891,6 +5899,8 @@ function connectServer(callback) {
                     clearAuthRequestTimeout();
 
                     if (data.success) {
+                        reconnectAttempts = 0;
+                        if (accountReconnectTimer) { clearTimeout(accountReconnectTimer); accountReconnectTimer = null; }
                         currentPlayerId = data.player_id || null;
                         currentUsername = data.username || null;
                         currentEmail = data.email || null;
