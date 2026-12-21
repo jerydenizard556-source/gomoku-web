@@ -2217,6 +2217,84 @@ td, th { overflow-wrap: anywhere; }
 @media(max-width:650px){#landingScreen .fc-header{height:auto;min-height:68px;padding:10px 13px;gap:8px;flex-wrap:wrap}#landingScreen .fc-header .brand-mini{font-size:18px}#landingScreen .fc-header .brand-crown{font-size:24px}#landingScreen .fc-header .landing-nav{order:3;width:100%;justify-content:center}#landingScreen .fc-header .nav-link{padding:8px 10px;font-size:12px}#landingScreen .fc-header-actions{margin-left:auto}#landingScreen .fc-header .language-button{height:36px;padding:0 8px;font-size:11px}#landingScreen .fc-login{padding:9px 11px;font-size:11px}#landingScreen .fc-hero{grid-template-columns:1fr;gap:22px;padding:35px 17px 28px;min-height:auto}#landingScreen .fc-hero-copy{padding-left:0}#landingScreen .fc-player-art{width:155px;height:220px;left:auto;right:-35px;opacity:.25}#landingScreen .fc-wordmark{font-size:58px}#landingScreen .fc-wordmark i{font-size:34px;top:-18px}#landingScreen .fc-hero-copy h1{font-size:29px}#landingScreen .fc-hero-copy>p{font-size:14px}#landingScreen .fc-trust-row{font-size:10px;gap:8px}#landingScreen .fc-board-scene{width:92%;padding:11px;transform:perspective(700px) rotateX(8deg) rotateZ(-4deg)}#landingScreen .fc-stone{width:23px;height:23px}#landingScreen .fc-main-cards{grid-template-columns:1fr;padding:0 13px 18px}#landingScreen .fc-game-card{padding:13px;gap:11px}#landingScreen .fc-card-art{width:86px;min-width:86px;height:86px;font-size:48px}#landingScreen .fc-stones-art span{font-size:43px}#landingScreen .fc-game-card h2{font-size:21px}#landingScreen .fc-community-row{grid-template-columns:1fr;padding:0 13px 18px}#landingScreen .fc-champion-panel{grid-column:auto;grid-row:auto}#landingScreen .fc-footer{flex-wrap:wrap;justify-content:center;text-align:center}}
 @media(prefers-reduced-motion:no-preference){#landingScreen .fc-live-dot{animation:fcPulse 1.8s infinite}#landingScreen .fc-game-card{transition:transform .2s,border-color .2s}@keyframes fcPulse{50%{box-shadow:0 0 0 7px #21e58b22}}}
 </style>
+
+<style id="flash-gomoku-reference-home">
+html,body{background:#020b20!important}
+body:has(#landingScreen.active) .app{width:100%;max-width:none;margin:0;padding:0}
+#landingScreen{width:100%;margin:0;padding:0;color:#fff}
+#landingScreen .flash-exact-home{width:100%;min-height:100vh;overflow:hidden;background:#03112e;color:#fff;font-family:Arial,Helvetica,sans-serif}
+#landingScreen .fx-topbar{height:92px;display:grid;grid-template-columns:330px 1fr auto;align-items:center;gap:16px;padding:8px 2%;background:linear-gradient(100deg,#02091c,#06132c 55%,#02091c);border-bottom:2px solid #087cff;box-shadow:0 5px 24px #006cff55;position:relative;z-index:4}
+#landingScreen .fx-brand{display:flex;align-items:center;gap:8px;font-style:italic;font-weight:1000;line-height:.85;text-shadow:0 3px 4px #000}
+#landingScreen .fx-brand .fx-crown{font-size:52px;filter:drop-shadow(0 0 8px #ffbd26)}
+#landingScreen .fx-brand i{display:block;font-size:27px;color:#fff}
+#landingScreen .fx-brand b{display:block;font-size:34px;color:#ffbd12;letter-spacing:-1px}
+#landingScreen .fx-nav{display:flex;justify-content:center;align-items:center;gap:12px;height:100%}
+#landingScreen .fx-navitem{height:72px;min-width:112px;border:0;border-radius:25px;background:transparent;color:#fff;font-size:27px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;text-shadow:0 2px 4px #000}
+#landingScreen .fx-navitem span{font-size:17px}
+#landingScreen .fx-navitem.selected{background:linear-gradient(#126cf5,#0644c4);border:1px solid #2894ff;box-shadow:0 0 20px #007bff88}
+#landingScreen .fx-top-actions{display:flex;align-items:center;gap:16px}
+#landingScreen .fx-online{white-space:nowrap;border:1px solid #087b56;border-radius:28px;padding:14px 18px;background:#052b2b;color:#baffd6;font-size:16px}
+#landingScreen .fx-online i,#landingScreen .fx-active h3+i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#00e78b;box-shadow:0 0 12px #00e78b;margin-right:5px}
+#landingScreen .fx-login{border:1px solid #198dff;border-radius:28px;padding:15px 22px;background:linear-gradient(110deg,#0878ff,#0646c9);color:white;font-size:17px;font-weight:900;white-space:nowrap;cursor:pointer;box-shadow:0 0 15px #087bff66}
+#landingScreen .fx-hero{height:430px;position:relative;display:grid;grid-template-columns:25% 39% 36%;align-items:center;padding:0 2%;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#078dff 0,#0648ae 30%,#031a50 63%,#020b28 100%);border-bottom:2px solid #087cff;overflow:hidden}
+#landingScreen .fx-stadium{position:absolute;inset:0;z-index:-1;background:repeating-conic-gradient(from 0deg at 50% 8%,#28b7ff14 0deg 1deg,transparent 1deg 12deg),radial-gradient(ellipse at 50% 0,#30baff99,transparent 48%),linear-gradient(180deg,#0756c8aa,transparent 60%);filter:saturate(1.5)}
+#landingScreen .fx-player{height:100%;position:relative;align-self:end;min-width:0}
+#landingScreen .fx-player-halo{position:absolute;width:260px;height:260px;left:10%;top:22%;border-radius:50%;background:#00aaff66;filter:blur(28px)}
+#landingScreen .fx-head{position:absolute;width:128px;height:145px;left:23%;top:2%;border-radius:48% 48% 43% 43%;background:radial-gradient(circle at 65% 35%,#f4c19b 0 10%,#a75a36 40%,#3b1d1a 73%);box-shadow:0 -22px 0 12px #101322;transform:rotate(-9deg)}
+#landingScreen .fx-hood{position:absolute;width:235px;height:260px;left:5%;top:29%;border-radius:48% 48% 8% 8%;background:linear-gradient(125deg,#0c74dd,#061c53 62%,#020b28);clip-path:polygon(18% 0,80% 0,100% 100%,0 100%);box-shadow:0 0 25px #009dff}
+#landingScreen .fx-jacket{position:absolute;left:13%;top:43%;width:190px;height:180px;display:grid;place-items:center;color:#ffcf3f;font-weight:1000;font-size:21px;text-align:center;text-shadow:0 3px 5px #000}
+#landingScreen .fx-arm{position:absolute;left:3%;top:48%;width:180px;height:55px;border-radius:40px;background:linear-gradient(90deg,#b86d4c,#f2b28b,#0b56a9);transform:rotate(-18deg);box-shadow:0 0 14px #111}
+#landingScreen .fx-hero-center{text-align:center;position:relative;z-index:2;padding:0 8px;text-shadow:0 4px 7px #000}
+#landingScreen .fx-title-logo{position:relative;display:flex;flex-direction:column;align-items:center;font-weight:1000;font-style:italic;line-height:.82;letter-spacing:-3px;filter:drop-shadow(0 6px 3px #000)}
+#landingScreen .fx-title-logo span{font-size:clamp(55px,6.5vw,91px);color:#f4f6ff;-webkit-text-stroke:2px #071d4b}
+#landingScreen .fx-title-logo b{font-size:clamp(54px,6.2vw,88px);color:#ffbd08;-webkit-text-stroke:2px #5a2400;text-shadow:0 5px 0 #a94b00}
+#landingScreen .fx-title-logo i{position:absolute;top:-40px;right:17%;font-size:67px;font-style:normal}
+#landingScreen .fx-hero-center h1{font-size:clamp(25px,3vw,40px);font-style:italic;margin:14px 0 6px}
+#landingScreen .fx-hero-center h1 em{color:#ffd21b}
+#landingScreen .fx-hero-center p{font-size:19px;font-weight:800;line-height:1.35;margin:8px 0 17px}
+#landingScreen .fx-play{border:2px solid #ffed3b;border-radius:50px;padding:15px 38px;background:linear-gradient(180deg,#fff13b,#ff9b00);color:#311800;font-size:27px;font-weight:1000;box-shadow:0 0 0 4px #ffb30055,0 0 26px #ffc400;cursor:pointer}
+#landingScreen .fx-board-wrap{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
+#landingScreen .fx-board{width:min(95%,530px);aspect-ratio:1.42;position:relative;transform:perspective(850px) rotateX(54deg) rotateZ(-13deg);border:12px solid #8d4c17;border-radius:12px;background-color:#dca45a;background-image:linear-gradient(#583714 1.4px,transparent 1.4px),linear-gradient(90deg,#583714 1.4px,transparent 1.4px);background-size:6.25% 10%;box-shadow:0 30px 20px #0009,0 0 24px #21baff}
+#landingScreen .fx-stone{position:absolute;width:7.5%;aspect-ratio:1;border-radius:50%;z-index:2;box-shadow:inset -5px -7px 9px #0007,0 4px 4px #0009}
+#landingScreen .fx-stone.black{background:radial-gradient(circle at 30% 25%,#aaa,#080808 60%)}
+#landingScreen .fx-stone.white{background:radial-gradient(circle at 30% 25%,#fff,#d6dce8 72%)}
+#landingScreen .p1{left:22%;top:23%}#landingScreen .p2{left:31%;top:23%}#landingScreen .p3{left:40%;top:23%}#landingScreen .p4{left:49%;top:23%}#landingScreen .p5{left:58%;top:23%}#landingScreen .p6{left:31%;top:34%}#landingScreen .p7{left:40%;top:34%}#landingScreen .p8{left:49%;top:34%}#landingScreen .p9{left:58%;top:34%}#landingScreen .p10{left:67%;top:34%}#landingScreen .p11{left:22%;top:45%}#landingScreen .p12{left:31%;top:45%}#landingScreen .p13{left:40%;top:45%}#landingScreen .p14{left:49%;top:45%}#landingScreen .p15{left:58%;top:45%}#landingScreen .p16{left:67%;top:45%}#landingScreen .p17{left:31%;top:56%}#landingScreen .p18{left:40%;top:56%}#landingScreen .p19{left:49%;top:56%}#landingScreen .p20{left:58%;top:56%}
+#landingScreen .fx-bowl{position:absolute;right:0;border-radius:50%;padding:13px;background:radial-gradient(ellipse,#a66b31,#3a1907);font-size:22px;box-shadow:0 7px 14px #0009}
+#landingScreen .fx-bowl-one{top:22%}#landingScreen .fx-bowl-two{bottom:14%}
+#landingScreen .fx-feature-row{display:grid;grid-template-columns:1.05fr 1.05fr 1.25fr;gap:14px;padding:12px 2% 10px;background:linear-gradient(180deg,#0752ba,#031947)}
+#landingScreen .fx-feature{min-width:0;min-height:172px;display:flex;align-items:center;gap:18px;padding:14px 18px;border:2px solid #078eff;border-radius:24px;background:linear-gradient(145deg,#071d4b,#06112d);color:#fff;text-align:left;box-shadow:0 7px 18px #0007;cursor:pointer}
+#landingScreen .fx-feature-art{width:38%;flex:0 0 38%;font-size:58px;text-align:center;line-height:.8;filter:drop-shadow(0 0 13px #09aaff)}
+#landingScreen .fx-feature-art span{display:inline-block;margin-left:20px}
+#landingScreen .fx-feature-art.gamepad{font-size:75px}
+#landingScreen .fx-feature h2{font-size:29px;margin:0 0 5px}
+#landingScreen .fx-feature p{font-size:17px;margin:0 0 14px}
+#landingScreen .fx-feature b{display:inline-block;padding:10px 19px;border-radius:28px;background:linear-gradient(#087aff,#053ac8);border:1px solid #168eff;font-size:16px;white-space:nowrap}
+#landingScreen .fx-shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#landingScreen .fx-shortcuts button{border:1px solid #087dff;border-radius:18px;background:linear-gradient(145deg,#08295d,#06132f);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:900;box-shadow:0 6px 14px #0007;cursor:pointer}
+#landingScreen .fx-shortcuts button span{font-size:44px;filter:drop-shadow(0 0 8px #169bff)}
+#landingScreen .fx-bottom-row{display:grid;grid-template-columns:1fr 1.6fr 1.12fr;gap:15px;padding:4px 2% 13px;background:linear-gradient(180deg,#031947,#020e2b)}
+#landingScreen .fx-active,#landingScreen .fx-champion,#landingScreen .fx-news{min-height:130px;border:2px solid #087cff;border-radius:23px;background:linear-gradient(145deg,#081d49,#04112c);box-shadow:0 6px 16px #0008;padding:12px 17px}
+#landingScreen .fx-active h3,#landingScreen .fx-news h3{margin:0 0 8px;font-size:18px}
+#landingScreen .fx-active>b{font-size:14px}
+#landingScreen .fx-active>b i{display:inline-block;width:10px;height:10px;background:#00e78b;border-radius:50%}
+#landingScreen .fx-avatars{display:flex;gap:8px;margin-top:8px}
+#landingScreen .fx-avatars span{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;border:1px solid #58bfff;background:linear-gradient(145deg,#174b91,#07142d);font-size:26px}
+#landingScreen .fx-champion{display:flex;align-items:center;justify-content:center;gap:20px;background:linear-gradient(100deg,#06245a,#0a2a65,#031637)}
+#landingScreen .fx-champion>span{font-size:83px;filter:drop-shadow(0 0 13px #ffbf00)}
+#landingScreen .fx-champion h2{font-size:clamp(23px,2.6vw,38px);font-style:italic;color:#ffcb13;margin:0;text-shadow:0 3px 5px #000}
+#landingScreen .fx-champion p{font-size:19px;font-style:italic;font-weight:900;margin:4px 0}
+#landingScreen .fx-champion p em{color:#ffcf1d}
+#landingScreen .fx-news p{font-size:15px;line-height:1.35;margin:8px 0}
+#landingScreen .fx-news button{float:right;border:0;border-radius:50%;width:34px;height:34px;background:#0875ff;color:white;font-size:18px}
+#landingScreen .fx-footer{min-height:58px;display:flex;align-items:center;gap:22px;padding:8px 2%;background:#020b20;border-top:1px solid #086bff}
+#landingScreen .fx-footer b{font-size:18px}#landingScreen .fx-footer span{font-size:14px}
+#landingScreen .fx-footer button{border:0;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+#landingScreen .fx-footer .fx-social{margin-left:auto;font-size:20px}
+#landingScreen .fx-register-hidden{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#landingScreen .fx-feature:hover,#landingScreen .fx-shortcuts button:hover{transform:translateY(-3px);border-color:#8bdcff;filter:brightness(1.13)}
+@media(max-width:1050px){#landingScreen .fx-topbar{grid-template-columns:220px 1fr auto;padding:7px 1%}#landingScreen .fx-brand .fx-crown{font-size:40px}#landingScreen .fx-brand i{font-size:21px}#landingScreen .fx-brand b{font-size:27px}#landingScreen .fx-nav{gap:2px}#landingScreen .fx-navitem{min-width:82px;font-size:22px}#landingScreen .fx-navitem span{font-size:13px}#landingScreen .fx-online{display:none}#landingScreen .fx-hero{height:390px;grid-template-columns:22% 40% 38%}#landingScreen .fx-player{transform:scale(.82);transform-origin:bottom left}#landingScreen .fx-feature-row{grid-template-columns:1fr 1fr}#landingScreen .fx-shortcuts{grid-column:1/-1;min-height:130px}}
+@media(max-width:650px){#landingScreen .fx-topbar{height:auto;min-height:78px;grid-template-columns:1fr auto;gap:4px;padding:8px 10px}#landingScreen .fx-brand .fx-crown{font-size:34px}#landingScreen .fx-brand i{font-size:16px}#landingScreen .fx-brand b{font-size:22px}#landingScreen .fx-nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:0}#landingScreen .fx-navitem{height:52px;min-width:0;flex:1;border-radius:13px;font-size:19px}#landingScreen .fx-navitem span{font-size:10px}#landingScreen .fx-login{padding:10px 13px;font-size:12px}#landingScreen .fx-hero{height:auto;min-height:470px;grid-template-columns:28% 1fr;padding:15px 7px 18px}#landingScreen .fx-player{grid-column:1;grid-row:1;min-height:280px;transform:scale(.8);transform-origin:bottom left}#landingScreen .fx-hero-center{grid-column:2;grid-row:1;padding:5px 2px}#landingScreen .fx-title-logo span{font-size:clamp(38px,11vw,60px)}#landingScreen .fx-title-logo b{font-size:clamp(34px,10vw,56px)}#landingScreen .fx-title-logo i{font-size:39px;top:-26px;right:9%}#landingScreen .fx-hero-center h1{font-size:20px}#landingScreen .fx-hero-center p{font-size:13px}#landingScreen .fx-play{font-size:16px;padding:12px 15px}#landingScreen .fx-board-wrap{grid-column:1/-1;grid-row:2;height:185px;margin-top:0}#landingScreen .fx-board{width:68%;border-width:7px}#landingScreen .fx-bowl{font-size:13px;padding:8px}#landingScreen .fx-feature-row{grid-template-columns:1fr;padding:10px;gap:9px}#landingScreen .fx-feature{min-height:122px;padding:10px;gap:8px;border-radius:17px}#landingScreen .fx-feature-art{font-size:43px}#landingScreen .fx-feature-art.gamepad{font-size:52px}#landingScreen .fx-feature h2{font-size:22px}#landingScreen .fx-feature p{font-size:13px;margin-bottom:8px}#landingScreen .fx-feature b{font-size:12px;padding:8px 11px}#landingScreen .fx-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-height:100px}#landingScreen .fx-shortcuts button{font-size:10px;border-radius:12px}#landingScreen .fx-shortcuts button span{font-size:29px}#landingScreen .fx-bottom-row{grid-template-columns:1fr;padding:0 10px 10px;gap:8px}#landingScreen .fx-active,#landingScreen .fx-champion,#landingScreen .fx-news{min-height:105px;border-radius:16px;padding:10px}#landingScreen .fx-champion>span{font-size:55px}#landingScreen .fx-champion h2{font-size:24px}#landingScreen .fx-champion p{font-size:14px}#landingScreen .fx-footer{flex-wrap:wrap;justify-content:center;gap:10px;padding:12px 8px}#landingScreen .fx-footer .fx-social{margin-left:0}}
+</style>
 </head>
 
 <body>
@@ -2234,76 +2312,52 @@ td, th { overflow-wrap: anywhere; }
 <!-- MENU PRINCIPAL -->
 
 <section id="landingScreen" class="screen active">
-  <div class="flash-championship">
-    <header class="fc-header">
-      <div class="brand-mini" aria-label="Flash Gomoku"><span class="brand-crown">♛</span><span>Flash <b>Gomoku</b></span></div>
-      <nav class="landing-nav">
-        <button type="button" class="nav-link active" id="landingHomeBtn">⌂ <span data-i18n="navHome">Accueil</span></button>
-        <button type="button" class="nav-link" id="landingGameBtn">🎮 <span data-i18n="navGame">Jeu</span></button>
-        <button type="button" class="nav-link" id="landingAboutBtn">ⓘ <span data-i18n="navAbout">À propos</span></button>
+  <div class="flash-exact-home">
+    <header class="fx-topbar">
+      <div class="fx-brand"><span class="fx-crown">👑</span><span><i>FLASH</i><b>GOMOKU</b></span></div>
+      <nav class="fx-nav">
+        <button class="fx-navitem selected" id="landingHomeBtn">⌂<span>Accueil</span></button>
+        <button class="fx-navitem" id="fxRankingBtn">🏆<span>Classement</span></button>
+        <button class="fx-navitem" id="landingGameBtn">🎮<span>Flash Games</span></button>
+        <button class="fx-navitem" id="fxProfileBtn">♟<span>Profil</span></button>
+        <button class="fx-navitem" id="landingAboutBtn">❔<span>Aide</span></button>
       </nav>
-      <div class="fc-header-actions">
-        <div class="language-wrap">
-          <button class="language-button" id="languageButton" type="button">🌐 <span id="currentLanguage">Français</span> <span>⌄</span></button>
-          <div class="language-menu" id="languageMenu">
-            <button data-lang="fr">🇫🇷 Français</button><button data-lang="en">🇺🇸 English</button>
-            <button data-lang="es">🇪🇸 Español</button><button data-lang="ht">🇭🇹 Kreyòl Ayisyen</button>
-            <button data-lang="pt">🇧🇷 Português</button>
-          </div>
-        </div>
-        <button class="fc-login" id="landingLoginBtn">👤 <span data-i18n="login">Connexion</span></button>
-      </div>
+      <div class="fx-top-actions"><span class="fx-online"><i></i> En ligne : <b>842</b></span><button class="fx-login" id="landingLoginBtn">♟ &nbsp;Se connecter</button></div>
     </header>
 
-    <main class="fc-hero">
-      <div class="fc-stadium-glow"></div>
-      <div class="fc-player-art" aria-hidden="true"><div class="fc-player-aura"></div><div class="fc-player-head"></div><div class="fc-player-body"><span>FG</span></div></div>
-      <div class="fc-hero-copy">
-        <div class="fc-eyebrow"><span class="fc-live-dot"></span> PLATFÒM GAMING • FLASH GOMOKU</div>
-        <div class="fc-wordmark"><span>FLASH</span><strong>GOMOKU</strong><i>♛</i></div>
-        <h1>Jwe. Defye. <em>Monte.</em></h1>
-        <p>Antre nan konpetisyon an, teste estrateji w epi fè non w briye nan klasman Flash Gomoku.</p>
-        <div class="fc-hero-actions">
-          <button class="hero-btn gold" id="landingRegisterBtn">🚀 <span data-i18n="register">Créer un compte</span> <b>›</b></button>
-          <button class="hero-btn outline" id="landingAboutPill">ⓘ <span data-i18n="about">À propos</span> <b>›</b></button>
-        </div>
-        <div class="fc-trust-row"><span>🛡️ Jwèt an sekirite</span><span>⚡ Koneksyon rapid</span><span>🌍 Jwe ak moun toupatou</span></div>
+    <main class="fx-hero">
+      <div class="fx-stadium"></div>
+      <div class="fx-player"><div class="fx-player-halo"></div><div class="fx-head"></div><div class="fx-hood"></div><div class="fx-jacket"><span>👑<br/>MR JERY</span></div><div class="fx-arm"></div></div>
+      <div class="fx-hero-center">
+        <div class="fx-title-logo"><span>FLASH</span><b>GOMOKU</b><i>👑</i></div>
+        <h1>Jwe <em>•</em> Defye <em>•</em> Monte</h1>
+        <p>Montre kapasite w nan Gomoku,<br/>epi vin pi fò nan klasman an !</p>
+        <button class="fx-play" id="fcHeroPlay">▶ &nbsp; JWE KOUNYE A &nbsp; »</button>
       </div>
-      <div class="fc-board-scene" aria-label="Ilistrasyon tablo Gomoku">
-        <div class="fc-board-top"><span>FLASH ARENA</span><b>♛ MATCH STRATÉGIQUE</b></div>
-        <div class="fc-board">
-          <i class="fc-stone s0"></i><i class="fc-stone s1"></i><i class="fc-stone s2"></i><i class="fc-stone s3"></i><i class="fc-stone s4"></i><i class="fc-stone s5"></i><i class="fc-stone s6"></i><i class="fc-stone s7"></i><i class="fc-stone s8"></i><i class="fc-stone s9"></i><i class="fc-stone s10"></i><i class="fc-stone s11"></i><i class="fc-stone s12"></i><i class="fc-stone s13"></i><i class="fc-stone s14"></i><i class="fc-stone s15"></i><i class="fc-stone s16"></i><i class="fc-stone s17"></i><i class="fc-stone s18"></i><i class="fc-stone s19"></i><i class="fc-stone s20"></i><i class="fc-stone s21"></i><i class="fc-stone s22"></i><i class="fc-stone s23"></i><i class="fc-stone s24"></i>
-        </div>
-        <div class="fc-board-caption"><span>⚫</span> Chak mouvman konte <span>⚪</span></div>
-      </div>
+      <div class="fx-board-wrap"><div class="fx-board"><div class="fx-board-grid"></div>
+        <span class="fx-stone black p1"></span><span class="fx-stone white p2"></span><span class="fx-stone black p3"></span><span class="fx-stone white p4"></span><span class="fx-stone black p5"></span><span class="fx-stone white p6"></span><span class="fx-stone black p7"></span><span class="fx-stone white p8"></span><span class="fx-stone black p9"></span><span class="fx-stone white p10"></span><span class="fx-stone black p11"></span><span class="fx-stone white p12"></span><span class="fx-stone black p13"></span><span class="fx-stone white p14"></span><span class="fx-stone black p15"></span><span class="fx-stone white p16"></span><span class="fx-stone black p17"></span><span class="fx-stone white p18"></span><span class="fx-stone black p19"></span><span class="fx-stone white p20"></span>
+      </div><div class="fx-bowl fx-bowl-one">⚫ ⚪ ⚫</div><div class="fx-bowl fx-bowl-two">⚪ ⚪ ⚫</div></div>
     </main>
 
-    <section class="fc-main-cards">
-      <button class="fc-game-card fc-gomoku-card" id="fcGomokuAction" type="button">
-        <div class="fc-card-art fc-stones-art"><span>⚫</span><span>⚪</span></div>
-        <div><small>JWÈT PRINSIPAL</small><h2>Gomoku</h2><p>Defye lòt jwè. Montre estrateji w.</p><b>Antre nan jwèt la <i>›</i></b></div>
-      </button>
-      <button class="fc-game-card fc-flash-card" id="fcGamesAction" type="button">
-        <div class="fc-card-art fc-pad-art">🎮</div>
-        <div><small>PLIZYÈ JWÈT</small><h2>Flash Games</h2><p>Eksplore plis jwèt epi pran plezi.</p><b>Eksplore jwèt yo <i>›</i></b></div>
-      </button>
-      <div class="fc-quick-links">
-        <div class="fc-section-label">EKSPERYANS FLASH</div>
-        <div class="fc-quick-grid">
-          <div><span>🏆</span><b>Klasman</b><small>Monte nan nivo</small></div>
-          <div><span>👤</span><b>Pwofil</b><small>Swiv pwogrè w</small></div>
-          <div><span>⚔️</span><b>Defi &amp; Tounwa</b><small>Teste kapasite w</small></div>
-          <div><span>🎁</span><b>Rekonpans</b><small>Vize viktwa</small></div>
-        </div>
+    <section class="fx-feature-row">
+      <button class="fx-feature fx-gomoku" id="fcGomokuAction"><div class="fx-feature-art">⚫<br/><span>⚪</span></div><div><h2>Gomoku</h2><p>Jwe jwèt prensipal la</p><b>Antre nan jwèt la&nbsp; ❯</b></div></button>
+      <button class="fx-feature fx-games" id="fcGamesAction"><div class="fx-feature-art gamepad">🎮</div><div><h2>Flash Games</h2><p>Plizyè jwèt enteresan</p><b>Eksplore jwèt yo&nbsp; ❯</b></div></button>
+      <div class="fx-shortcuts">
+        <button id="fxRankTile"><span>🏆</span><b>Klasman<br/>Mondyal</b></button>
+        <button id="fxProfileTile"><span>🏅</span><b>Pwofil<br/>Pèsonèl</b></button>
+        <button id="fxTournamentTile"><span>⚔️</span><b>Defi ak<br/>Tounwa</b></button>
+        <button id="fxPrizeTile"><span>🎁</span><b>Prim<br/>Akademi</b></button>
       </div>
     </section>
 
-    <section class="fc-community-row">
-      <div class="fc-active-panel"><div class="fc-section-label">KOMINOTE FLASH</div><h3>Jwè yo fè Flash la vivan</h3><p>Jwenn advèsè, kreye koneksyon epi pataje pasyon pou jwèt.</p><div class="fc-avatar-line"><span>♟</span><span>🎮</span><span>⚽</span><span>🏀</span><span>＋</span></div></div>
-      <div class="fc-champion-panel"><div class="fc-trophy">🏆</div><div><small>DEFI W AP TANN OU</small><h2>VIN CHANPYON AN!</h2><p>Flash Gomoku — Game Different</p></div></div>
-      <div class="fc-news-panel"><div class="fc-section-label">BYENVENI SOU FLASH</div><h3>Nou kontan wè w!</h3><p>Jwe, leve defi, epi monte nan klasman an.</p><button type="button" id="fcNewsJoin">Kòmanse kounye a ›</button></div>
+    <section class="fx-bottom-row">
+      <div class="fx-active"><h3>⚡ Jwè Aktif Kounye a</h3><b><i></i> 842 jwè anliy</b><div class="fx-avatars"><span>⚽</span><span>🏀</span><span>🚘</span><span>🥋</span><span>🦁</span><span>＋</span></div></div>
+      <div class="fx-champion"><span>🏆</span><div><h2>VIN CHANPYON AN !</h2><p>Flash Gomoku — <em>Game Different</em></p></div></div>
+      <div class="fx-news"><h3>📢 Nouvèl &amp; Mizajou</h3><p>Byenvini sou Flash Gomoku !<br/>Jwe, defi, epi monte nan klasman an.</p><button id="fcNewsJoin">❯</button></div>
     </section>
-    <footer class="fc-footer"><span>♛ Flash Gomoku</span><span>Jwe • Defi • Gagne</span><button type="button" id="fcFooterAbout">Sipò &amp; Enfòmasyon</button></footer>
+    <footer class="fx-footer"><b>👑 Flash Gomoku</b><span>Play • Compete • Win</span><button id="fcFooterAbout">♙ Sipò</button><button id="fxRulesBtn">▤ Règlement</button><button id="fcFooterAbout2">✉ Kontakte</button><span class="fx-social">🔴　🔵　🟣</span></footer>
+    <button id="landingRegisterBtn" class="fx-register-hidden" type="button">Créer un compte</button>
+    <button id="landingAboutPill" class="fx-register-hidden" type="button">À propos</button>
   </div>
 </section>
 <section id="homeScreen" class="screen">
