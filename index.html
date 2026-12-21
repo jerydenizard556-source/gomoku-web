@@ -10440,5 +10440,17 @@ body{
 <script id="flash-championship-home-actions">
 (()=>{const byId=id=>document.getElementById(id);byId('fcGomokuAction')?.addEventListener('click',()=>showScreen('localScreen'));byId('fcGamesAction')?.addEventListener('click',()=>{const el=byId('landingGameBtn');if(el)el.click();});byId('fcNewsJoin')?.addEventListener('click',()=>byId('landingRegisterBtn')?.click());byId('fcFooterAbout')?.addEventListener('click',()=>showScreen('aboutScreen'));})();
 </script>
+<script id="flash-gomoku-reference-home-actions">
+(()=>{const el=id=>document.getElementById(id);const click=id=>el(id)?.click();const run=(fn)=>{try{if(typeof fn==="function")fn();}catch(e){console.warn("Flash home action:",e);}};
+el("landingHomeBtn")?.addEventListener("click",()=>{if(typeof showScreen==="function")showScreen("landingScreen");});
+el("fcHeroPlay")?.addEventListener("click",()=>{if(typeof showScreen==="function")showScreen("localScreen");});
+["fxRankingBtn","fxRankTile"].forEach(id=>el(id)?.addEventListener("click",()=>{if(typeof openRankingScreen==="function")run(openRankingScreen);else click("dashboardRankingBtn");}));
+["fxProfileBtn","fxProfileTile"].forEach(id=>el(id)?.addEventListener("click",()=>click("profileBtn")));
+el("fxTournamentTile")?.addEventListener("click",()=>{if(typeof showScreen==="function")showScreen("tournamentScreen");});
+el("fxPrizeTile")?.addEventListener("click",()=>{if(typeof showScreen==="function")showScreen("premiumScreen");});
+el("fxRulesBtn")?.addEventListener("click",()=>{if(typeof showScreen==="function")showScreen("aboutScreen");});
+el("fcFooterAbout2")?.addEventListener("click",()=>{if(typeof showScreen==="function")showScreen("aboutScreen");});
+})();
+</script>
 </body>
 </html>
