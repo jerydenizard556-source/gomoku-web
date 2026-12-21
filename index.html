@@ -2191,161 +2191,6 @@ td, th { overflow-wrap: anywhere; }
 #tournamentScreen .mrj-simple-tournament-item .tournament-actions button{min-height:40px;padding:9px 13px}
 </style>
 
-<style id="flash-championship-home">
-#landingScreen{background:#030916!important;color:#fff}
-#landingScreen .flash-championship{--fc-blue:#087dff;--fc-gold:#f7bd35;min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 72% 28%,rgba(0,104,255,.34),transparent 35%),radial-gradient(ellipse at 10% 70%,rgba(0,61,155,.26),transparent 36%),linear-gradient(135deg,#020711,#071a36 54%,#020711);font-family:Inter,Segoe UI,Arial,sans-serif;position:relative}
-#landingScreen .flash-championship:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(35,123,228,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(35,123,228,.16) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
-#landingScreen .fc-header{height:78px;display:flex;align-items:center;gap:25px;padding:0 clamp(16px,4vw,60px);border-bottom:1px solid #1a4d86;background:rgba(2,8,22,.88);position:relative;z-index:5}
-#landingScreen .fc-header .brand-mini{font-size:24px}
-#landingScreen .fc-header .landing-nav{display:flex;gap:5px;margin:auto}
-#landingScreen .fc-header-actions{display:flex;align-items:center;gap:12px}
-#landingScreen .fc-login{border:1px solid #167eff;border-radius:24px;padding:12px 19px;background:linear-gradient(135deg,#087dff,#0649bd);color:#fff;font-weight:900;cursor:pointer}
-#landingScreen .fc-hero{min-height:510px;display:grid;grid-template-columns:minmax(320px,1.02fr) minmax(320px,1fr);align-items:center;gap:20px;padding:54px clamp(20px,5vw,76px) 42px;position:relative;isolation:isolate}
-#landingScreen .fc-stadium-glow{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 70% 50%,rgba(0,126,255,.35),transparent 48%),linear-gradient(180deg,transparent 75%,#06132b)}
-#landingScreen .fc-player-art{position:absolute;left:-25px;bottom:0;width:270px;height:370px;opacity:.52;pointer-events:none;z-index:-1;filter:drop-shadow(0 0 35px #087dff)}
-#landingScreen .fc-player-aura{position:absolute;inset:25px 0 0;border-radius:50%;background:radial-gradient(ellipse,#087dff66,transparent 68%)}
-#landingScreen .fc-player-head{position:absolute;top:38px;left:94px;width:90px;height:105px;border-radius:48% 48% 44% 44%;background:linear-gradient(135deg,#a96843,#3a1c19 78%);box-shadow:inset -12px -8px 0 #251a20}
-#landingScreen .fc-player-body{position:absolute;bottom:-50px;left:30px;width:225px;height:270px;border-radius:48% 48% 0 0;background:linear-gradient(110deg,#0c2448,#071326 55%,#123d77);border:2px solid #1b78dc;display:grid;place-items:center}
-#landingScreen .fc-player-body span{font-size:45px;font-weight:1000;color:#f6bd37;text-shadow:0 0 18px #087dff}
-#landingScreen .fc-hero-copy{max-width:610px;position:relative;z-index:2;padding-left:clamp(0px,5vw,65px)}
-#landingScreen .fc-eyebrow{font-size:11px;font-weight:900;letter-spacing:2px;color:#8fc8ff;margin-bottom:14px}
-#landingScreen .fc-live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#21e58b;box-shadow:0 0 12px #21e58b;margin-right:8px}
-#landingScreen .fc-wordmark{position:relative;display:flex;flex-direction:column;font-weight:1000;font-style:italic;line-height:.82;letter-spacing:-3px;font-size:clamp(52px,7vw,88px);text-shadow:4px 5px 0 #06101e}
-#landingScreen .fc-wordmark span{color:#f1f5ff}
-#landingScreen .fc-wordmark strong{color:#ffc22e}
-#landingScreen .fc-wordmark i{position:absolute;left:48%;top:-28px;font-size:48px;color:#ffca45;font-style:normal;text-shadow:0 0 20px #ffb21b}
-#landingScreen .fc-hero-copy h1{font-size:clamp(28px,3vw,42px);margin:20px 0 10px;font-weight:950}
-#landingScreen .fc-hero-copy h1 em{font-style:normal;color:#ffc33c}
-#landingScreen .fc-hero-copy>p{font-size:17px;line-height:1.65;color:#c6d8ef;max-width:530px}
-#landingScreen .fc-hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:23px 0}
-#landingScreen .fc-hero-actions .hero-btn{min-width:190px}
-#landingScreen .fc-trust-row{display:flex;flex-wrap:wrap;gap:15px;color:#b8cce5;font-size:12px;font-weight:700}
-#landingScreen .fc-board-scene{width:min(100%,550px);justify-self:center;transform:perspective(900px) rotateX(13deg) rotateZ(-7deg);padding:18px;border:7px solid #8a4e1e;border-radius:17px;background:linear-gradient(135deg,#e8b36d,#9b5a26);box-shadow:0 30px 65px #000b,0 0 38px #087dff88;position:relative}
-#landingScreen .fc-board-top{display:flex;justify-content:space-between;gap:10px;color:#46250e;font-size:10px;font-weight:1000;margin:0 2px 12px}
-#landingScreen .fc-board{aspect-ratio:1.35;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);background-color:#dca96b;background-image:linear-gradient(#75451e 1px,transparent 1px),linear-gradient(90deg,#75451e 1px,transparent 1px);background-size:20% 20%;border:2px solid #714018;position:relative}
-#landingScreen .fc-stone{width:34px;height:34px;max-width:72%;max-height:72%;border-radius:50%;align-self:center;justify-self:center;background:radial-gradient(circle at 30% 25%,#fff,#cbd5e1 58%,#667085);box-shadow:0 5px 7px #42250e88}
-#landingScreen .fc-stone:nth-child(3n){background:radial-gradient(circle at 30% 25%,#68758a,#101827 65%,#020617)}
-#landingScreen .fc-stone.s2{grid-area:2/2}.fc-stone.s3{grid-area:2/3}.fc-stone.s7{grid-area:2/4}.fc-stone.s8{grid-area:3/2}.fc-stone.s9{grid-area:3/3}.fc-stone.s10{grid-area:3/4}.fc-stone.s11{grid-area:3/5}.fc-stone.s13{grid-area:4/2}.fc-stone.s14{grid-area:4/3}.fc-stone.s16{grid-area:4/4}.fc-stone.s18{grid-area:5/3}
-#landingScreen .fc-board-caption{display:flex;justify-content:center;align-items:center;gap:12px;color:#4b2b12;font-weight:900;font-size:12px;padding-top:12px}
-#landingScreen .fc-main-cards{display:grid;grid-template-columns:1fr 1fr minmax(250px,.92fr);gap:15px;padding:0 clamp(16px,3vw,46px) 24px;position:relative;z-index:2}
-#landingScreen .fc-game-card{min-width:0;display:flex;align-items:center;gap:16px;text-align:left;padding:17px;border-radius:18px;border:1px solid #087dff;background:linear-gradient(145deg,#0b2850,#061329);color:#fff;box-shadow:0 12px 30px #0005;cursor:pointer}
-#landingScreen .fc-game-card:hover{transform:translateY(-3px);border-color:#ffc13a}
-#landingScreen .fc-game-card h2{margin:6px 0;font-size:25px}
-#landingScreen .fc-game-card p{margin:0 0 12px;color:#a9c8eb;font-size:13px;line-height:1.4}
-#landingScreen .fc-game-card small{color:#69baff;font-size:9px;font-weight:900;letter-spacing:1.5px}
-#landingScreen .fc-game-card b{color:#ffca45;font-size:12px}
-#landingScreen .fc-game-card b i{font-style:normal;font-size:20px;margin-left:5px}
-#landingScreen .fc-card-art{width:112px;min-width:112px;height:105px;display:grid;place-items:center;border-radius:15px;background:radial-gradient(circle,#087dff55,#061329 70%);font-size:58px}
-#landingScreen .fc-stones-art{display:flex;align-items:center;justify-content:center}
-#landingScreen .fc-stones-art span{font-size:57px;filter:drop-shadow(0 5px 5px #000)}
-#landingScreen .fc-pad-art{font-size:67px}
-#landingScreen .fc-quick-links{padding:15px;border-radius:18px;border:1px solid #126ed0;background:linear-gradient(145deg,#092653,#061329)}
-#landingScreen .fc-section-label{font-size:10px;font-weight:1000;letter-spacing:1.5px;color:#ffca45;margin-bottom:12px}
-#landingScreen .fc-quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#landingScreen .fc-quick-grid>div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 5px;border-radius:12px;background:#071a36;border:1px solid #164d8d}
-#landingScreen .fc-quick-grid span{font-size:24px}
-#landingScreen .fc-quick-grid b{font-size:12px}
-#landingScreen .fc-quick-grid small{font-size:9px;color:#92b8e3}
-#landingScreen .fc-community-row{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:14px;padding:0 clamp(16px,3vw,46px) 25px;position:relative;z-index:2}
-#landingScreen .fc-active-panel,#landingScreen .fc-champion-panel,#landingScreen .fc-news-panel{min-width:0;padding:17px;border:1px solid #145ca7;border-radius:17px;background:linear-gradient(145deg,#0b2448,#040e20);box-shadow:0 10px 28px #0004}
-#landingScreen .fc-active-panel h3,#landingScreen .fc-news-panel h3{font-size:17px;margin:4px 0 7px}
-#landingScreen .fc-active-panel p,#landingScreen .fc-news-panel p{font-size:12px;color:#aac4e4;line-height:1.5;margin:0}
-#landingScreen .fc-avatar-line{display:flex;gap:7px;margin-top:13px}
-#landingScreen .fc-avatar-line span{width:35px;height:35px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#145ca7,#08172e);border:1px solid #338be8;font-size:18px}
-#landingScreen .fc-champion-panel{display:flex;align-items:center;justify-content:center;gap:16px;border-color:#c28d20;background:linear-gradient(110deg,#172b4c,#30210b,#09162c)}
-#landingScreen .fc-trophy{font-size:65px;filter:drop-shadow(0 0 16px #ffbe32)}
-#landingScreen .fc-champion-panel small{font-size:9px;color:#ffd15c;font-weight:900;letter-spacing:1.4px}
-#landingScreen .fc-champion-panel h2{font-size:clamp(19px,2vw,28px);margin:5px 0;color:#ffca3b}
-#landingScreen .fc-champion-panel p{margin:0;color:#dce8f8;font-size:12px}
-#landingScreen .fc-news-panel button{margin-top:11px;border:0;background:transparent;color:#ffcb43;font-weight:900;cursor:pointer}
-#landingScreen .fc-footer{min-height:60px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(16px,4vw,55px);border-top:1px solid #174a80;background:#020914;color:#a9bed8;font-size:12px;position:relative;z-index:2}
-#landingScreen .fc-footer span:first-child{font-size:16px;color:#ffca45;font-weight:900}
-#landingScreen .fc-footer button{border:0;background:none;color:#d6e6f8;cursor:pointer}
-@media(max-width:980px){#landingScreen .fc-hero{padding-left:25px;padding-right:25px}#landingScreen .fc-main-cards{grid-template-columns:1fr 1fr}#landingScreen .fc-quick-links{grid-column:1/-1}#landingScreen .fc-community-row{grid-template-columns:1fr 1fr}#landingScreen .fc-champion-panel{grid-column:1/-1;grid-row:1}}
-@media(max-width:650px){#landingScreen .fc-header{height:auto;min-height:68px;padding:10px 13px;gap:8px;flex-wrap:wrap}#landingScreen .fc-header .brand-mini{font-size:18px}#landingScreen .fc-header .brand-crown{font-size:24px}#landingScreen .fc-header .landing-nav{order:3;width:100%;justify-content:center}#landingScreen .fc-header .nav-link{padding:8px 10px;font-size:12px}#landingScreen .fc-header-actions{margin-left:auto}#landingScreen .fc-header .language-button{height:36px;padding:0 8px;font-size:11px}#landingScreen .fc-login{padding:9px 11px;font-size:11px}#landingScreen .fc-hero{grid-template-columns:1fr;gap:22px;padding:35px 17px 28px;min-height:auto}#landingScreen .fc-hero-copy{padding-left:0}#landingScreen .fc-player-art{width:155px;height:220px;left:auto;right:-35px;opacity:.25}#landingScreen .fc-wordmark{font-size:58px}#landingScreen .fc-wordmark i{font-size:34px;top:-18px}#landingScreen .fc-hero-copy h1{font-size:29px}#landingScreen .fc-hero-copy>p{font-size:14px}#landingScreen .fc-trust-row{font-size:10px;gap:8px}#landingScreen .fc-board-scene{width:92%;padding:11px;transform:perspective(700px) rotateX(8deg) rotateZ(-4deg)}#landingScreen .fc-stone{width:23px;height:23px}#landingScreen .fc-main-cards{grid-template-columns:1fr;padding:0 13px 18px}#landingScreen .fc-game-card{padding:13px;gap:11px}#landingScreen .fc-card-art{width:86px;min-width:86px;height:86px;font-size:48px}#landingScreen .fc-stones-art span{font-size:43px}#landingScreen .fc-game-card h2{font-size:21px}#landingScreen .fc-community-row{grid-template-columns:1fr;padding:0 13px 18px}#landingScreen .fc-champion-panel{grid-column:auto;grid-row:auto}#landingScreen .fc-footer{flex-wrap:wrap;justify-content:center;text-align:center}}
-@media(prefers-reduced-motion:no-preference){#landingScreen .fc-live-dot{animation:fcPulse 1.8s infinite}#landingScreen .fc-game-card{transition:transform .2s,border-color .2s}@keyframes fcPulse{50%{box-shadow:0 0 0 7px #21e58b22}}}
-</style>
-
-<style id="flash-gomoku-reference-home">
-html,body{background:#020b20!important}
-body:has(#landingScreen.active) .app{width:100%;max-width:none;margin:0;padding:0}
-#landingScreen{width:100%;margin:0;padding:0;color:#fff}
-#landingScreen .flash-exact-home{width:100%;min-height:100vh;overflow:hidden;background:#03112e;color:#fff;font-family:Arial,Helvetica,sans-serif}
-#landingScreen .fx-topbar{height:92px;display:grid;grid-template-columns:330px 1fr auto;align-items:center;gap:16px;padding:8px 2%;background:linear-gradient(100deg,#02091c,#06132c 55%,#02091c);border-bottom:2px solid #087cff;box-shadow:0 5px 24px #006cff55;position:relative;z-index:4}
-#landingScreen .fx-brand{display:flex;align-items:center;gap:8px;font-style:italic;font-weight:1000;line-height:.85;text-shadow:0 3px 4px #000}
-#landingScreen .fx-brand .fx-crown{font-size:52px;filter:drop-shadow(0 0 8px #ffbd26)}
-#landingScreen .fx-brand i{display:block;font-size:27px;color:#fff}
-#landingScreen .fx-brand b{display:block;font-size:34px;color:#ffbd12;letter-spacing:-1px}
-#landingScreen .fx-nav{display:flex;justify-content:center;align-items:center;gap:12px;height:100%}
-#landingScreen .fx-navitem{height:72px;min-width:112px;border:0;border-radius:25px;background:transparent;color:#fff;font-size:27px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;text-shadow:0 2px 4px #000}
-#landingScreen .fx-navitem span{font-size:17px}
-#landingScreen .fx-navitem.selected{background:linear-gradient(#126cf5,#0644c4);border:1px solid #2894ff;box-shadow:0 0 20px #007bff88}
-#landingScreen .fx-top-actions{display:flex;align-items:center;gap:16px}
-#landingScreen .fx-online{white-space:nowrap;border:1px solid #087b56;border-radius:28px;padding:14px 18px;background:#052b2b;color:#baffd6;font-size:16px}
-#landingScreen .fx-online i,#landingScreen .fx-active h3+i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#00e78b;box-shadow:0 0 12px #00e78b;margin-right:5px}
-#landingScreen .fx-login{border:1px solid #198dff;border-radius:28px;padding:15px 22px;background:linear-gradient(110deg,#0878ff,#0646c9);color:white;font-size:17px;font-weight:900;white-space:nowrap;cursor:pointer;box-shadow:0 0 15px #087bff66}
-#landingScreen .fx-hero{height:430px;position:relative;display:grid;grid-template-columns:25% 39% 36%;align-items:center;padding:0 2%;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#078dff 0,#0648ae 30%,#031a50 63%,#020b28 100%);border-bottom:2px solid #087cff;overflow:hidden}
-#landingScreen .fx-stadium{position:absolute;inset:0;z-index:-1;background:repeating-conic-gradient(from 0deg at 50% 8%,#28b7ff14 0deg 1deg,transparent 1deg 12deg),radial-gradient(ellipse at 50% 0,#30baff99,transparent 48%),linear-gradient(180deg,#0756c8aa,transparent 60%);filter:saturate(1.5)}
-#landingScreen .fx-player{height:100%;position:relative;align-self:end;min-width:0;background-image:url("data:image/webp;base64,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");background-repeat:no-repeat;background-position:left bottom;background-size:contain;filter:drop-shadow(0 0 18px #078bff)}
-#landingScreen .fx-player>*{display:none!important}
-#landingScreen .fx-player-halo{position:absolute;width:260px;height:260px;left:10%;top:22%;border-radius:50%;background:#00aaff66;filter:blur(28px)}
-#landingScreen .fx-head{position:absolute;width:128px;height:145px;left:23%;top:2%;border-radius:48% 48% 43% 43%;background:radial-gradient(circle at 65% 35%,#f4c19b 0 10%,#a75a36 40%,#3b1d1a 73%);box-shadow:0 -22px 0 12px #101322;transform:rotate(-9deg)}
-#landingScreen .fx-hood{position:absolute;width:235px;height:260px;left:5%;top:29%;border-radius:48% 48% 8% 8%;background:linear-gradient(125deg,#0c74dd,#061c53 62%,#020b28);clip-path:polygon(18% 0,80% 0,100% 100%,0 100%);box-shadow:0 0 25px #009dff}
-#landingScreen .fx-jacket{position:absolute;left:13%;top:43%;width:190px;height:180px;display:grid;place-items:center;color:#ffcf3f;font-weight:1000;font-size:21px;text-align:center;text-shadow:0 3px 5px #000}
-#landingScreen .fx-arm{position:absolute;left:3%;top:48%;width:180px;height:55px;border-radius:40px;background:linear-gradient(90deg,#b86d4c,#f2b28b,#0b56a9);transform:rotate(-18deg);box-shadow:0 0 14px #111}
-#landingScreen .fx-hero-center{text-align:center;position:relative;z-index:2;padding:0 8px;text-shadow:0 4px 7px #000}
-#landingScreen .fx-title-logo{position:relative;display:flex;flex-direction:column;align-items:center;font-weight:1000;font-style:italic;line-height:.82;letter-spacing:-3px;filter:drop-shadow(0 6px 3px #000)}
-#landingScreen .fx-title-logo span{font-size:clamp(55px,6.5vw,91px);color:#f4f6ff;-webkit-text-stroke:2px #071d4b}
-#landingScreen .fx-title-logo b{font-size:clamp(54px,6.2vw,88px);color:#ffbd08;-webkit-text-stroke:2px #5a2400;text-shadow:0 5px 0 #a94b00}
-#landingScreen .fx-title-logo i{position:absolute;top:-40px;right:17%;font-size:67px;font-style:normal}
-#landingScreen .fx-hero-center h1{font-size:clamp(25px,3vw,40px);font-style:italic;margin:14px 0 6px}
-#landingScreen .fx-hero-center h1 em{color:#ffd21b}
-#landingScreen .fx-hero-center p{font-size:19px;font-weight:800;line-height:1.35;margin:8px 0 17px}
-#landingScreen .fx-play{border:2px solid #ffed3b;border-radius:50px;padding:15px 38px;background:linear-gradient(180deg,#fff13b,#ff9b00);color:#311800;font-size:27px;font-weight:1000;box-shadow:0 0 0 4px #ffb30055,0 0 26px #ffc400;cursor:pointer}
-#landingScreen .fx-board-wrap{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
-#landingScreen .fx-board{width:min(95%,530px);aspect-ratio:1.42;position:relative;transform:perspective(850px) rotateX(54deg) rotateZ(-13deg);border:12px solid #8d4c17;border-radius:12px;background-color:#dca45a;background-image:linear-gradient(#583714 1.4px,transparent 1.4px),linear-gradient(90deg,#583714 1.4px,transparent 1.4px);background-size:6.25% 10%;box-shadow:0 30px 20px #0009,0 0 24px #21baff}
-#landingScreen .fx-stone{position:absolute;width:7.5%;aspect-ratio:1;border-radius:50%;z-index:2;box-shadow:inset -5px -7px 9px #0007,0 4px 4px #0009}
-#landingScreen .fx-stone.black{background:radial-gradient(circle at 30% 25%,#aaa,#080808 60%)}
-#landingScreen .fx-stone.white{background:radial-gradient(circle at 30% 25%,#fff,#d6dce8 72%)}
-#landingScreen .p1{left:22%;top:23%}#landingScreen .p2{left:31%;top:23%}#landingScreen .p3{left:40%;top:23%}#landingScreen .p4{left:49%;top:23%}#landingScreen .p5{left:58%;top:23%}#landingScreen .p6{left:31%;top:34%}#landingScreen .p7{left:40%;top:34%}#landingScreen .p8{left:49%;top:34%}#landingScreen .p9{left:58%;top:34%}#landingScreen .p10{left:67%;top:34%}#landingScreen .p11{left:22%;top:45%}#landingScreen .p12{left:31%;top:45%}#landingScreen .p13{left:40%;top:45%}#landingScreen .p14{left:49%;top:45%}#landingScreen .p15{left:58%;top:45%}#landingScreen .p16{left:67%;top:45%}#landingScreen .p17{left:31%;top:56%}#landingScreen .p18{left:40%;top:56%}#landingScreen .p19{left:49%;top:56%}#landingScreen .p20{left:58%;top:56%}
-#landingScreen .fx-bowl{position:absolute;right:0;border-radius:50%;padding:13px;background:radial-gradient(ellipse,#a66b31,#3a1907);font-size:22px;box-shadow:0 7px 14px #0009}
-#landingScreen .fx-bowl-one{top:22%}#landingScreen .fx-bowl-two{bottom:14%}
-#landingScreen .fx-feature-row{display:grid;grid-template-columns:1.05fr 1.05fr 1.25fr;gap:14px;padding:12px 2% 10px;background:linear-gradient(180deg,#0752ba,#031947)}
-#landingScreen .fx-feature{min-width:0;min-height:172px;display:flex;align-items:center;gap:18px;padding:14px 18px;border:2px solid #078eff;border-radius:24px;background:linear-gradient(145deg,#071d4b,#06112d);color:#fff;text-align:left;box-shadow:0 7px 18px #0007;cursor:pointer}
-#landingScreen .fx-feature-art{width:38%;flex:0 0 38%;font-size:58px;text-align:center;line-height:.8;filter:drop-shadow(0 0 13px #09aaff)}
-#landingScreen .fx-feature-art span{display:inline-block;margin-left:20px}
-#landingScreen .fx-feature-art.gamepad{font-size:75px}
-#landingScreen .fx-feature h2{font-size:29px;margin:0 0 5px}
-#landingScreen .fx-feature p{font-size:17px;margin:0 0 14px}
-#landingScreen .fx-feature b{display:inline-block;padding:10px 19px;border-radius:28px;background:linear-gradient(#087aff,#053ac8);border:1px solid #168eff;font-size:16px;white-space:nowrap}
-#landingScreen .fx-shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-#landingScreen .fx-shortcuts button{border:1px solid #087dff;border-radius:18px;background:linear-gradient(145deg,#08295d,#06132f);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:900;box-shadow:0 6px 14px #0007;cursor:pointer}
-#landingScreen .fx-shortcuts button span{font-size:44px;filter:drop-shadow(0 0 8px #169bff)}
-#landingScreen .fx-bottom-row{display:grid;grid-template-columns:1fr 1.6fr 1.12fr;gap:15px;padding:4px 2% 13px;background:linear-gradient(180deg,#031947,#020e2b)}
-#landingScreen .fx-active,#landingScreen .fx-champion,#landingScreen .fx-news{min-height:130px;border:2px solid #087cff;border-radius:23px;background:linear-gradient(145deg,#081d49,#04112c);box-shadow:0 6px 16px #0008;padding:12px 17px}
-#landingScreen .fx-active h3,#landingScreen .fx-news h3{margin:0 0 8px;font-size:18px}
-#landingScreen .fx-active>b{font-size:14px}
-#landingScreen .fx-active>b i{display:inline-block;width:10px;height:10px;background:#00e78b;border-radius:50%}
-#landingScreen .fx-avatars{display:flex;gap:8px;margin-top:8px}
-#landingScreen .fx-avatars span{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;border:1px solid #58bfff;background:linear-gradient(145deg,#174b91,#07142d);font-size:26px}
-#landingScreen .fx-champion{display:flex;align-items:center;justify-content:center;gap:20px;background:linear-gradient(100deg,#06245a,#0a2a65,#031637)}
-#landingScreen .fx-champion>span{font-size:83px;filter:drop-shadow(0 0 13px #ffbf00)}
-#landingScreen .fx-champion h2{font-size:clamp(23px,2.6vw,38px);font-style:italic;color:#ffcb13;margin:0;text-shadow:0 3px 5px #000}
-#landingScreen .fx-champion p{font-size:19px;font-style:italic;font-weight:900;margin:4px 0}
-#landingScreen .fx-champion p em{color:#ffcf1d}
-#landingScreen .fx-news p{font-size:15px;line-height:1.35;margin:8px 0}
-#landingScreen .fx-news button{float:right;border:0;border-radius:50%;width:34px;height:34px;background:#0875ff;color:white;font-size:18px}
-#landingScreen .fx-footer{min-height:58px;display:flex;align-items:center;gap:22px;padding:8px 2%;background:#020b20;border-top:1px solid #086bff}
-#landingScreen .fx-footer b{font-size:18px}#landingScreen .fx-footer span{font-size:14px}
-#landingScreen .fx-footer button{border:0;background:transparent;color:#fff;font-weight:700;cursor:pointer}
-#landingScreen .fx-footer .fx-social{margin-left:auto;font-size:20px}
-#landingScreen .fx-register-hidden{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-#landingScreen .fx-feature:hover,#landingScreen .fx-shortcuts button:hover{transform:translateY(-3px);border-color:#8bdcff;filter:brightness(1.13)}
-@media(max-width:1050px){#landingScreen .fx-topbar{grid-template-columns:220px 1fr auto;padding:7px 1%}#landingScreen .fx-brand .fx-crown{font-size:40px}#landingScreen .fx-brand i{font-size:21px}#landingScreen .fx-brand b{font-size:27px}#landingScreen .fx-nav{gap:2px}#landingScreen .fx-navitem{min-width:82px;font-size:22px}#landingScreen .fx-navitem span{font-size:13px}#landingScreen .fx-online{display:none}#landingScreen .fx-hero{height:390px;grid-template-columns:22% 40% 38%}#landingScreen .fx-player{transform:scale(.82);transform-origin:bottom left}#landingScreen .fx-feature-row{grid-template-columns:1fr 1fr}#landingScreen .fx-shortcuts{grid-column:1/-1;min-height:130px}}
-@media(max-width:650px){#landingScreen .fx-topbar{height:auto;min-height:78px;grid-template-columns:1fr auto;gap:4px;padding:8px 10px}#landingScreen .fx-brand .fx-crown{font-size:34px}#landingScreen .fx-brand i{font-size:16px}#landingScreen .fx-brand b{font-size:22px}#landingScreen .fx-nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:0}#landingScreen .fx-navitem{height:52px;min-width:0;flex:1;border-radius:13px;font-size:19px}#landingScreen .fx-navitem span{font-size:10px}#landingScreen .fx-login{padding:10px 13px;font-size:12px}#landingScreen .fx-hero{height:auto;min-height:470px;grid-template-columns:28% 1fr;padding:15px 7px 18px}#landingScreen .fx-player{grid-column:1;grid-row:1;min-height:280px;transform:scale(.8);transform-origin:bottom left}#landingScreen .fx-hero-center{grid-column:2;grid-row:1;padding:5px 2px}#landingScreen .fx-title-logo span{font-size:clamp(38px,11vw,60px)}#landingScreen .fx-title-logo b{font-size:clamp(34px,10vw,56px)}#landingScreen .fx-title-logo i{font-size:39px;top:-26px;right:9%}#landingScreen .fx-hero-center h1{font-size:20px}#landingScreen .fx-hero-center p{font-size:13px}#landingScreen .fx-play{font-size:16px;padding:12px 15px}#landingScreen .fx-board-wrap{grid-column:1/-1;grid-row:2;height:185px;margin-top:0}#landingScreen .fx-board{width:68%;border-width:7px}#landingScreen .fx-bowl{font-size:13px;padding:8px}#landingScreen .fx-feature-row{grid-template-columns:1fr;padding:10px;gap:9px}#landingScreen .fx-feature{min-height:122px;padding:10px;gap:8px;border-radius:17px}#landingScreen .fx-feature-art{font-size:43px}#landingScreen .fx-feature-art.gamepad{font-size:52px}#landingScreen .fx-feature h2{font-size:22px}#landingScreen .fx-feature p{font-size:13px;margin-bottom:8px}#landingScreen .fx-feature b{font-size:12px;padding:8px 11px}#landingScreen .fx-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-height:100px}#landingScreen .fx-shortcuts button{font-size:10px;border-radius:12px}#landingScreen .fx-shortcuts button span{font-size:29px}#landingScreen .fx-bottom-row{grid-template-columns:1fr;padding:0 10px 10px;gap:8px}#landingScreen .fx-active,#landingScreen .fx-champion,#landingScreen .fx-news{min-height:105px;border-radius:16px;padding:10px}#landingScreen .fx-champion>span{font-size:55px}#landingScreen .fx-champion h2{font-size:24px}#landingScreen .fx-champion p{font-size:14px}#landingScreen .fx-footer{flex-wrap:wrap;justify-content:center;gap:10px;padding:12px 8px}#landingScreen .fx-footer .fx-social{margin-left:0}}
-</style>
-
-
 </head>
 
 <body>
@@ -2363,54 +2208,66 @@ body:has(#landingScreen.active) .app{width:100%;max-width:none;margin:0;padding:
 <!-- MENU PRINCIPAL -->
 
 <section id="landingScreen" class="screen active">
-  <div class="flash-exact-home">
-    <header class="fx-topbar">
-      <div class="fx-brand"><span class="fx-crown">👑</span><span><i>FLASH</i><b>GOMOKU</b></span></div>
-      <nav class="fx-nav">
-        <button class="fx-navitem selected" id="landingHomeBtn">⌂<span>Accueil</span></button>
-        <button class="fx-navitem" id="fxRankingBtn">🏆<span>Classement</span></button>
-        <button class="fx-navitem" id="landingGameBtn">🎮<span>Flash Games</span></button>
-        <button class="fx-navitem" id="fxProfileBtn">♟<span>Profil</span></button>
-        <button class="fx-navitem" id="landingAboutBtn">❔<span>Aide</span></button>
-      </nav>
-      <div class="fx-top-actions"><span class="fx-online"><i></i> En ligne : <b>842</b></span><button class="fx-login" id="landingLoginBtn">♟ &nbsp;Se connecter</button></div>
-    </header>
 
-    <main class="fx-hero">
-      <div class="fx-stadium"></div>
-      <div class="fx-player"><div class="fx-player-halo"></div><div class="fx-head"></div><div class="fx-hood"></div><div class="fx-jacket"><span>👑<br/>MR JERY</span></div><div class="fx-arm"></div></div>
-      <div class="fx-hero-center">
-        <div class="fx-title-logo"><span>FLASH</span><b>GOMOKU</b><i>👑</i></div>
-        <h1>Jwe <em>•</em> Defye <em>•</em> Monte</h1>
-        <p>Montre kapasite w nan Gomoku,<br/>epi vin pi fò nan klasman an !</p>
-        <button class="fx-play" id="fcHeroPlay">▶ &nbsp; JWE KOUNYE A &nbsp; »</button>
-      </div>
-      <div class="fx-board-wrap"><div class="fx-board"><div class="fx-board-grid"></div>
-        <span class="fx-stone black p1"></span><span class="fx-stone white p2"></span><span class="fx-stone black p3"></span><span class="fx-stone white p4"></span><span class="fx-stone black p5"></span><span class="fx-stone white p6"></span><span class="fx-stone black p7"></span><span class="fx-stone white p8"></span><span class="fx-stone black p9"></span><span class="fx-stone white p10"></span><span class="fx-stone black p11"></span><span class="fx-stone white p12"></span><span class="fx-stone black p13"></span><span class="fx-stone white p14"></span><span class="fx-stone black p15"></span><span class="fx-stone white p16"></span><span class="fx-stone black p17"></span><span class="fx-stone white p18"></span><span class="fx-stone black p19"></span><span class="fx-stone white p20"></span>
-      </div><div class="fx-bowl fx-bowl-one">⚫ ⚪ ⚫</div><div class="fx-bowl fx-bowl-two">⚪ ⚪ ⚫</div></div>
-    </main>
+    <div class="landing-shell">
+        <header class="landing-header">
+            <div class="brand-mini" aria-label="Flash Gomoku"><span class="brand-crown">♛</span><span>Flash <b>Gomoku</b></span></div>
+            <nav class="landing-nav">
+                <button type="button" class="nav-link active" id="landingHomeBtn">⌂ <span data-i18n="navHome">Accueil</span></button>
+                <button type="button" class="nav-link" id="landingGameBtn">🎮 <span data-i18n="navGame">Jeu</span></button>
+                <button type="button" class="nav-link" id="landingAboutBtn">ⓘ <span data-i18n="navAbout">À propos</span></button>
+            </nav>
+            <div class="language-wrap">
+                <button type="button" class="language-button" id="languageButton">🌐 <span id="currentLanguage">Français</span> <span>⌄</span></button>
+                <div class="language-menu" id="languageMenu">
+                    <button data-lang="fr">🇫🇷 Français</button>
+                    <button data-lang="en">🇺🇸 English</button>
+                    <button data-lang="es">🇪🇸 Español</button>
+                    <button data-lang="ht">🇭🇹 Kreyòl Ayisyen</button>
+                    <button data-lang="pt">🇧🇷 Português</button>
+                </div>
+            </div>
+        </header>
 
-    <section class="fx-feature-row">
-      <button class="fx-feature fx-gomoku" id="fcGomokuAction"><div class="fx-feature-art">⚫<br/><span>⚪</span></div><div><h2>Gomoku</h2><p>Jwe jwèt prensipal la</p><b>Antre nan jwèt la&nbsp; ❯</b></div></button>
-      <button class="fx-feature fx-games" id="fcGamesAction"><div class="fx-feature-art gamepad">🎮</div><div><h2>Flash Games</h2><p>Plizyè jwèt enteresan</p><b>Eksplore jwèt yo&nbsp; ❯</b></div></button>
-      <div class="fx-shortcuts">
-        <button id="fxRankTile"><span>🏆</span><b>Klasman<br/>Mondyal</b></button>
-        <button id="fxProfileTile"><span>🏅</span><b>Pwofil<br/>Pèsonèl</b></button>
-        <button id="fxTournamentTile"><span>⚔️</span><b>Defi ak<br/>Tounwa</b></button>
-        <button id="fxPrizeTile"><span>🎁</span><b>Prim<br/>Akademi</b></button>
-      </div>
-    </section>
+        <main class="landing-hero">
+            <div class="world-map" aria-hidden="true"></div>
+            <div class="hero-logo">
+                <div class="logo-crown">♛</div>
+                <div class="logo-ring">
+                    <div class="logo-board-mini"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+                <div class="logo-title"><span>Flash</span><strong>Gomoku</strong></div>
+            </div>
+            <div class="hero-copy">
+                <h1 data-i18n="heroTitle">Plis pase yon jwèt... <em>yon kominote!</em></h1>
+                <p data-i18n="heroText">Jwe ak moun ki soti nan tout mond lan, leve defi, fè konpetisyon epi monte nan klasman Flash Gomoku.</p>
+                <div class="hero-features">
+                    <span>🌍 <b data-i18n="fGlobal">Jwè nan tout mond lan</b></span>
+                    <span>🛡️ <b data-i18n="fSecure">Sekirize &amp; serye</b></span>
+                    <span>⚡ <b data-i18n="fFast">Rapid &amp; fluid</b></span>
+                    <span>♛ <b data-i18n="fRewards">Defi &amp; rekonpans</b></span>
+                </div>
+                <div class="hero-actions">
+                    <button class="hero-btn gold" id="landingLoginBtn">👤 <span data-i18n="login">Connexion</span> <b>›</b></button>
+                    <button class="hero-btn outline" id="landingRegisterBtn">👥 <span data-i18n="register">Créer un compte</span> <b>›</b></button>
+                </div>
+                <button class="about-pill" id="landingAboutPill">ⓘ <span data-i18n="about">À propos</span> <b>›</b></button>
+            </div>
+        </main>
 
-    <section class="fx-bottom-row">
-      <div class="fx-active"><h3>⚡ Jwè Aktif Kounye a</h3><b><i></i> 842 jwè anliy</b><div class="fx-avatars"><span>⚽</span><span>🏀</span><span>🚘</span><span>🥋</span><span>🦁</span><span>＋</span></div></div>
-      <div class="fx-champion"><span>🏆</span><div><h2>VIN CHANPYON AN !</h2><p>Flash Gomoku — <em>Game Different</em></p></div></div>
-      <div class="fx-news"><h3>📢 Nouvèl &amp; Mizajou</h3><p>Byenvini sou Flash Gomoku !<br/>Jwe, defi, epi monte nan klasman an.</p><button id="fcNewsJoin">❯</button></div>
-    </section>
-    <footer class="fx-footer"><b>👑 Flash Gomoku</b><span>Play • Compete • Win</span><button id="fcFooterAbout">♙ Sipò</button><button id="fxRulesBtn">▤ Règlement</button><button id="fcFooterAbout2">✉ Kontakte</button><span class="fx-social">🔴　🔵　🟣</span></footer>
-    <button id="landingRegisterBtn" class="fx-register-hidden" type="button">Créer un compte</button>
-    <button id="landingAboutPill" class="fx-register-hidden" type="button">À propos</button>
-  </div>
+        <section class="landing-features">
+            <div><span>🌐</span><h3 data-i18n="cardOnline">Jwe Anliy</h3><p data-i18n="cardOnlineText">Defi e jwè nan tout peyi.</p></div>
+            <div><span>🛡️</span><h3 data-i18n="cardSecurity">Sekirite</h3><p data-i18n="cardSecurityText">Pwoteksyon pou kont ou ak jwèt yo.</p></div>
+            <div><span>👥</span><h3 data-i18n="cardCommunity">Kominote</h3><p data-i18n="cardCommunityText">Rankontre jwè ak nouvo advèsè.</p></div>
+            <div><span>⚡</span><h3 data-i18n="cardFast">Rapid</h3><p data-i18n="cardFastText">Match vit, san konplikasyon.</p></div>
+            <div><span>🏆</span><h3 data-i18n="cardChallenge">Defi</h3><p data-i18n="cardChallengeText">Montre kapasite w sou tablo a.</p></div>
+        </section>
+
+        <footer class="landing-footer"><span>Flash Gomoku</span><small data-i18n="footer">Jwe • Defi • Gagne</small></footer>
+    </div>
+
 </section>
+
 <section id="homeScreen" class="screen">
 
     <h1>Flash Gomoku</h1>
