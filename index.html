@@ -2191,6 +2191,10 @@ td, th { overflow-wrap: anywhere; }
 #tournamentScreen .mrj-simple-tournament-item .tournament-actions button{min-height:40px;padding:9px 13px}
 </style>
 
+<style id="simple-payment-method-display">
+.payment-methods-simple{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px}
+.payment-methods-simple span{display:inline-flex;align-items:center;justify-content:center;min-width:76px;padding:7px 12px;border:1px solid #344967;border-radius:8px;background:#0b1930;color:#f8fafc;font-size:13px;font-weight:700;letter-spacing:.2px}
+</style>
 </head>
 
 <body>
@@ -2649,6 +2653,7 @@ td, th { overflow-wrap: anywhere; }
     <div class="bet-box">
         <h2>➕ Fè yon depo</h2>
         <p>Chwazi lajan an, metòd peman an epi mete prèv tranzaksyon an si sa nesesè. Foto a pou kont li pa ajoute lajan sou balans ou.</p>
+        <div class="payment-methods-simple" aria-label="Metòd peman disponib"><span>MonCash</span><span>NatCash</span></div>
         <div class="form-row">
             <select id="walletDepositCurrency" aria-label="Lajan depo"><option value="HTG">HTG</option><option value="USD">USD</option></select>
             <select id="walletDepositMethod" aria-label="Metòd peman"><option value="moncash">MonCash</option><option value="natcash">NatCash</option></select>
@@ -2713,6 +2718,7 @@ td, th { overflow-wrap: anywhere; }
     <div class="premium-checkout wallet-box">
         <h2>Finalize abònman ou</h2>
         <p class="premium-secure">🔒 Peman sekirize atravè Tranzak Live</p>
+        <div class="payment-methods-simple" aria-label="Metòd peman disponib"><span>Visa</span><span>Mastercard</span><span>MonCash</span><span>NatCash</span></div>
         <select id="walletPremiumPlan" aria-label="Plan Premium" class="premium-hidden-select">
             <option value="starter">Starter — $12.99 / 1,819 HTG</option>
             <option value="pro">Pro — $24.99 / 3,499 HTG</option>
