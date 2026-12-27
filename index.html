@@ -2869,6 +2869,31 @@ td, th { overflow-wrap: anywhere; }
         <div id="championshipList"><p style="color:#cbd5e1">Ap chaje lis la...</p></div>
       </div>
     </div>
+    <section id="championshipDetail" style="display:none;margin-top:22px">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px">
+        <div><div style="font-size:11px;letter-spacing:2px;color:#e7c46e;font-weight:900">ESPACE OFFICIEL DU CHAMPIONNAT</div><h2 id="championshipDetailTitle" style="margin:5px 0;color:#ffe4a3;font-size:clamp(22px,4vw,32px)">Championnat</h2><div id="championshipDetailRole" style="color:#cbd5e1;font-size:13px"></div></div>
+        <button type="button" id="championshipDetailBack" style="padding:10px 14px;border:1px solid #64748b;border-radius:9px;background:#17233e;color:white">← Retounen nan lis la</button>
+      </div>
+      <div id="championshipDetailStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px"></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+        <article style="padding:17px;border:1px solid #52617b;border-radius:14px;background:linear-gradient(145deg,#17233e,#10182b)">
+          <h3 style="margin:0 0 12px;color:#f6d27a">Gwoup yo</h3><div id="championshipGroupPreview"></div>
+        </article>
+        <article style="padding:17px;border:1px solid #52617b;border-radius:14px;background:linear-gradient(145deg,#17233e,#10182b)">
+          <h3 style="margin:0 0 12px;color:#f6d27a">Zòn òganizatè</h3>
+          <p id="championshipOrganizerHint" style="color:#dbe3f2;font-size:13px;line-height:1.55;margin-top:0"></p>
+          <div style="display:grid;gap:8px">
+            <div style="padding:11px;border-radius:9px;background:#ffffff0a"><b>👥 Jesyon patisipan</b><div style="font-size:12px;color:#b8c4d8;margin-top:3px">Swiv enskripsyon ak plas ki rete yo.</div></div>
+            <div style="padding:11px;border-radius:9px;background:#ffffff0a"><b>🧩 Konpozisyon gwoup</b><div style="font-size:12px;color:#b8c4d8;margin-top:3px">Gwoup 4 jwè ap finalize lè kantite a konplè.</div></div>
+            <div style="padding:11px;border-radius:9px;background:#ffffff0a"><b>📊 Klasman ak rezilta</b><div style="font-size:12px;color:#b8c4d8;margin-top:3px">Zòn sa a pare pou afiche rezilta lè match yo aktive.</div></div>
+            <div style="padding:11px;border-radius:9px;background:#ffffff0a"><b>📅 Orè match</b><div style="font-size:12px;color:#b8c4d8;margin-top:3px">Preparasyon match pou chak gwoup.</div></div>
+          </div>
+        </article>
+      </div>
+      <article style="margin-top:14px;padding:17px;border:1px solid #52617b;border-radius:14px;background:#111a30">
+        <h3 style="margin:0 0 12px;color:#f6d27a">Lis jwè yo</h3><div id="championshipDetailPlayers" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px"></div>
+      </article>
+    </section>
   </div>
 </section>
 
@@ -5948,7 +5973,7 @@ function connectServer(callback) {
                 if (data.type === "championship_list_result") { renderChampionshipList(data.championships || []); return; }
                 if (data.type === "championship_create_result" || data.type === "championship_join_result") {
                     championshipNotice(data.message || (data.ok ? "Aksyon an reyisi." : "Aksyon an pa reyisi."), !!data.ok);
-                    if (data.ok) { renderChampionshipList(data.championships || (data.championship ? [data.championship] : [])); loadChampionshipList(); }
+                    if (data.ok) { if(data.championship && data.type==="championship_create_result") openChampionshipDetails(data.championship); loadChampionshipList(); }
                     return;
                 }
                 if (data.type === "championship_error") { championshipNotice(data.message || "Erè championnat.", false); return; }
@@ -8357,23 +8382,49 @@ function championshipSend(type,payload={}) {
   socket.send(JSON.stringify({type,...payload}));return true;
 }
 function loadChampionshipList(){return championshipSend("championship_list");}
+let activeChampionship=null;
+function openChampionshipDetails(ch){
+  activeChampionship=ch;
+  const panel=document.getElementById("championshipDetail");
+  const title=document.getElementById("championshipDetailTitle");
+  const role=document.getElementById("championshipDetailRole");
+  const count=Number(ch.player_count||0),max=Number(ch.max_players||8),groups=max/4;
+  const owner=!!ch.is_organizer;
+  if(title)title.textContent=ch.title||"Championnat";
+  if(role)role.innerHTML=owner?'<span style="color:#f6d27a">👑 ESPAS ÒGANIZATÈ • Ou gen aksè konplè pou swiv preparasyon an.</span>':'Espas championnat • Konsiltasyon piblik';
+  const stats=document.getElementById("championshipDetailStats");
+  if(stats)stats.innerHTML=[
+    ["Patisipan",count+" / "+max],["Gwoup",groups],["Plas ki rete",Math.max(0,max-count)],["Estati",ch.status==="groups_ready"?"Gwoup pare":"Enskripsyon"]
+  ].map(([a,b])=>'<div style="padding:14px;border:1px solid #52617b;border-radius:11px;background:#17233e"><div style="font-size:11px;color:#aebbd0">'+a+'</div><strong style="display:block;margin-top:5px;color:#ffe4a3;font-size:22px">'+b+'</strong></div>').join("");
+  const groupBox=document.getElementById("championshipGroupPreview");
+  if(groupBox)groupBox.innerHTML=Array.from({length:groups},(_,i)=>{
+    const members=(ch.players||[]).filter(p=>p.group_no!=null?Number(p.group_no)===i+1:Math.floor((ch.players||[]).indexOf(p)/4)===i);
+    const slots=Array.from({length:4},(_,j)=>members[j]?'<div style="padding:7px 9px;border-radius:7px;background:#ffffff0c;color:#e2e8f0;font-size:12px">● '+escTournament(members[j].username||("Jwè "+members[j].player_id))+'</div>':'<div style="padding:7px 9px;border:1px dashed #53617a;border-radius:7px;color:#8291aa;font-size:12px">Plas disponib</div>').join("");
+    return '<div style="padding:11px;margin-bottom:9px;border:1px solid #3c4b65;border-radius:10px;background:#0d172b"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b style="color:#f6d27a">Gwoup '+(i+1)+'</b><span style="font-size:11px;color:#aebbd0">'+members.length+'/4</span></div><div style="display:grid;gap:5px">'+slots+'</div></div>';
+  }).join("")+(ch.status!=="groups_ready"?'<p style="font-size:11px;color:#9eabc0">Aperçu pwovizwa. Gwoup ofisyèl yo ap konfime lè tout '+max+' plas yo ranpli.</p>':'');
+  const hint=document.getElementById("championshipOrganizerHint");
+  if(hint)hint.textContent=owner?"Ou se òganizatè championnat sa a. Ou ka antre nan espas la depi kounye a, menm si pa gen anpil jwè ki enskri. Ou ka verifye kapasite, plas, gwoup ak zouti preparasyon yo.":"Ou ka gade kapasite, patisipan ak aperçu gwoup yo. Zouti òganizatè yo rezève pou moun ki kreye championnat la.";
+  const players=document.getElementById("championshipDetailPlayers");
+  if(players)players.innerHTML=(ch.players||[]).length?(ch.players||[]).map((p,i)=>'<div style="padding:10px;border-radius:9px;background:#ffffff0a;color:#e2e8f0;font-size:13px"><b style="color:#f6d27a">'+(i+1)+'.</b> '+escTournament(p.username||("Jwè "+p.player_id))+'</div>').join(""):'<div style="padding:16px;color:#aebbd0;border:1px dashed #53617a;border-radius:9px">Pa gen jwè ki enskri ankò. Espas la deja disponib pou òganizatè a.</div>';
+  if(panel)panel.style.display="block";
+  panel?.scrollIntoView({behavior:"smooth",block:"start"});
+}
 function renderChampionshipList(items){
   const el=document.getElementById("championshipList");if(!el)return;
   if(!items.length){el.innerHTML='<p style="color:#cbd5e1">Pa gen championnat disponib pou kounye a.</p>';return;}
   el.innerHTML=items.map(ch=>{
     const count=Number(ch.player_count||0),max=Number(ch.max_players||8),full=count>=max;
     const groupsReady=ch.status==="groups_ready";
-    const groups=groupsReady?Array.from({length:max/4},(_,i)=>{
-      const members=(ch.players||[]).filter(p=>Number(p.group_no)===i+1);
-      return '<div style="margin-top:8px;padding:9px;border-radius:8px;background:#0b1224"><b style="color:#f6d27a">Gwoup '+(i+1)+'</b><div style="font-size:13px;color:#dbeafe;margin-top:5px">'+members.map(p=>escTournament(p.username||("Jwè "+p.player_id))).join(" • ")+'</div></div>';
-    }).join(""):'';
-    return '<article style="margin-top:12px;padding:13px;border:1px solid #475569;border-radius:11px;background:#0b1428"><strong style="font-size:17px;color:#f8d98a">'+escTournament(ch.title)+'</strong><div style="font-size:13px;color:#cbd5e1;margin:7px 0">'+count+'/'+max+' jwè • '+(max/4)+' gwoup • '+(groupsReady?'Gwoup yo pare':'Enskripsyon ouvè')+'</div><div style="height:7px;border-radius:9px;background:#334155;overflow:hidden"><div style="height:100%;width:'+Math.min(100,count/max*100)+'%;background:#d6a943"></div></div><button type="button" data-champ-join="'+escTournament(ch.championship_id)+'" '+(full||groupsReady?'disabled':'')+' style="margin-top:10px;padding:9px 13px;border:0;border-radius:8px;background:'+(full||groupsReady?'#475569':'#b88624')+';color:#111827;font-weight:800">'+(full?'Konplè':groupsReady?'Gwoup yo fòme':'Enskri gratis')+'</button>'+groups+'</article>';
+    const owner=!!ch.is_organizer;
+    return '<article style="margin-top:12px;padding:15px;border:1px solid '+(owner?'#b68b39':'#475569')+';border-radius:12px;background:linear-gradient(140deg,#17233e,#0b1428)"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><strong style="font-size:17px;color:#f8d98a">'+escTournament(ch.title)+'</strong>'+(owner?'<span style="font-size:10px;padding:5px 7px;border-radius:20px;background:#604719;color:#ffe5a3">ÒGANIZATÈ</span>':'')+'</div><div style="font-size:13px;color:#cbd5e1;margin:8px 0">'+count+'/'+max+' jwè • '+(max/4)+' gwoup • '+(groupsReady?'Gwoup yo pare':'Enskripsyon ouvè')+'</div><div style="height:7px;border-radius:9px;background:#334155;overflow:hidden"><div style="height:100%;width:'+Math.min(100,count/max*100)+'%;background:linear-gradient(90deg,#9b742a,#f6d27a)"></div></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:11px">'+(owner?'<button type="button" data-champ-open="'+escTournament(ch.championship_id)+'" style="padding:9px 12px;border:1px solid #d6b45e;border-radius:8px;background:#b88624;color:#111827;font-weight:900">Antre nan espas mwen an →</button>':'<button type="button" data-champ-join="'+escTournament(ch.championship_id)+'" '+(full||groupsReady?'disabled':'')+' style="padding:9px 12px;border:0;border-radius:8px;background:'+(full||groupsReady?'#475569':'#b88624')+';color:#111827;font-weight:800">'+(full?'Konplè':groupsReady?'Gwoup yo fòme':'Enskri gratis')+'</button>')+'<button type="button" data-champ-view="'+escTournament(ch.championship_id)+'" style="padding:9px 12px;border:1px solid #64748b;border-radius:8px;background:#1b2945;color:#e2e8f0">Gade detay</button></div></article>';
   }).join("");
   el.querySelectorAll("[data-champ-join]").forEach(btn=>btn.addEventListener("click",()=>championshipSend("championship_join",{championship_id:btn.dataset.champJoin})));
+  el.querySelectorAll("[data-champ-open],[data-champ-view]").forEach(btn=>btn.addEventListener("click",()=>{const id=btn.dataset.champOpen||btn.dataset.champView;const item=items.find(x=>String(x.championship_id)===String(id));if(item)openChampionshipDetails(item);}));
 }
 document.getElementById("dashboardChampionshipCard")?.addEventListener("click",()=>{showScreen("championshipScreen");loadChampionshipList();});
 document.getElementById("championshipBack")?.addEventListener("click",()=>showAccountMenu());
 document.getElementById("championshipRefresh")?.addEventListener("click",loadChampionshipList);
+document.getElementById("championshipDetailBack")?.addEventListener("click",()=>{const p=document.getElementById("championshipDetail");if(p)p.style.display="none";document.getElementById("championshipScreen")?.scrollIntoView({behavior:"smooth",block:"start"});});
 document.getElementById("championshipCreateForm")?.addEventListener("submit",ev=>{
   ev.preventDefault();
   const title=document.getElementById("championshipTitle")?.value?.trim();
