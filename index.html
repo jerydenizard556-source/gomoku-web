@@ -8416,7 +8416,7 @@ function openChampionshipDetails(ch, full=false){
   if(role)role.innerHTML=owner?'<span style="color:#f6d27a">👑 ESPAS ÒGANIZATÈ • Ou gen aksè konplè pou swiv preparasyon an.</span>':'Espas championnat • Konsiltasyon piblik';
   const stats=document.getElementById("championshipDetailStats");
   if(stats)stats.innerHTML=[
-    ["Patisipan",count+" / "+max],["Gwoup",groups],["Plas ki rete",Math.max(0,max-count)],["Estati",ch.status==="groups_ready"?"Gwoup pare":"Enskripsyon"]
+    ["Patisipan",count+" / "+max],["Gwoup",groups],["Plas ki rete",Math.max(0,max-count)],["Estati",ch.status==="group_stage"?"Chanpyona an kou":ch.status==="groups_ready"?"Gwoup pare":"Enskripsyon"]
   ].map(([a,b])=>'<div style="padding:14px;border:1px solid #52617b;border-radius:11px;background:#17233e"><div style="font-size:11px;color:#aebbd0">'+a+'</div><strong style="display:block;margin-top:5px;color:#ffe4a3;font-size:22px">'+b+'</strong></div>').join("");
   const groupBox=document.getElementById("championshipGroupPreview");
   if(groupBox)groupBox.innerHTML=Array.from({length:groups},(_,i)=>{
