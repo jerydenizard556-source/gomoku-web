@@ -8,6 +8,7 @@
  const panel=$('mrjgPlayArea');
  const status=$('mrjgStatus');
  let cleanup=null;
+ let pendingMopyonMatch=null;
  function showPanel(title,html){if(cleanup){cleanup();cleanup=null;}hub.classList.add('mrjg-in-game');panel.removeAttribute('hidden');panel.hidden=false;panel.style.display='block';panel.style.visibility='visible';panel.innerHTML='<div class="mrjg-route-top"><button type="button" id="mrjgRouteBack">← TOUT JWE YO</button><span>Flash <b>ELITE</b> / GAME ROOM</span></div><h2>'+title+'</h2>'+html;status.textContent='';$('mrjgRouteBack').addEventListener('click',backHub);window.scrollTo({top:0,behavior:'smooth'});}
  function backHub(){if(cleanup){cleanup();cleanup=null;}hub.classList.remove('mrjg-in-game');panel.hidden=true;panel.innerHTML='';status.textContent='';window.scrollTo({top:hub.offsetTop,behavior:'smooth'});}
  $('mrjgBack').addEventListener('click',()=>showScreen('accountMenuScreen'));
@@ -27,6 +28,7 @@
  $('mrjgLudo')?.addEventListener('click',startLudo);
  $('mrjgAriana').addEventListener('click',()=>{try{startCarRacing();}catch(err){console.error('Classic Racing failed to open:',err);panel.removeAttribute('hidden');panel.hidden=false;panel.style.display='block';panel.innerHTML='<h2>🏁 Flash Classic Racing</h2><p style="color:#ffd36a">Gen yon erè ki anpeche jwèt la louvri. Rafrechi paj la epi eseye ankò.</p>';status.textContent='Erè ouvèti jwèt la: '+(err&&err.message?err.message:'erè enkoni');panel.scrollIntoView({behavior:'smooth',block:'start'});}});
  function startTic(){
+  window.MRJIsMopyonActive=true;
   showPanel('⭕ MOPYON 3×3','<p class="mrjg-muted">Chwazi kijan ou vle jwe.</p><div class="mrjg-controls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px"><button type="button" id="ticVsBot" class="mrjg-primary">🤖 Jwe kont Robo</button><button type="button" id="ticVsHuman">👥 Jwe ak yon moun</button></div><div id="ticArea" style="margin-top:14px"></div>');
   const bridge=window.MRJTTTBridge,area=$('ticArea');
   let room=null,player=0,gameType='local',board=Array(9).fill(0),turn=1,finished=false,searching=false,unsubscribe=null,inviteId=null,chatFingerprint='',mediaMoved=false;
@@ -143,8 +145,10 @@
   }
   $('ticVsBot').onclick=showLocal;$('ticVsHuman').onclick=showChoices;
   ensureListener();
-  cleanup=()=>{leaveOnline();if(unsubscribe){unsubscribe();unsubscribe=null;}};
+  if(pendingMopyonMatch){const pending=pendingMopyonMatch;pendingMopyonMatch=null;enterOnline(pending);}
+  cleanup=()=>{leaveOnline();if(unsubscribe){unsubscribe();unsubscribe=null;}window.MRJIsMopyonActive=false;};
  }
+ window.MRJOpenMopyonMatch=function(data){pendingMopyonMatch=data;if(typeof showScreen==='function')showScreen('mrjGamesScreen');startTic();};
 
  function start2048(){
   showPanel('🔢 2048','<p class="mrjg-muted">Sèvi ak flèch klavye yo oswa bouton yo pou deplase blòk yo.</p><div class="mrjg-status" id="score2048">Pwen: 0</div><div id="board2048" class="mrjg-board mrjg-2048"></div><div class="mrjg-controls"><button data-dir="up">↑</button><button data-dir="left">←</button><button data-dir="down">↓</button><button data-dir="right">→</button><button id="reset2048">↻ Rekòmanse</button></div>');
