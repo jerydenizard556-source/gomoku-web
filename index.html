@@ -2317,6 +2317,77 @@ td, th { overflow-wrap: anywhere; }
 @media(max-width:900px){.dashboard-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}}
 @media(max-width:620px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.dashboard-grid .dashboard-card{min-height:184px;padding:8px!important}.dash-card-visual{height:72px;flex-basis:72px}.dash-card-visual>span{width:42px;height:42px;font-size:22px;margin-left:12px}.dashboard-grid .dashboard-card strong{font-size:14px!important}.dashboard-grid .dashboard-card small{font-size:10.5px!important}}
 </style>
+
+<style id="flash-homepage-image-integration">
+/* FLASH HOMEPAGE IMAGE INTEGRATION — preserves existing card markup and actions */
+.welcome-card{
+  position:relative;
+  background-image:
+    linear-gradient(90deg,rgba(5,12,23,.97) 0%,rgba(5,14,27,.88) 38%,rgba(5,14,27,.46) 72%,rgba(5,14,27,.28) 100%),
+    url("flash-hero.webp") !important;
+  background-size:cover !important;
+  background-position:center 48% !important;
+  border-color:rgba(211,178,105,.42) !important;
+}
+.welcome-card:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,rgba(3,9,17,.2),transparent 42%,rgba(4,10,19,.12));
+}
+.welcome-copy,.welcome-world{position:relative;z-index:1}
+.welcome-copy h1 span{color:#e8c982 !important}
+.welcome-kicker{color:#d9bd7b !important}
+.welcome-line{background:linear-gradient(90deg,#e4c47d,transparent) !important}
+.dash-card-visual{
+  background-size:cover !important;background-position:center 43% !important;
+  border-color:rgba(221,190,122,.34) !important;
+  box-shadow:inset 0 0 28px rgba(0,0,0,.28),0 3px 10px rgba(0,0,0,.14) !important;
+}
+.dash-card-visual:before{
+  background:linear-gradient(90deg,rgba(4,10,19,.18),rgba(4,10,19,.08) 48%,rgba(4,10,19,.62)),
+             linear-gradient(0deg,rgba(4,10,19,.26),transparent 72%) !important;
+  opacity:1 !important;
+}
+.dash-card-visual:after{
+  right:-34px;top:-54px;border-color:rgba(235,207,151,.2);
+  box-shadow:0 0 0 10px rgba(221,190,122,.025),0 0 0 22px rgba(221,190,122,.018);
+}
+.dash-card-visual>span{
+  position:absolute !important;left:10px;bottom:8px;margin:0 !important;
+  width:31px !important;height:31px !important;border-radius:9px !important;
+  font-size:17px !important;border:1px solid rgba(255,235,190,.65) !important;
+  background:rgba(8,17,29,.82) !important;color:#f4dfad !important;
+  box-shadow:0 3px 12px rgba(0,0,0,.38) !important;
+  backdrop-filter:blur(6px);
+}
+.visual-online{background-image:url("flash-online.webp") !important}
+.visual-friend{background-image:url("flash-friend.webp") !important}
+.visual-challenge{background-image:url("flash-challenge.webp") !important}
+.visual-tournament{background-image:url("flash-tournament.webp") !important}
+.visual-championship{background-image:url("flash-championship.webp") !important}
+.visual-bet{background-image:url("flash-bet.webp") !important}
+.visual-spectator{background-image:url("flash-spectator.webp") !important}
+.visual-robot{background-image:url("flash-robot.webp") !important}
+.visual-ranking{background-image:url("flash-ranking.webp") !important}
+.visual-wallet{background-image:url("flash-wallet.webp") !important}
+.visual-premium{background-image:url("flash-premium.webp") !important}
+.visual-games{background-image:url("flash-games.webp") !important}
+@media(max-width:620px){
+  .welcome-card{
+    min-height:174px !important;padding:22px 18px !important;
+    background-position:62% center !important;
+    background-image:linear-gradient(90deg,rgba(5,12,23,.96),rgba(5,14,27,.76) 58%,rgba(5,14,27,.35)),url("flash-hero.webp") !important;
+  }
+  .welcome-copy h1{font-size:27px !important}
+  .welcome-copy p{font-size:15px !important}
+  .welcome-world{transform:scale(.78);transform-origin:right center}
+  .dash-card-visual{background-position:center center !important}
+  .dash-card-visual>span{left:7px;bottom:6px;width:27px !important;height:27px !important;font-size:15px !important}
+}
+@media(max-width:380px){
+  .welcome-world{transform:scale(.65);margin-right:-12px}
+}
+</style>
+
 </head>
 
 <body>
