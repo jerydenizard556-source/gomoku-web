@@ -2465,6 +2465,25 @@ td, th { overflow-wrap: anywhere; }
 }
 </style>
 
+
+<style id="mrj-camera-compact-v3">
+/* Further reduce camera height and lift the name/score row directly underneath. */
+#onlineGameScreen .online-match-camera-panel{padding:4px 6px!important;gap:2px 5px!important;margin-bottom:0!important}
+#onlineGameScreen .online-match-camera-panel .tournament-camera-tile{padding:2px!important}
+#onlineGameScreen .online-match-camera-panel .tournament-camera-tile video{max-height:92px!important;aspect-ratio:16/9!important}
+#onlineGameScreen .score-player:first-child,
+#onlineGameScreen .score-player:last-child{margin-top:-3px!important;min-height:32px!important;padding:3px 3px!important}
+@media(max-width:620px){
+ #onlineGameScreen .online-match-camera-panel{padding:3px!important;gap:2px 4px!important}
+ #onlineGameScreen .online-match-camera-panel .tournament-camera-tile video{max-height:68px!important;aspect-ratio:16/9!important}
+ #onlineGameScreen .score-player:first-child,
+ #onlineGameScreen .score-player:last-child{margin-top:-4px!important;min-height:30px!important;padding:3px 2px!important}
+}
+@media(max-width:390px){
+ #onlineGameScreen .online-match-camera-panel .tournament-camera-tile video{max-height:62px!important}
+}
+</style>
+
 </head>
 
 <body>
