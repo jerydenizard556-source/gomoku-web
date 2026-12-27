@@ -2882,17 +2882,23 @@ td, th { overflow-wrap: anywhere; }
         <article style="padding:17px;border:1px solid #52617b;border-radius:14px;background:linear-gradient(145deg,#17233e,#10182b)">
           <h3 style="margin:0 0 12px;color:#f6d27a">Zòn òganizatè</h3>
           <p id="championshipOrganizerHint" style="color:#dbe3f2;font-size:13px;line-height:1.55;margin-top:0"></p>
-          <div style="display:grid;gap:8px">
+          <div id="championshipOrganizerActions" style="display:grid;gap:8px">
             <div style="padding:11px;border-radius:9px;background:#ffffff0a"><b>👥 Jesyon patisipan</b><div style="font-size:12px;color:#b8c4d8;margin-top:3px">Swiv enskripsyon ak plas ki rete yo.</div></div>
-            <div style="padding:11px;border-radius:9px;background:#ffffff0a"><b>🧩 Konpozisyon gwoup</b><div style="font-size:12px;color:#b8c4d8;margin-top:3px">Gwoup 4 jwè ap finalize lè kantite a konplè.</div></div>
-            <div style="padding:11px;border-radius:9px;background:#ffffff0a"><b>📊 Klasman ak rezilta</b><div style="font-size:12px;color:#b8c4d8;margin-top:3px">Zòn sa a pare pou afiche rezilta lè match yo aktive.</div></div>
-            <div style="padding:11px;border-radius:9px;background:#ffffff0a"><b>📅 Orè match</b><div style="font-size:12px;color:#b8c4d8;margin-top:3px">Preparasyon match pou chak gwoup.</div></div>
+            <div style="padding:11px;border-radius:9px;background:#ffffff0a"><b>🧩 Konpozisyon gwoup</b><div style="font-size:12px;color:#b8c4d8;margin-top:3px">Chak gwoup gen 4 jwè egzakteman.</div></div>
+            <button id="championshipLaunchButton" type="button" style="display:none;padding:14px;border:0;border-radius:10px;background:linear-gradient(90deg,#b88624,#f6d27a);color:#111827;font-weight:1000;font-size:15px;cursor:pointer">▶ LANSE CHANPYONA A</button>
+            <div id="championshipLaunchHint" style="font-size:12px;color:#cbd5e1"></div>
           </div>
         </article>
       </div>
       <article style="margin-top:14px;padding:17px;border:1px solid #52617b;border-radius:14px;background:#111a30">
         <h3 style="margin:0 0 12px;color:#f6d27a">Lis jwè yo</h3><div id="championshipDetailPlayers" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px"></div>
       </article>
+      <article style="margin-top:14px;padding:17px;border:1px solid #52617b;border-radius:14px;background:#111a30">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0;color:#f6d27a">Orè match ak klasman gwoup yo</h3><button type="button" id="championshipDetailRefresh" style="padding:8px 10px;border-radius:8px;background:#263657;color:white;border:1px solid #64748b">Rafrechi</button></div>
+        <div id="championshipSchedule" style="margin-top:12px;color:#cbd5e1">Orè a ap parèt apre lansman chanpyona a.</div>
+        <div id="championshipStandings" style="margin-top:14px"></div>
+      </article>
+
     </section>
   </div>
 </section>
@@ -5971,6 +5977,22 @@ function connectServer(callback) {
                 if (data.type === "server_config") { tournamentTestMode=String(data.gomoku_mode||"live").toLowerCase()==="test"; applyTournamentModeUI(); if(tournamentTestMode)updateTournamentCreationFeePreview(); return; }
                 
                 if (data.type === "championship_list_result") { renderChampionshipList(data.championships || []); return; }
+                if (data.type === "championship_detail_result") { openChampionshipDetails(data.championship, true); return; }
+                if (data.type === "championship_launch_result") {
+                    championshipNotice(data.message || (data.ok ? "Chanpyona lanse." : "Lansman an echwe."), !!data.ok);
+                    if(data.ok && data.championship) openChampionshipDetails(data.championship, true);
+                    else if(activeChampionship) championshipSend("championship_detail",{championship_id:activeChampionship.championship_id});
+                    return;
+                }
+                if (data.type === "championship_match_start_result") {
+                    if(!data.ok){championshipNotice(data.message||"Ou pa ka antre nan match sa a.",false);return;}
+                    onlineConnectionMode="player";onlinePlayer=Number(data.player);onlineRoom=data.room;activeTournamentMatchRoom=data.room;tournamentVoiceApproved=false;
+                    onlineSessionToken=data.session_token||null;onlineGameOver=false;onlineDraw=false;onlineWinner=null;
+                    document.getElementById("gameRoomCode").textContent=data.room;
+                    showScreen("onlineGameScreen");createBoard(document.getElementById("onlineBoard"),onlineClick);startOnlineDisplayTimer();
+                    joinTournamentCameraRoom(onlineRoom);showTournamentMatchComms(true);startTournamentVoice().catch(e=>console.warn("Championship voice:",e));
+                    championshipNotice("Ou antre nan match chanpyona a.",true);return;
+                }
                 if (data.type === "championship_create_result" || data.type === "championship_join_result") {
                     championshipNotice(data.message || (data.ok ? "Aksyon an reyisi." : "Aksyon an pa reyisi."), !!data.ok);
                     if (data.ok) { if(data.championship && data.type==="championship_create_result") openChampionshipDetails(data.championship); loadChampionshipList(); }
@@ -8383,7 +8405,7 @@ function championshipSend(type,payload={}) {
 }
 function loadChampionshipList(){return championshipSend("championship_list");}
 let activeChampionship=null;
-function openChampionshipDetails(ch){
+function openChampionshipDetails(ch, full=false){
   activeChampionship=ch;
   const panel=document.getElementById("championshipDetail");
   const title=document.getElementById("championshipDetailTitle");
@@ -8403,11 +8425,40 @@ function openChampionshipDetails(ch){
     return '<div style="padding:11px;margin-bottom:9px;border:1px solid #3c4b65;border-radius:10px;background:#0d172b"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b style="color:#f6d27a">Gwoup '+(i+1)+'</b><span style="font-size:11px;color:#aebbd0">'+members.length+'/4</span></div><div style="display:grid;gap:5px">'+slots+'</div></div>';
   }).join("")+(ch.status!=="groups_ready"?'<p style="font-size:11px;color:#9eabc0">Aperçu pwovizwa. Gwoup ofisyèl yo ap konfime lè tout '+max+' plas yo ranpli.</p>':'');
   const hint=document.getElementById("championshipOrganizerHint");
-  if(hint)hint.textContent=owner?"Ou se òganizatè championnat sa a. Ou ka antre nan espas la depi kounye a, menm si pa gen anpil jwè ki enskri. Ou ka verifye kapasite, plas, gwoup ak zouti preparasyon yo.":"Ou ka gade kapasite, patisipan ak aperçu gwoup yo. Zouti òganizatè yo rezève pou moun ki kreye championnat la.";
+  if(hint)hint.textContent=owner?"Ou se òganizatè championnat sa a. Lè tout plas yo ranpli, peze bouton lansman an pou kreye orè match yo.":"Ou ka gade kapasite, patisipan, orè match ak klasman gwoup yo.";
+  const launch=document.getElementById("championshipLaunchButton");
+  const launchHint=document.getElementById("championshipLaunchHint");
+  if(launch){launch.style.display=owner&&ch.status==="groups_ready"?"block":"none";launch.dataset.championshipId=ch.championship_id||"";}
+  if(launchHint)launchHint.textContent=ch.status==="registration"?(owner?"Bouton lansman an ap parèt lè tout "+max+" plas yo ranpli.":"Enskripsyon yo poko fini."):ch.status==="groups_ready"?(owner?"Tout jwè yo enskri. Ou kapab lanse chanpyona a kounye a.":"Gwoup yo pare; òganizatè a kapab lanse chanpyona a."):"Premye faz la kòmanse. Chak gwoup gen 6 match.";
+  renderChampionshipSchedule(ch);
   const players=document.getElementById("championshipDetailPlayers");
   if(players)players.innerHTML=(ch.players||[]).length?(ch.players||[]).map((p,i)=>'<div style="padding:10px;border-radius:9px;background:#ffffff0a;color:#e2e8f0;font-size:13px"><b style="color:#f6d27a">'+(i+1)+'.</b> '+escTournament(p.username||("Jwè "+p.player_id))+'</div>').join(""):'<div style="padding:16px;color:#aebbd0;border:1px dashed #53617a;border-radius:9px">Pa gen jwè ki enskri ankò. Espas la deja disponib pou òganizatè a.</div>';
   if(panel)panel.style.display="block";
   panel?.scrollIntoView({behavior:"smooth",block:"start"});
+  if(!full && ch.championship_id) championshipSend("championship_detail",{championship_id:ch.championship_id});
+}
+function renderChampionshipSchedule(ch){
+  const schedule=document.getElementById("championshipSchedule"), standings=document.getElementById("championshipStandings");
+  const matches=ch.matches||[], me=String(currentPlayerId||"");
+  if(schedule){
+    if(ch.status!=="group_stage" && ch.status!=="finished") schedule.innerHTML='<p>Orè match yo ap parèt apre òganizatè a fin lanse chanpyona a.</p>';
+    else if(!matches.length) schedule.innerHTML='<p>Pa gen match nan orè a. Peze Rafrechi.</p>';
+    else schedule.innerHTML=Array.from({length:Number(ch.groups_count||ch.max_players/4)},(_,idx)=>{
+      const group=idx+1, rows=matches.filter(m=>Number(m.group_no)===group);
+      return '<section style="margin-bottom:14px;padding:12px;border:1px solid #40516e;border-radius:10px"><b style="color:#f6d27a">Gwoup '+group+'</b>'+rows.map(m=>{
+        const mine=me && (String(m.player1_id)===me||String(m.player2_id)===me), finished=m.status==="finished";
+        const label=escTournament(m.player1_name||m.player1_id)+" vs "+escTournament(m.player2_name||m.player2_id);
+        return '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #ffffff12"><span style="font-size:13px">'+label+' <small style="color:#9eabc0">• '+(finished?(m.is_draw?"Match nil":"Fini"):(m.status==="playing"?"Ap jwe":"Ap tann"))+'</small></span>'+(mine&&!finished?'<button type="button" data-champ-match="'+escTournament(m.match_id)+'" data-champ-id="'+escTournament(ch.championship_id)+'" style="padding:8px 10px;border:0;border-radius:7px;background:#b88624;color:#111827;font-weight:800">▶ JWE</button>':m.room_code&&m.status==="playing"?'<button type="button" data-champ-watch="'+escTournament(m.room_code)+'" style="padding:8px 10px;border:1px solid #64748b;border-radius:7px;background:#1b2945;color:white">Gade</button>':'')+'</div>';
+      }).join("")+'</section>';
+    }).join("");
+  }
+  if(standings){
+    if(!(ch.standings||[]).length) standings.innerHTML="";
+    else standings.innerHTML='<h4 style="color:#f6d27a">Klasman gwoup yo</h4>'+Array.from({length:Number(ch.groups_count||ch.max_players/4)},(_,idx)=>{
+      const rows=ch.standings.filter(p=>Number(p.group_no)===idx+1);
+      return '<div style="margin:8px 0;padding:10px;border:1px solid #40516e;border-radius:9px"><b style="color:#f6d27a">Gwoup '+(idx+1)+'</b><div style="display:grid;grid-template-columns:2fr repeat(4,auto);gap:8px;font-size:11px;color:#9eabc0;margin-top:8px"><span>Jwè</span><span>J</span><span>V</span><span>N</span><span>P</span></div>'+rows.map(p=>'<div style="display:grid;grid-template-columns:2fr repeat(4,auto);gap:8px;padding:6px 0;border-top:1px solid #ffffff12;font-size:12px"><b>'+escTournament(p.username)+'</b><span>'+p.played+'</span><span>'+p.wins+'</span><span>'+p.draws+'</span><span style="color:#f6d27a;font-weight:900">'+p.points+'</span></div>').join("")+'</div>';
+    }).join("");
+  }
 }
 function renderChampionshipList(items){
   const el=document.getElementById("championshipList");if(!el)return;
@@ -8424,6 +8475,20 @@ function renderChampionshipList(items){
 document.getElementById("dashboardChampionshipCard")?.addEventListener("click",()=>{showScreen("championshipScreen");loadChampionshipList();});
 document.getElementById("championshipBack")?.addEventListener("click",()=>showAccountMenu());
 document.getElementById("championshipRefresh")?.addEventListener("click",loadChampionshipList);
+document.getElementById("championshipLaunchButton")?.addEventListener("click",()=>{
+  if(!activeChampionship?.championship_id)return;
+  if(!confirm("Èske ou pare pou lanse chanpyona a? Apre sa, enskripsyon yo ap fèmen epi orè match yo ap kreye."))return;
+  championshipSend("championship_launch",{championship_id:activeChampionship.championship_id});
+});
+document.getElementById("championshipDetailRefresh")?.addEventListener("click",()=>{
+  if(activeChampionship?.championship_id)championshipSend("championship_detail",{championship_id:activeChampionship.championship_id});
+});
+document.getElementById("championshipScreen")?.addEventListener("click",e=>{
+  const match=e.target.closest("[data-champ-match]");
+  if(match){championshipSend("championship_match_start",{championship_id:match.dataset.champId,match_id:match.dataset.champMatch});return;}
+  const watch=e.target.closest("[data-champ-watch]");
+  if(watch){activeTournamentMatchRoom=watch.dataset.champWatch;onlineConnectionMode="spectator";onlinePlayer=0;onlineRoom=activeTournamentMatchRoom;championshipSend("watch",{room:activeTournamentMatchRoom});}
+});
 document.getElementById("championshipDetailBack")?.addEventListener("click",()=>{const p=document.getElementById("championshipDetail");if(p)p.style.display="none";document.getElementById("championshipScreen")?.scrollIntoView({behavior:"smooth",block:"start"});});
 document.getElementById("championshipCreateForm")?.addEventListener("submit",ev=>{
   ev.preventDefault();
