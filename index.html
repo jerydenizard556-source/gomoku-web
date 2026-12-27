@@ -2290,6 +2290,29 @@ td, th { overflow-wrap: anywhere; }
 .dashboard-user .dash-avatar,.dash-profile-card .dash-big-avatar{display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto;border-radius:50%}
 .dashboard-user .dash-avatar img,.dash-profile-card .dash-big-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
 </style>
+<style id="mrj-home-luxury-visuals">
+.dashboard-grid .dashboard-card{position:relative;display:flex;flex-direction:column;align-items:stretch;overflow:hidden;min-height:250px;padding:12px!important;border:1px solid rgba(218,177,82,.38)!important;border-radius:17px!important;background:linear-gradient(145deg,#101c31 0%,#080f1e 78%)!important;box-shadow:0 10px 26px #0006,inset 0 1px #ffffff12!important;text-align:left;transition:transform .2s,border-color .2s,box-shadow .2s}
+.dashboard-grid .dashboard-card:hover{transform:translateY(-4px);border-color:#e7c36b!important;box-shadow:0 16px 32px #0008,0 0 20px #d7ad4b20!important}
+.dash-card-visual{position:relative;display:grid;place-items:center;width:100%;height:126px;flex:0 0 126px;overflow:hidden;border:1px solid #d5ad5b55;border-radius:12px;background:radial-gradient(circle at 50% 35%,#e8c56b66,transparent 35%),linear-gradient(135deg,#263b59,#0b1426 68%);box-shadow:inset 0 0 35px #0008}
+.dash-card-visual:before{content:"";position:absolute;width:150px;height:150px;border:1px solid #e6c36b55;border-radius:50%;box-shadow:0 0 0 12px #e6c36b0b,0 0 0 25px #e6c36b09,0 0 25px #d5ad5b44}
+.dash-card-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,#fff2 48%,transparent 70%);pointer-events:none}
+.dash-card-visual>span{position:relative;z-index:1;display:grid;place-items:center;width:76px;height:76px;border-radius:22px;border:1px solid #f2d58a99;background:linear-gradient(145deg,#f7e2a6,#c08b2d 55%,#76501a);color:#17120a;font-size:38px;text-shadow:0 2px 2px #fff7;box-shadow:0 10px 28px #0009,inset 0 2px #fff9;transform:rotate(-5deg)}
+.dashboard-grid .dashboard-card strong{margin:12px 4px 3px!important;color:#ffe4a0!important;font-size:16px!important;font-weight:900!important}
+.dashboard-grid .dashboard-card small{margin:0 4px 5px!important;color:#c4d0e1!important;font-size:12px!important;line-height:1.5!important}
+.visual-online{background:radial-gradient(circle at 50% 35%,#36a9d455,transparent 38%),linear-gradient(135deg,#103d55,#091a2a)}
+.visual-friend{background:radial-gradient(circle at 50% 35%,#d8b35b55,transparent 38%),linear-gradient(135deg,#49371c,#111a2a)}
+.visual-challenge{background:radial-gradient(circle at 50% 35%,#cf795055,transparent 38%),linear-gradient(135deg,#542a2a,#111629)}
+.visual-tournament{background:radial-gradient(circle at 50% 35%,#f3c65b77,transparent 40%),linear-gradient(135deg,#66501f,#17182a)}
+.visual-championship{background:radial-gradient(circle at 50% 35%,#f6db8777,transparent 40%),linear-gradient(135deg,#594018,#151a2b)}
+.visual-bet{background:radial-gradient(circle at 50% 35%,#48b88c55,transparent 40%),linear-gradient(135deg,#16483c,#0c1928)}
+.visual-spectator{background:radial-gradient(circle at 50% 35%,#9c8bdb55,transparent 40%),linear-gradient(135deg,#39305d,#11182b)}
+.visual-robot{background:radial-gradient(circle at 50% 35%,#4da6cf55,transparent 40%),linear-gradient(135deg,#17445c,#0c192b)}
+.visual-ranking{background:radial-gradient(circle at 50% 35%,#f4d16d66,transparent 40%),linear-gradient(135deg,#594b1c,#11192b)}
+.visual-wallet{background:radial-gradient(circle at 50% 35%,#54b69c55,transparent 40%),linear-gradient(135deg,#17483e,#0d1928)}
+.visual-premium{background:radial-gradient(circle at 50% 35%,#e6bf6d77,transparent 40%),linear-gradient(135deg,#61451d,#171426)}
+.visual-games{background:radial-gradient(circle at 50% 35%,#b77dd455,transparent 40%),linear-gradient(135deg,#482b65,#11172b)}
+@media(max-width:600px){.dashboard-grid .dashboard-card{min-height:220px;padding:9px!important}.dash-card-visual{height:105px;flex-basis:105px}.dash-card-visual>span{width:65px;height:65px;font-size:32px}}
+</style>
 </head>
 
 <body>
@@ -2510,18 +2533,18 @@ td, th { overflow-wrap: anywhere; }
       </section>
 
       <section class="dashboard-grid">
-        <button class="dashboard-card" id="dashboardOnlineCard"><span class="dash-card-icon">👥</span><strong>Jwe Anliy</strong><small>Affronte des joueurs du monde entier.</small></button>
-        <button class="dashboard-card" id="dashboardFriendCard"><span class="dash-card-icon">🤝</span><strong>Jwe ak yon zanmi</strong><small>Envite yon zanmi epi jwe ansanm.</small></button>
-        <button class="dashboard-card" id="dashboardChallengeCard"><span class="dash-card-icon">🛡️</span><strong>Defi</strong><small>Kreye oswa aksepte defi.</small></button>
-        <button class="dashboard-card gold-card" id="dashboardTournamentCard"><span class="dash-card-icon">🏆</span><strong>Tournoi</strong><small>Kreye tournoi, enskri, suiv bracket ak match yo.</small></button>
-        <button class="dashboard-card gold-card" id="dashboardChampionshipCard" type="button"><span class="dash-card-icon">🥇</span><strong>Championnat</strong><small>Enskri, fòme gwoup 4 jwè epi konpetisyon.</small></button>
-        <button class="dashboard-card gold-card" id="dashboardBetCard"><span class="dash-card-icon">💰</span><strong>Paryaj</strong><small>Mise, jwe epi suiv rekonpans yo.</small></button>
-        <button class="dashboard-card" id="dashboardSpectatorCard"><span class="dash-card-icon">👁️</span><strong>Spectateur</strong><small>Gade match yo an dirèk.</small></button>
-        <button class="dashboard-card" id="dashboardRobotCard"><span class="dash-card-icon">🤖</span><strong>Robot</strong><small>Jwe kont IA a pou antrene.</small></button>
-        <button class="dashboard-card" id="dashboardRankingCard"><span class="dash-card-icon">🏆</span><strong>Classement</strong><small>Gade pi bon jwè yo.</small></button>
-        <button class="dashboard-card" id="walletBtn"><span class="dash-card-icon">👛</span><strong>Wallet</strong><small>Jere balans ak tranzaksyon ou yo.</small></button>
-        <button class="dashboard-card gold-card" id="premiumBtn"><span class="dash-card-icon">⭐</span><strong>Premium</strong><small>Chwazi oswa jere abònman Premium ou.</small></button>
-        <button class="dashboard-card gold-card" id="dashboardGamesHubCard" type="button" onclick="showScreen('mrjGamesScreen')"><span class="dash-card-icon">🎮</span><strong>Flash Games</strong><small>Jwèt multiplayer ak jwèt solo.</small></button>
+        <button class="dashboard-card" id="dashboardOnlineCard"><span class="dash-card-visual visual-online" aria-hidden="true"><span>🌐</span></span><strong>Jwe Anliy</strong><small>Affronte des joueurs du monde entier.</small></button>
+        <button class="dashboard-card" id="dashboardFriendCard"><span class="dash-card-visual visual-friend" aria-hidden="true"><span>🤝</span></span><strong>Jwe ak yon zanmi</strong><small>Envite yon zanmi epi jwe ansanm.</small></button>
+        <button class="dashboard-card" id="dashboardChallengeCard"><span class="dash-card-visual visual-challenge" aria-hidden="true"><span>⚔️</span></span><strong>Defi</strong><small>Kreye oswa aksepte defi.</small></button>
+        <button class="dashboard-card gold-card" id="dashboardTournamentCard"><span class="dash-card-visual visual-tournament" aria-hidden="true"><span>🏆</span></span><strong>Tournoi</strong><small>Kreye tournoi, enskri, suiv bracket ak match yo.</small></button>
+        <button class="dashboard-card gold-card" id="dashboardChampionshipCard" type="button"><span class="dash-card-visual visual-championship" aria-hidden="true"><span>👑</span></span><strong>Championnat</strong><small>Enskri, fòme gwoup 4 jwè epi konpetisyon.</small></button>
+        <button class="dashboard-card gold-card" id="dashboardBetCard"><span class="dash-card-visual visual-bet" aria-hidden="true"><span>💰</span></span><strong>Paryaj</strong><small>Mise, jwe epi suiv rekonpans yo.</small></button>
+        <button class="dashboard-card" id="dashboardSpectatorCard"><span class="dash-card-visual visual-spectator" aria-hidden="true"><span>👁️</span></span><strong>Spectateur</strong><small>Gade match yo an dirèk.</small></button>
+        <button class="dashboard-card" id="dashboardRobotCard"><span class="dash-card-visual visual-robot" aria-hidden="true"><span>🤖</span></span><strong>Robot</strong><small>Jwe kont IA a pou antrene.</small></button>
+        <button class="dashboard-card" id="dashboardRankingCard"><span class="dash-card-visual visual-ranking" aria-hidden="true"><span>🥇</span></span><strong>Classement</strong><small>Gade pi bon jwè yo.</small></button>
+        <button class="dashboard-card" id="walletBtn"><span class="dash-card-visual visual-wallet" aria-hidden="true"><span>👛</span></span><strong>Wallet</strong><small>Jere balans ak tranzaksyon ou yo.</small></button>
+        <button class="dashboard-card gold-card" id="premiumBtn"><span class="dash-card-visual visual-premium" aria-hidden="true"><span>⭐</span></span><strong>Premium</strong><small>Chwazi oswa jere abònman Premium ou.</small></button>
+        <button class="dashboard-card gold-card" id="dashboardGamesHubCard" type="button" onclick="showScreen('mrjGamesScreen')"><span class="dash-card-visual visual-games" aria-hidden="true"><span>🎮</span></span><strong>Flash Games</strong><small>Jwèt multiplayer ak jwèt solo.</small></button>
       </section>
 
       <section class="dashboard-footer-banner"><span>♛</span><strong>Rantre nan kominote a epi vin yon lejand!</strong><button type="button" id="logoutBtn">🚪 Déconnexion</button></section>
