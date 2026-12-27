@@ -9035,6 +9035,13 @@ function joinTournamentVoiceRoom(){
 function showTournamentMatchComms(show){
   updateMrjChatBannerToggle();
   if(show&&activeTournamentMatchRoom)joinTournamentVoiceRoom();
+  const spectator=onlineConnectionMode==="spectator";
+  const cameraControls=document.querySelector("#onlineMatchCameraPanel .tournament-camera-controls");
+  if(cameraControls)cameraControls.style.display=spectator?"none":"flex";
+  const voiceControls=document.querySelector("#tournamentMatchComms .tournament-voice-controls");
+  if(voiceControls)voiceControls.style.display=spectator?"none":"flex";
+  const voiceStatus=document.getElementById("onlineTournamentVoiceStatus");
+  if(voiceStatus&&spectator)voiceStatus.textContent="🔊 W ap tande vwa jwè yo. Spectateur pa ka pale.";
   if(!show&&tournamentCameraJoined&&activeTournamentMatchRoom&&onlineConnectionMode==="spectator-list")closeTournamentCamera();
   const panel=document.getElementById("tournamentMatchComms");
   if(panel)panel.style.display=show?"block":"none";
@@ -9141,7 +9148,7 @@ async function ensureTournamentCameraPeer(peerId,makeOffer){
   pc=new RTCPeerConnection(tournamentPeerConfiguration());
   pc.__cameraOfferer=!!makeOffer;pc.__cameraOfferInProgress=false;pc.__cameraRenegotiatePending=false;
   pc.__pendingIce=[];pc.__remoteStream=new MediaStream();pc.__iceRestartAttempted=false;
-  const transceiver=pc.addTransceiver("video",{direction:"sendrecv"});
+  const transceiver=pc.addTransceiver("video",{direction:onlineConnectionMode==="spectator"?"recvonly":"sendrecv"});
   pc.__videoSender=transceiver.sender;
   // Register the peer and install every event handler before awaiting anything.
   // A remote offer/track can arrive while replaceTrack is pending on iOS Safari.
@@ -9256,9 +9263,10 @@ async function processTournamentCameraSignal(data,peerId,pc){
         if(previousSender&&previousSender!==negotiatedVideo.sender){
           try{await previousSender.replaceTrack(null);}catch(error){console.warn("[MRJ-CAMERA] unused sender cleanup:",error);}
         }
-        if(negotiatedVideo.direction!=="sendrecv")negotiatedVideo.direction="sendrecv";
+        const remoteSdp=String(description.sdp||"");
+        negotiatedVideo.direction=onlineConnectionMode==="spectator"?"recvonly":(remoteSdp.includes("a=recvonly")?"sendonly":"sendrecv");
         const localTrack=tournamentCameraStream?.getVideoTracks?.()[0];
-        if(localTrack)await negotiatedVideo.sender.replaceTrack(localTrack);
+        if(localTrack&&onlineConnectionMode!=="spectator")await negotiatedVideo.sender.replaceTrack(localTrack);
         console.info("[MRJ-CAMERA] bound local camera to negotiated video m-line",peerId,"mid",negotiatedVideo.mid,"track",negotiatedVideo.sender.track?.readyState||"none");
       }
       const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
@@ -9331,7 +9339,7 @@ async function ensureTournamentVoicePeer(peerId,makeOffer){
   pc=new RTCPeerConnection(tournamentPeerConfiguration());
   pc.__voiceOfferer=!!makeOffer;pc.__voiceOfferInProgress=false;pc.__voiceRenegotiatePending=false;
   pc.__pendingIce=[];pc.__remoteStream=new MediaStream();pc.__iceRestartAttempted=false;
-  const transceiver=pc.addTransceiver("audio",{direction:"sendrecv"});
+  const transceiver=pc.addTransceiver("audio",{direction:onlineConnectionMode==="spectator"?"recvonly":"sendrecv"});
   pc.__audioSender=transceiver.sender;
   // Register handlers before awaiting track replacement or SDP operations.
   tournamentVoicePeers.set(peerId,pc);
@@ -9417,9 +9425,10 @@ async function processTournamentVoiceSignal(data,peerId,pc){
       if(negotiatedAudio){
         const previousSender=pc.__audioSender;pc.__audioSender=negotiatedAudio.sender;
         if(previousSender&&previousSender!==negotiatedAudio.sender){try{await previousSender.replaceTrack(null);}catch(error){console.warn("[MRJ-VOICE] unused sender cleanup:",error);}}
-        if(negotiatedAudio.direction!=="sendrecv")negotiatedAudio.direction="sendrecv";
+        const remoteSdp=String(description.sdp||"");
+        negotiatedAudio.direction=onlineConnectionMode==="spectator"?"recvonly":(remoteSdp.includes("a=recvonly")?"sendonly":"sendrecv");
         const localTrack=tournamentLocalAudioStream?.getAudioTracks?.()[0];
-        if(localTrack)await negotiatedAudio.sender.replaceTrack(localTrack);
+        if(localTrack&&onlineConnectionMode!=="spectator")await negotiatedAudio.sender.replaceTrack(localTrack);
       }
       const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
       tournamentVoiceSend(peerId,"description",pc.localDescription.toJSON());
@@ -9430,6 +9439,7 @@ async function processTournamentVoiceSignal(data,peerId,pc){
 }
 let tournamentVoiceStarting=false;
 async function startTournamentVoice(){
+  if(onlineConnectionMode==="spectator"){tournamentVoiceStatus("Spectateur yo ka tande jwè yo, men yo pa ka pale.");return;}
   if(!activeTournamentMatchRoom||!socket||socket.readyState!==WebSocket.OPEN){tournamentVoiceStatus("Koneksyon match la poko pare.");return;}
   if(tournamentLocalAudioStream||tournamentVoiceStarting)return;
   tournamentVoiceStarting=true;
@@ -9458,6 +9468,7 @@ async function startTournamentVoice(){
   }finally{tournamentVoiceStarting=false;}
 }
 function toggleTournamentVoiceMute(){
+  if(onlineConnectionMode==="spectator")return;
   if(!tournamentLocalAudioStream){startTournamentVoice();return;}
   tournamentVoiceMuted=!tournamentVoiceMuted;
   tournamentLocalAudioStream.getAudioTracks().forEach(track=>track.enabled=!tournamentVoiceMuted);
