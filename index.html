@@ -6351,7 +6351,7 @@ function connectServer(callback) {
                     JSON.parse(
                         event.data
                     );
-                if (window.MRJTTTBridge && (String(data.type||'').startsWith('ttt_') || String(data.type||'').startsWith('mopyon_') || data.type==='online_players' || data.type==='game_invite' || data.type==='invite_result' || (data.type==='state' && data.game_type==='mopyon') || ['camera_peer_list','camera_peer_join','camera_peer_leave','camera_signal','voice_peer_list','voice_peer_join','voice_peer_leave','voice_signal','voice_mute_state'].includes(data.type))) {
+                if (window.MRJTTTBridge && (String(data.type||'').startsWith('ttt_') || String(data.type||'').startsWith('mopyon_') || data.type==='online_players' || data.type==='game_invite' || data.type==='invite_result' || data.type==='error' || data.type==='watch_error' || data.type==='match_cancelled' || (data.type==='state' && data.game_type==='mopyon') || ['camera_peer_list','camera_peer_join','camera_peer_leave','camera_signal','voice_peer_list','voice_peer_join','voice_peer_leave','voice_signal','voice_mute_state'].includes(data.type))) {
                     mrjTttMessageListeners.slice().forEach(function(listener){try{listener(data);}catch(error){console.warn('[MRJ-TTT] listener error',error);}});
                 }
 
