@@ -5271,11 +5271,18 @@ let pendingServerCallbacks = [];
 let authRequestTimeout = null;
 function startAuthRequestTimeout() {
     if (authRequestTimeout) clearTimeout(authRequestTimeout);
+    // Render Free can take about a minute to wake after idle; keep the login request alive.
+    const wakeNotice = setTimeout(function() {
+        if (accountRequestInProgress) {
+            showAccountMessage("⏳ Sèvè a ap reveye. Tanpri tann yon ti moman, pa fèmen paj la...", true);
+        }
+    }, 15000);
     authRequestTimeout = setTimeout(function() {
+        clearTimeout(wakeNotice);
         if (!accountRequestInProgress) return;
         accountRequestInProgress = false;
-        showAccountMessage("❌ Sèvè a pa reponn. Verifye koneksyon an epi eseye ankò.", false);
-    }, 15000);
+        showAccountMessage("❌ Sèvè a poko reponn apre 90 segonn. Eseye ankò.", false);
+    }, 90000);
 }
 function clearAuthRequestTimeout() {
     if (authRequestTimeout) clearTimeout(authRequestTimeout);
