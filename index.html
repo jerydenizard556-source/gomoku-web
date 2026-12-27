@@ -2393,6 +2393,42 @@ td, th { overflow-wrap: anywhere; }
 }
 </style>
 
+
+<style id="mrj-camera-player-stats">
+/* Keep live player score and remaining clock directly below the camera panel. */
+#onlineGameScreen .score-board,
+#onlineGameScreen .timers{display:contents!important}
+#onlineGameScreen .score-player:first-child,
+#onlineGameScreen .score-player:last-child{
+ grid-row:7!important;grid-column:auto!important;align-self:stretch;justify-self:stretch;
+ width:100%;min-width:0;min-height:42px;box-sizing:border-box;
+ display:flex!important;align-items:center;justify-content:center;gap:5px;
+ margin:0!important;padding:7px 5px!important;border-radius:10px;
+ font-size:clamp(10px,2.4vw,14px)!important;text-align:center
+}
+#onlineGameScreen .score-player:first-child{grid-column:1!important;border-color:#1687ff!important}
+#onlineGameScreen .score-player:last-child{grid-column:2!important;border-color:#fb3152!important}
+#onlineGameScreen .score-player span{font-size:clamp(13px,3vw,18px)!important;font-weight:900}
+#onlineGameScreen #onlineBlackTimer,
+#onlineGameScreen #onlineRedTimer{
+ grid-row:8!important;grid-column:auto!important;justify-self:stretch;
+ width:100%;min-width:0!important;box-sizing:border-box;margin:0!important;
+ padding:6px 4px!important;border-radius:10px;text-align:center
+}
+#onlineGameScreen #onlineBlackTimer{grid-column:1!important;border-color:#1687ff}
+#onlineGameScreen #onlineRedTimer{grid-column:2!important;border-color:#fb3152}
+#onlineGameScreen .timer-label{font-size:10px!important;margin-bottom:2px}
+#onlineGameScreen .timer-value{font-size:clamp(15px,3.5vw,20px)!important;font-weight:900}
+#onlineGameScreen #onlineBoard{grid-row:9!important}
+@media(max-width:620px){
+ #onlineGameScreen .score-player:first-child,
+ #onlineGameScreen .score-player:last-child{min-height:40px;padding:6px 3px!important}
+ #onlineGameScreen #onlineBlackTimer,
+ #onlineGameScreen #onlineRedTimer{padding:5px 3px!important}
+ #onlineGameScreen .timer-label{font-size:9px!important}
+}
+</style>
+
 </head>
 
 <body>
