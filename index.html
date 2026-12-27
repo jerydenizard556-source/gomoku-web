@@ -5824,12 +5824,15 @@ document
                         return;
                     }
 
-                    socket.send(
-                        JSON.stringify({
-                            type:
-                                "find_match"
-                        })
-                    );
+                    const duration=Number(document.getElementById("inviteDuration")?.value||5);
+                    const boardSize=Number(document.getElementById("inviteBoardSize")?.value||15);
+                    const seriesLimit=Number(document.getElementById("inviteSeriesLimit")?.value||10);
+                    socket.send(JSON.stringify({
+                        type:"find_match",
+                        duration_minutes:Math.max(1,Math.min(30,duration)),
+                        board_size:Math.max(13,Math.min(20,boardSize)),
+                        series_limit:[2,4,6,8,10].includes(seriesLimit)?seriesLimit:10
+                    }));
                 }
             );
         }
