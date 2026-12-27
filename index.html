@@ -7222,6 +7222,17 @@ function updateOnlineResult() {
     if (onlineFriendlySeries) {
         const myScore = Number(onlinePlayer) === 1 ? onlineBlackScore : onlineRedScore;
         const opponentScore = Number(onlinePlayer) === 1 ? onlineRedScore : onlineBlackScore;
+        if (onlineConnectionMode === "spectator") {
+            if (!onlineSeriesComplete) {
+                result.textContent = "🎮 ROUND " + onlineGameNumber + "/" + onlineSeriesLimit + " TERMINÉ.";
+            } else if (onlineDraw) {
+                result.textContent = "🤝 SERI 10 ROUND YO FINI — MATCH NUL (" + onlineBlackScore + "–" + onlineRedScore + ").";
+            } else {
+                const winnerName = onlinePlayersState[String(onlineWinner)]?.name || onlinePlayersState[String(onlineWinner)]?.username || "Le joueur gagnant";
+                result.textContent = "🏆 Gagnant de la série : " + winnerName + " (" + onlineBlackScore + "–" + onlineRedScore + ").";
+            }
+            return;
+        }
         if (!onlineSeriesComplete) {
             result.textContent = "🎮 ROUND " + onlineGameNumber + "/" + onlineSeriesLimit + " TERMINÉ — pwochen round lan ap kòmanse otomatikman.";
             return;
