@@ -7549,6 +7549,7 @@ function updateRematchUI() {
     if (!box || !message || !actions) return;
 
     box.style.visibility = "hidden";
+    box.classList.remove("show");
     message.textContent = "";
     actions.innerHTML = "";
 
@@ -7561,6 +7562,7 @@ function updateRematchUI() {
 
     if (onlineRematchRequest !== null) {
         box.style.visibility = "visible";
+        box.classList.add("show");
         const requester = Number(onlineRematchRequest);
 
         if (requester === Number(onlinePlayer)) {
@@ -7589,6 +7591,7 @@ function updateRematchUI() {
 
     {
         box.style.visibility = "visible";
+        box.classList.add("show");
         message.textContent = "🔄 Vous pouvez demander une revanche à votre adversaire.";
 
         const request = document.createElement("button");
@@ -7665,6 +7668,7 @@ function updateUndoUI() {
     if (onlineUndoRequest !== null) {
         box.style.display = "block";
         box.style.visibility = "visible";
+        box.classList.add("show");
 
         if (Number(onlineUndoRequest) === Number(onlinePlayer)) {
             message.textContent = "⏳ Demande de rejwe envoyée. En attente de l'adversaire.";
