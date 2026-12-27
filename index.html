@@ -2195,6 +2195,80 @@ td, th { overflow-wrap: anywhere; }
 .payment-methods-simple{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px}
 .payment-methods-simple span{display:inline-flex;align-items:center;justify-content:center;min-width:76px;padding:7px 12px;border:1px solid #344967;border-radius:8px;background:#0b1930;color:#f8fafc;font-size:13px;font-weight:700;letter-spacing:.2px}
 </style>
+<style id="mrj-championship-scope-fix">
+
+#championshipScreen .tournament-top{display:none!important}
+#championshipScreen .mrj-calendar-page{width:100%;color:#f5f8ff}
+#championshipScreen .mrj-calendar-brand{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 12px 17px;border-bottom:2px solid #087bff}
+#championshipScreen .mrj-calendar-logo{display:flex;align-items:center;gap:8px;color:#fff;font-size:25px;font-weight:1000;font-style:italic;line-height:.9;text-shadow:0 2px 12px #1479ff}
+#championshipScreen .mrj-calendar-logo:first-letter{font-size:34px}
+#championshipScreen .mrj-calendar-logo b{color:#ffd43b;font-size:21px}
+#championshipScreen .mrj-calendar-brand nav{display:flex;align-items:center;justify-content:center;gap:7px}
+#championshipScreen .mrj-calendar-brand nav span,#championshipScreen .mrj-calendar-brand nav b{min-width:68px;padding:9px 8px;border-radius:12px;color:#dceaff;text-align:center;font-size:21px}
+#championshipScreen .mrj-calendar-brand nav small{display:block;font-size:10px;font-weight:850}
+#championshipScreen .mrj-calendar-brand nav .active{background:linear-gradient(145deg,#087cff,#073eaa);box-shadow:0 0 18px #087cff;color:white}
+#championshipScreen .mrj-calendar-back{padding:10px 14px;border:1px solid #397ee8;border-radius:11px;background:#092454;color:#fff;font-weight:850}
+#championshipScreen .mrj-calendar-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:142px;margin:15px 0;padding:16px 24px;border:1px solid #167bff;border-radius:17px;background:radial-gradient(ellipse at 50% 50%,#1258bd 0%,#071b49 55%,#020b20 100%);box-shadow:0 0 24px #0758e866,inset 0 0 20px #0a55bb55;overflow:hidden}
+#championshipScreen .mrj-calendar-trophy{font-size:76px;filter:drop-shadow(0 5px 12px #e6a900)}
+#championshipScreen .mrj-calendar-hero span{color:#ffdf64;font-size:10px;font-weight:950;letter-spacing:2px}
+#championshipScreen .mrj-calendar-hero h2{margin:5px 0;color:white;font-size:clamp(23px,4vw,42px);font-weight:1000;font-style:italic;text-shadow:0 4px 16px #000}
+#championshipScreen .mrj-calendar-hero p{margin:0;color:#e3efff;font-size:15px;font-style:italic}
+#championshipScreen .mrj-calendar-board{padding:13px 18px;border:1px solid #b8d9ff66;border-radius:13px;background:linear-gradient(145deg,#b7792a,#f0d18c 48%,#5c3519);color:#081b37;font-size:28px;line-height:1.25;letter-spacing:7px;transform:rotate(-5deg);box-shadow:0 9px 25px #0008}
+#championshipScreen .mrj-calendar-main{margin-top:10px}
+#championshipScreen .mrj-calendar-calendar{padding:12px;border:1px solid #167bff;border-radius:16px;background:linear-gradient(155deg,#071b43,#020b20);box-shadow:0 12px 30px #0006}
+#championshipScreen .mrj-calendar-monthbar{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 auto 12px}
+#championshipScreen .mrj-calendar-monthbar h3{margin:0;min-width:220px;text-align:center;color:#f7faff;font-size:23px}
+#championshipScreen .mrj-calendar-monthbar button{width:48px;height:42px;border:1px solid #247fff;border-radius:12px;background:linear-gradient(145deg,#1458bd,#061c49);color:white;font-size:32px;line-height:1;cursor:pointer;box-shadow:0 4px 14px #00133d}
+#championshipScreen .mrj-calendar-weekdays,#championshipScreen .mrj-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+#championshipScreen .mrj-calendar-weekdays span{padding:12px 4px;border:1px solid #2864b5;background:linear-gradient(180deg,#124ba3,#09285e);color:#f2f7ff;text-align:center;font-size:12px;font-weight:950}
+#championshipScreen .mrj-calendar-day{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:75px;padding:9px 3px;border:1px solid #234d89;background:rgba(3,16,43,.86);color:#f4f7ff;text-align:center}
+#championshipScreen .mrj-calendar-day.outside{color:#7186ad;background:#07132a}
+#championshipScreen .mrj-calendar-day.today{outline:2px solid #16a4ff;outline-offset:-3px;background:#073c91}
+#championshipScreen .mrj-calendar-day.has-event{background:linear-gradient(145deg,#1c4d8c,#071a42)}
+#championshipScreen .mrj-calendar-day .day-number{font-size:16px;font-weight:950}
+#championshipScreen .mrj-calendar-event{max-width:100%;padding:5px 6px;border:1px solid #f2c84d;border-radius:8px;background:linear-gradient(120deg,#72500c,#30220a);color:#ffe17a;font-size:9px;font-weight:950;line-height:1.2;overflow-wrap:anywhere}
+#championshipScreen .mrj-calendar-legend{margin:10px 3px 0;color:#9db6df;font-size:10px}
+#championshipScreen .mrj-calendar-legend i{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:#ffd43b}
+#championshipScreen .mrj-calendar-upcoming{margin-top:18px;padding:14px;border:1px solid #0b8aff;border-radius:16px;background:linear-gradient(150deg,#061b43,#020b20);box-shadow:0 8px 25px #0006}
+#championshipScreen .mrj-calendar-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+#championshipScreen .mrj-calendar-section-title h3{margin:0;color:#ffcf3e;font-size:19px;font-style:italic}
+#championshipScreen .mrj-calendar-section-title button{padding:9px 13px;border:1px solid #218cff;border-radius:20px;background:#082c69;color:#fff;font-weight:850}
+#championshipScreen .mrj-calendar-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#championshipScreen .mrj-calendar-card{min-width:0;padding:14px;border:1px solid #2779df;border-radius:14px;background:linear-gradient(140deg,#123d82,#061631 70%);box-shadow:inset 0 1px #ffffff18}
+#championshipScreen .mrj-calendar-card h4{margin:0 0 8px;color:white;font-size:15px}
+#championshipScreen .mrj-calendar-card p{margin:5px 0;color:#c9dcfa;font-size:11px;line-height:1.45}
+#championshipScreen .mrj-calendar-card .status{display:inline-block;margin-bottom:8px;padding:5px 8px;border-radius:20px;background:#075f36;color:#b9ffcf;font-size:9px;font-weight:950}
+#championshipScreen .mrj-calendar-card button{width:100%;margin-top:10px;padding:10px;border:1px solid #ffe17a;border-radius:10px;background:linear-gradient(100deg,#ffe56b,#f4ad00);color:#18213a;font-weight:950}
+#championshipScreen .mrj-calendar-empty{grid-column:1/-1;padding:20px;border:1px dashed #3976c1;border-radius:12px;color:#b8cbea;text-align:center;font-size:12px}
+#championshipScreen .mrj-calendar-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+#championshipScreen .mrj-calendar-actions button{flex:1 1 180px;min-height:43px;padding:10px;border:1px solid #287fff;border-radius:11px;background:linear-gradient(130deg,#104a9f,#071e4a);color:white;font-weight:900}
+#championshipScreen .mrj-calendar-info{margin-top:14px;padding:13px 16px;border:1px solid #176bce;border-radius:13px;background:#061a3d;color:#d8e7ff;font-size:12px}
+#championshipScreen .mrj-calendar-info b{color:#ffdb5d}
+#championshipScreen .mrj-calendar-info p{margin:7px 0 0;line-height:1.5}
+@media(max-width:760px){#championshipScreen .mrj-calendar-brand nav{gap:0}#championshipScreen .mrj-calendar-brand nav span,#championshipScreen .mrj-calendar-brand nav b{min-width:43px;padding:8px 4px;font-size:17px}#championshipScreen .mrj-calendar-logo{font-size:18px}#championshipScreen .mrj-calendar-logo b{font-size:16px}#championshipScreen .mrj-calendar-back{font-size:10px;padding:8px}#championshipScreen .mrj-calendar-hero{min-height:112px;padding:12px}#championshipScreen .mrj-calendar-trophy{font-size:48px}#championshipScreen .mrj-calendar-board{font-size:18px;padding:9px;letter-spacing:3px}#championshipScreen .mrj-calendar-day{min-height:64px;padding:7px 2px}#championshipScreen .mrj-calendar-weekdays span{font-size:9px;padding:9px 1px}#championshipScreen .mrj-calendar-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){#championshipScreen .mrj-calendar-brand nav span:nth-child(3),#championshipScreen .mrj-calendar-brand nav span:nth-child(4),#championshipScreen .mrj-calendar-brand nav span:nth-child(5){display:none}#championshipScreen .mrj-calendar-logo{font-size:15px}#championshipScreen .mrj-calendar-hero{gap:8px}#championshipScreen .mrj-calendar-hero h2{font-size:20px}#championshipScreen .mrj-calendar-hero p{font-size:11px}#championshipScreen .mrj-calendar-trophy{font-size:38px}#championshipScreen .mrj-calendar-board{font-size:13px;padding:7px}#championshipScreen .mrj-calendar-monthbar h3{min-width:0;font-size:18px}#championshipScreen .mrj-calendar-monthbar button{width:38px;height:36px;font-size:25px}#championshipScreen .mrj-calendar-calendar{padding:7px}#championshipScreen .mrj-calendar-day{min-height:53px}#championshipScreen .mrj-calendar-day .day-number{font-size:13px}#championshipScreen .mrj-calendar-event{font-size:7px;padding:3px 2px}#championshipScreen .mrj-calendar-cards{grid-template-columns:1fr}}
+
+
+#championshipScreen .mrj-stage-back{display:flex;justify-content:flex-start;margin:0 0 13px}
+#championshipScreen .mrj-stage-back button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:9px 15px;border:1px solid #397ee8;border-radius:11px;background:linear-gradient(135deg,#103b78,#071b3d);color:#fff;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px #0004}
+#championshipScreen .mrj-stage-back button:hover{border-color:#ffcf3e;color:#ffdf75}
+
+
+#championshipScreen .tournament-stage{display:none}
+#championshipScreen .tournament-stage.active{display:block;animation:tournamentStageIn .22s ease-out}
+#championshipScreen .tournament-hero-stage{position:relative;isolation:isolate;display:none;min-height:170vh;overflow:hidden;text-align:center;background:linear-gradient(180deg,#f7a6a0 0%,#f7b8a2 23%,#55466d 53%,#17182f 100%);color:#fff}
+#championshipScreen .tournament-hero-stage.active{display:block}
+#championshipScreen .mrj-feature-page{max-width:1000px;margin:15px auto 35px;text-align:left}
+#championshipScreen .mrj-feature-title{display:flex;align-items:center;gap:16px;margin:20px 0;padding:20px;border:1px solid #d49b35;border-radius:16px;background:linear-gradient(120deg,#16152a,#0d1731);color:#fff}
+#championshipScreen .mrj-feature-title>span{font-size:42px}
+#championshipScreen .mrj-feature-title h2{margin:3px 0;font-size:27px;color:#ffd36a}
+#championshipScreen .mrj-feature-title p{margin:0;color:#dbeafe}
+#championshipScreen .mrj-feature-title small{color:#fbbf24;font-size:11px;font-weight:900;letter-spacing:3px}
+#championshipScreen .mrj-feature-content{padding:20px;border:1px solid #35436c;border-radius:16px;background:#0b1228;min-height:180px;color:#dbeafe}
+#championshipScreen .mrj-feature-content p{line-height:1.6}
+#championshipScreen .mrj-stage-back{display:flex;justify-content:flex-start;margin:0 0 13px}
+
+</style>
 </head>
 
 <body>
