@@ -74,7 +74,7 @@
     if(d.type==='mopyon_watching'){searching=false;enterOnline(d,true);return;}
     if(d.type==='mopyon_live_matches'){renderLive(d.matches||[]);return;}
     if(d.type==='state'&&d.game_type==='mopyon'&&d.room===room){board=(d.board||[]).flat().slice(0,9);turn=Number(d.turn)||1;finished=!!d.game_over;renderBoard();renderOnlineChat(d.chat||[]);return;}
-    if(d.type==='error'&&gameType==='online')say(d.message||'Erè koneksyon.');
+    if((d.type==='error'||d.type==='watch_error')&&gameType==='online')say(d.message||'Erè koneksyon.');
    });
   }
   function showInvite(from){
