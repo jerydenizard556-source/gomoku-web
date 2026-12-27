@@ -5690,6 +5690,22 @@ document.getElementById("settingsBack").addEventListener("click", function() {
 ================================================== */
 
 let socket = null;
+
+let mrjTttMessageListeners = [];
+window.MRJTTTBridge = {
+    connect: function(callback){ connectServer(callback); },
+    send: function(payload){
+        if(!socket || socket.readyState !== WebSocket.OPEN) return false;
+        socket.send(JSON.stringify(payload)); return true;
+    },
+    onMessage: function(listener){
+        if(typeof listener!=="function") return function(){};
+        mrjTttMessageListeners.push(listener);
+        return function(){mrjTttMessageListeners=mrjTttMessageListeners.filter(fn=>fn!==listener);};
+    },
+    isOpen: function(){return !!socket && socket.readyState===WebSocket.OPEN;}
+};
+
 let pendingServerCallbacks = [];
 let authRequestTimeout = null;
 function startAuthRequestTimeout() {
@@ -6335,6 +6351,9 @@ function connectServer(callback) {
                     JSON.parse(
                         event.data
                     );
+                if (window.MRJTTTBridge && (String(data.type||'').startsWith('ttt_') || ['camera_peer_list','camera_peer_join','camera_peer_leave','camera_signal','voice_peer_list','voice_peer_join','voice_peer_leave','voice_signal'].includes(data.type))) {
+                    mrjTttMessageListeners.slice().forEach(function(listener){try{listener(data);}catch(error){console.warn('[MRJ-TTT] listener error',error);}});
+                }
 
                 if (data.type === "leaderboard_result") { renderPlayerLeaderboard(data); return; }
                 if (data.type === "server_config") { tournamentTestMode=String(data.gomoku_mode||"live").toLowerCase()==="test"; applyTournamentModeUI(); if(tournamentTestMode)updateTournamentCreationFeePreview(); return; }
