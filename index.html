@@ -2419,6 +2419,7 @@ td, th { overflow-wrap: anywhere; }
         <button class="dashboard-card" id="dashboardFriendCard"><span class="dash-card-icon">🤝</span><strong>Jwe ak yon zanmi</strong><small>Envite yon zanmi epi jwe ansanm.</small></button>
         <button class="dashboard-card" id="dashboardChallengeCard"><span class="dash-card-icon">🛡️</span><strong>Defi</strong><small>Kreye oswa aksepte defi.</small></button>
         <button class="dashboard-card gold-card" id="dashboardTournamentCard"><span class="dash-card-icon">🏆</span><strong>Tournoi</strong><small>Kreye tournoi, enskri, suiv bracket ak match yo.</small></button>
+        <button class="dashboard-card gold-card" id="dashboardChampionshipCard" type="button"><span class="dash-card-icon">🥇</span><strong>Championnat</strong><small>Enskri, fòme gwoup 4 jwè epi konpetisyon.</small></button>
         <button class="dashboard-card gold-card" id="dashboardBetCard"><span class="dash-card-icon">💰</span><strong>Paryaj</strong><small>Mise, jwe epi suiv rekonpans yo.</small></button>
         <button class="dashboard-card" id="dashboardSpectatorCard"><span class="dash-card-icon">👁️</span><strong>Spectateur</strong><small>Gade match yo an dirèk.</small></button>
         <button class="dashboard-card" id="dashboardRobotCard"><span class="dash-card-icon">🤖</span><strong>Robot</strong><small>Jwe kont IA a pou antrene.</small></button>
@@ -2835,6 +2836,41 @@ td, th { overflow-wrap: anywhere; }
 
 </section>
 
+
+<!-- MR_JERY CHAMPIONSHIP — module independent from tournaments -->
+<section id="championshipScreen" class="screen" style="padding:22px 14px;background:radial-gradient(circle at 80% 0%,#25305b,#080d20 58%);min-height:100vh;color:#f8fafc">
+  <div style="max-width:1050px;margin:auto">
+    <button type="button" id="championshipBack" class="back-button">← Retour</button>
+    <header style="margin:18px 0 22px;padding:24px;border:1px solid #d6a943;border-radius:18px;background:linear-gradient(120deg,#111a36,#33270e)">
+      <div style="font-size:12px;letter-spacing:3px;color:#f6cf70;font-weight:900">FLASH GOMOKU • COMPÉTITION</div>
+      <h1 style="margin:8px 0;color:#ffe09a;font-size:clamp(28px,5vw,42px)">CHAMPIONNAT</h1>
+      <p style="margin:0;color:#e2e8f0">Kreye oswa antre nan yon championnat. Chak gwoup gen egzakteman 4 jwè.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+        <span style="padding:8px 12px;border-radius:9px;background:#ffffff12">Minimòm 8 jwè</span>
+        <span style="padding:8px 12px;border-radius:9px;background:#ffffff12">Maksimòm 32 jwè</span>
+        <span style="padding:8px 12px;border-radius:9px;background:#ffffff12">4 jwè pa gwoup</span>
+      </div>
+    </header>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+      <form id="championshipCreateForm" style="padding:18px;border:1px solid #64748b;border-radius:14px;background:#111a30">
+        <h2 style="margin:0 0 14px;color:#f8d98a;font-size:20px">Kreye championnat</h2>
+        <label for="championshipTitle" style="display:block;margin:10px 0 6px">Non championnat lan</label>
+        <input id="championshipTitle" maxlength="80" required placeholder="Egzanp: Flash Championship" style="width:100%;padding:12px;border-radius:8px;border:1px solid #64748b;background:#0b1224;color:white">
+        <label for="championshipCapacity" style="display:block;margin:12px 0 6px">Kantite jwè total</label>
+        <select id="championshipCapacity" style="width:100%;padding:12px;border-radius:8px;background:#0b1224;color:white;border:1px solid #64748b">
+          <option value="8">8 jwè • 2 gwoup</option><option value="12">12 jwè • 3 gwoup</option><option value="16">16 jwè • 4 gwoup</option><option value="20">20 jwè • 5 gwoup</option><option value="24">24 jwè • 6 gwoup</option><option value="28">28 jwè • 7 gwoup</option><option value="32" selected>32 jwè • 8 gwoup</option>
+        </select>
+        <p style="font-size:12px;color:#cbd5e1">Chak gwoup ap gen 4 jwè egzakteman. Enskripsyon gratis.</p>
+        <button type="submit" style="width:100%;padding:13px;border:0;border-radius:9px;background:#b88624;color:#111827;font-weight:900;cursor:pointer">Kreye championnat</button>
+      </form>
+      <div style="padding:18px;border:1px solid #334155;border-radius:14px;background:#111a30">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2 style="margin:0;color:#f8d98a;font-size:20px">Championnats disponib</h2><button type="button" id="championshipRefresh" style="padding:8px 10px;border-radius:8px;background:#263657;color:white;border:1px solid #64748b">Rafrechi</button></div>
+        <div id="championshipNotice" role="status" style="min-height:24px;margin:10px 0;color:#fbbf24"></div>
+        <div id="championshipList"><p style="color:#cbd5e1">Ap chaje lis la...</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- MR_JERY TOURNAMENTS — module additif -->
 <section id="tournamentScreen" class="screen tournament-page hero-mode">
@@ -5908,6 +5944,14 @@ function connectServer(callback) {
 
                 if (data.type === "leaderboard_result") { renderPlayerLeaderboard(data); return; }
                 if (data.type === "server_config") { tournamentTestMode=String(data.gomoku_mode||"live").toLowerCase()==="test"; applyTournamentModeUI(); if(tournamentTestMode)updateTournamentCreationFeePreview(); return; }
+                
+                if (data.type === "championship_list_result") { renderChampionshipList(data.championships || []); return; }
+                if (data.type === "championship_create_result" || data.type === "championship_join_result") {
+                    championshipNotice(data.message || (data.ok ? "Aksyon an reyisi." : "Aksyon an pa reyisi."), !!data.ok);
+                    if (data.ok) { renderChampionshipList(data.championships || (data.championship ? [data.championship] : [])); loadChampionshipList(); }
+                    return;
+                }
+                if (data.type === "championship_error") { championshipNotice(data.message || "Erè championnat.", false); return; }
                 if (data.type === "tournament_list_result") { renderTournamentList(data.tournaments || []); return; }
                 if (data.type === "tournament_create_result") {
                     tournamentNotice(data.message || (data.ok ? "Tournoi kreye." : "Erè."), !!data.ok);
@@ -8303,6 +8347,41 @@ function loadTournamentList(){
   return tournamentSend("tournament_list");
 }
 function loadTournamentState(id){if(id)tournamentSend("tournament_state",{tournament_id:id});}
+
+function championshipNotice(message, success=true) {
+  const el=document.getElementById("championshipNotice");
+  if(el){el.textContent=message||"";el.style.color=success?"#86efac":"#fca5a5";}
+}
+function championshipSend(type,payload={}) {
+  if(!socket||socket.readyState!==WebSocket.OPEN){championshipNotice("Koneksyon sèvè a poko pare. Tanpri tann epi eseye ankò.",false);return false;}
+  socket.send(JSON.stringify({type,...payload}));return true;
+}
+function loadChampionshipList(){return championshipSend("championship_list");}
+function renderChampionshipList(items){
+  const el=document.getElementById("championshipList");if(!el)return;
+  if(!items.length){el.innerHTML='<p style="color:#cbd5e1">Pa gen championnat disponib pou kounye a.</p>';return;}
+  el.innerHTML=items.map(ch=>{
+    const count=Number(ch.player_count||0),max=Number(ch.max_players||8),full=count>=max;
+    const groupsReady=ch.status==="groups_ready";
+    const groups=groupsReady?Array.from({length:max/4},(_,i)=>{
+      const members=(ch.players||[]).filter(p=>Number(p.group_no)===i+1);
+      return '<div style="margin-top:8px;padding:9px;border-radius:8px;background:#0b1224"><b style="color:#f6d27a">Gwoup '+(i+1)+'</b><div style="font-size:13px;color:#dbeafe;margin-top:5px">'+members.map(p=>escTournament(p.username||("Jwè "+p.player_id))).join(" • ")+'</div></div>';
+    }).join(""):'';
+    return '<article style="margin-top:12px;padding:13px;border:1px solid #475569;border-radius:11px;background:#0b1428"><strong style="font-size:17px;color:#f8d98a">'+escTournament(ch.title)+'</strong><div style="font-size:13px;color:#cbd5e1;margin:7px 0">'+count+'/'+max+' jwè • '+(max/4)+' gwoup • '+(groupsReady?'Gwoup yo pare':'Enskripsyon ouvè')+'</div><div style="height:7px;border-radius:9px;background:#334155;overflow:hidden"><div style="height:100%;width:'+Math.min(100,count/max*100)+'%;background:#d6a943"></div></div><button type="button" data-champ-join="'+escTournament(ch.championship_id)+'" '+(full||groupsReady?'disabled':'')+' style="margin-top:10px;padding:9px 13px;border:0;border-radius:8px;background:'+(full||groupsReady?'#475569':'#b88624')+';color:#111827;font-weight:800">'+(full?'Konplè':groupsReady?'Gwoup yo fòme':'Enskri gratis')+'</button>'+groups+'</article>';
+  }).join("");
+  el.querySelectorAll("[data-champ-join]").forEach(btn=>btn.addEventListener("click",()=>championshipSend("championship_join",{championship_id:btn.dataset.champJoin})));
+}
+document.getElementById("dashboardChampionshipCard")?.addEventListener("click",()=>{showScreen("championshipScreen");loadChampionshipList();});
+document.getElementById("championshipBack")?.addEventListener("click",()=>showAccountMenu());
+document.getElementById("championshipRefresh")?.addEventListener("click",loadChampionshipList);
+document.getElementById("championshipCreateForm")?.addEventListener("submit",ev=>{
+  ev.preventDefault();
+  const title=document.getElementById("championshipTitle")?.value?.trim();
+  const max_players=Number(document.getElementById("championshipCapacity")?.value||32);
+  if(!title){championshipNotice("Antre non championnat lan.",false);return;}
+  championshipSend("championship_create",{title,max_players});
+});
+
 function openTournamentScreen(){
   // Lis match an dirèk la piblik; aksyon ki mande kont yo verifye apa.
   showScreen("tournamentScreen");setTournamentStage(2);tournamentListView="all";renderTournamentCalendar();loadTournamentList();
