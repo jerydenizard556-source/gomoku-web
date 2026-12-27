@@ -2989,6 +2989,22 @@ td, th { overflow-wrap: anywhere; }
         <div id="championshipSchedule" style="margin-top:12px;color:#cbd5e1">Orè a ap parèt apre lansman chanpyona a.</div>
         <div id="championshipStandings" style="margin-top:14px"></div>
       </article>
+      <article id="championshipMessagesPanel" style="margin-top:14px;padding:17px;border:1px solid #4771a5;border-radius:14px;background:linear-gradient(145deg,#122442,#0b1528)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div><h3 style="margin:0;color:#f6d27a">💬 Mesaj Championship</h3><p style="margin:5px 0 0;color:#b8c9e0;font-size:12px">Planifye orè match yo, pataje anons, epi kowòdone ak lòt jwè yo.</p></div>
+          <span style="padding:6px 9px;border:1px solid #42658d;border-radius:20px;color:#cde2ff;font-size:11px">Espas prive</span>
+        </div>
+        <div id="championshipMessagesList" aria-live="polite" style="display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto;margin:14px 0;padding:10px;border:1px solid #344c70;border-radius:11px;background:#071326">
+          <p style="margin:0;color:#9fb2ce;font-size:13px">Mesaj yo ap chaje...</p>
+        </div>
+        <div id="championshipMessagesNotice" role="status" style="min-height:20px;margin:0 0 8px;color:#f6d27a;font-size:12px"></div>
+        <div style="display:flex;gap:8px;align-items:stretch;flex-wrap:wrap">
+          <input id="championshipMessageInput" maxlength="500" placeholder="Ekri yon mesaj pou planifye match yo..." style="flex:1 1 220px;min-width:0;padding:12px;border:1px solid #49668c;border-radius:9px;background:#081426;color:white">
+          <button type="button" id="championshipMessageSend" style="padding:11px 18px;border:0;border-radius:9px;background:linear-gradient(120deg,#c18b2a,#f6d27a);color:#111827;font-weight:900">Voye mesaj</button>
+        </div>
+        <small style="display:block;margin-top:8px;color:#91a6c5">Se òganizatè a ak jwè ki enskri nan championship sa a ki ka li epi voye mesaj.</small>
+      </article>
+
 
     </section>
   </div>
@@ -3143,7 +3159,7 @@ td, th { overflow-wrap: anywhere; }
   <section id="tournamentDetail" class="tournament-detail-card" style="display:none">
     <div id="tournamentDetailContent"></div>
     <div class="tournament-tabs" role="tablist">
-      <button type="button" class="active" data-t-tab="chat">💬 Chat</button>
+      <button type="button" class="active" data-t-tab="chat">💬 Messages</button>
       <button type="button" data-t-tab="players">👥 Patisipan</button>
     </div>
     <div id="tTabChat" class="tournament-tab-panel"><div id="tournamentChatMessages" class="tournament-chat-messages"></div><div class="tournament-chat-compose"><input id="tournamentChatInput" maxlength="300" placeholder="Ekri yon mesaj..."><button id="tournamentChatSend" type="button">Voye mesaj</button></div></div>
@@ -6068,6 +6084,12 @@ function connectServer(callback) {
                 if (data.type === "server_config") { tournamentTestMode=String(data.gomoku_mode||"live").toLowerCase()==="test"; applyTournamentModeUI(); if(tournamentTestMode)updateTournamentCreationFeePreview(); return; }
                 
                 if (data.type === "championship_list_result") { renderChampionshipList(data.championships || []); return; }
+                if (data.type === "championship_chat_history_result" || data.type === "championship_chat_result") {
+                    const note=document.getElementById("championshipMessagesNotice");
+                    if(note)note.textContent=data.ok===false?(data.message||"Mesaj yo pa disponib."): "";
+                    if(data.messages)renderChampionshipMessages(data.messages);
+                    return;
+                }
                 if (data.type === "championship_detail_result") { openChampionshipDetails(data.championship, true); return; }
                 if (data.type === "championship_launch_result") {
                     championshipNotice(data.message || (data.ok ? "Chanpyona lanse." : "Lansman an echwe."), !!data.ok);
@@ -8548,11 +8570,25 @@ function openChampionshipDetails(ch, full=false){
   if(launch){launch.style.display=owner&&ch.status==="groups_ready"?"block":"none";launch.dataset.championshipId=ch.championship_id||"";}
   if(launchHint)launchHint.textContent=ch.status==="registration"?(owner?"Bouton lansman an ap parèt lè tout "+max+" plas yo ranpli.":"Enskripsyon yo poko fini."):ch.status==="groups_ready"?(owner?"Tout jwè yo enskri. Ou kapab lanse chanpyona a kounye a.":"Gwoup yo pare; òganizatè a kapab lanse chanpyona a."):"Premye faz la kòmanse. Chak gwoup gen 6 match.";
   renderChampionshipSchedule(ch);
+  const messagesPanel=document.getElementById("championshipMessagesPanel");
+  const isMember=owner||(ch.players||[]).some(p=>String(p.player_id)===String(currentPlayerId||""));
+  if(messagesPanel)messagesPanel.style.display=isMember?"block":"none";
+  if(isMember&&ch.championship_id)championshipSend("championship_chat_history",{championship_id:ch.championship_id});
   const players=document.getElementById("championshipDetailPlayers");
   if(players)players.innerHTML=(ch.players||[]).length?(ch.players||[]).map((p,i)=>'<div style="padding:10px;border-radius:9px;background:#ffffff0a;color:#e2e8f0;font-size:13px"><b style="color:#f6d27a">'+(i+1)+'.</b> '+escTournament(p.username||("Jwè "+p.player_id))+'</div>').join(""):'<div style="padding:16px;color:#aebbd0;border:1px dashed #53617a;border-radius:9px">Pa gen jwè ki enskri ankò. Espas la deja disponib pou òganizatè a.</div>';
   if(panel)panel.style.display="block";
   setChampionshipStage("detail");
   if(!full && ch.championship_id) championshipSend("championship_detail",{championship_id:ch.championship_id});
+}
+function renderChampionshipMessages(messages){
+  const box=document.getElementById("championshipMessagesList");if(!box)return;
+  if(!messages||!messages.length){box.innerHTML='<p style="margin:0;color:#9fb2ce;font-size:13px">Pa gen mesaj ankò. Kòmanse diskisyon an pou planifye match yo.</p>';return;}
+  box.innerHTML=messages.map(m=>{
+    const mine=String(m.player_id)===String(currentPlayerId||"");
+    const when=m.created_at?new Date(Number(m.created_at)*1000).toLocaleString():"";
+    return '<div style="max-width:92%;align-self:'+(mine?'flex-end':'flex-start')+';padding:9px 11px;border:1px solid '+(mine?'#876b32':'#344c70')+';border-radius:11px;background:'+(mine?'#302712':'#14233a')+'"><div style="display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:4px"><b style="color:'+(mine?'#ffdf87':'#9fcaff')+';font-size:11px">'+escTournament(m.username||"Jwè")+'</b><small style="color:#8da2bf;font-size:10px">'+escTournament(when)+'</small></div><div style="color:#edf4ff;font-size:13px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap">'+escTournament(m.message)+'</div></div>';
+  }).join("");
+  box.scrollTop=box.scrollHeight;
 }
 function renderChampionshipSchedule(ch){
   const schedule=document.getElementById("championshipSchedule"), standings=document.getElementById("championshipStandings");
@@ -8596,6 +8632,15 @@ document.getElementById("championshipLaunchButton")?.addEventListener("click",()
   if(!activeChampionship?.championship_id)return;
   if(!confirm("Èske ou pare pou lanse chanpyona a? Apre sa, enskripsyon yo ap fèmen epi orè match yo ap kreye."))return;
   championshipSend("championship_launch",{championship_id:activeChampionship.championship_id});
+});
+document.getElementById("championshipMessageSend")?.addEventListener("click",()=>{
+  if(!activeChampionship?.championship_id)return;
+  const input=document.getElementById("championshipMessageInput"),message=String(input?.value||"").trim();
+  if(!message)return;
+  if(championshipSend("championship_chat",{championship_id:activeChampionship.championship_id,message})){input.value="";input.focus();}
+});
+document.getElementById("championshipMessageInput")?.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){e.preventDefault();document.getElementById("championshipMessageSend")?.click();}
 });
 document.getElementById("championshipDetailRefresh")?.addEventListener("click",()=>{
   if(activeChampionship?.championship_id)championshipSend("championship_detail",{championship_id:activeChampionship.championship_id});
