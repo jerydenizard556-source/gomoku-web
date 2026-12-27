@@ -8399,6 +8399,32 @@ function championshipNotice(message, success=true) {
   const el=document.getElementById("championshipNotice");
   if(el){el.textContent=message||"";el.style.color=success?"#86efac":"#fca5a5";}
 }
+function initChampionshipNavigation(){
+ const screen=document.getElementById("championshipScreen");if(!screen||screen.dataset.navReady==="1")return;
+ screen.dataset.navReady="1";screen.classList.add("tournament-page");
+ const root=screen.querySelector(":scope > div");if(!root)return;
+ const oldGrid=Array.from(root.children).find(x=>x.querySelector("#championshipCreateForm"));
+ const form=document.getElementById("championshipCreateForm");
+ const list=document.getElementById("championshipList")?.parentElement;
+ const detail=document.getElementById("championshipDetail");
+ if(!oldGrid||!form||!list||!detail)return;
+ const hero=document.createElement("section");hero.className="tournament-hero-stage tournament-stage active";
+ hero.innerHTML='<div class="japan-sky"></div><div class="japan-sun"></div><div class="japan-mountain mountain-back"></div><div class="japan-mountain mountain-front"></div><div class="japan-pagoda" aria-hidden="true">🏯</div><div class="japan-blossoms blossoms-left" aria-hidden="true">🌸</div><div class="japan-blossoms blossoms-right" aria-hidden="true">🌸</div><div class="japan-brand"><span>👑</span><div><strong>GOMOKU</strong><small>Flash Arena</small></div></div><div class="japan-hero-copy"><span class="japan-eyebrow">JWE • KONPETISYON • FÈ ISTWA</span><h1>CHAMPIONSHIP<br><b>CENTER</b></h1><div class="japan-ribbon">Kreye <i>•</i> Patisipe <i>•</i> Gagne</div><p>Rasanble ekip ou, konpetisyon nan gwoup<br>epi goumen pou tit chanpyon an!</p></div><div class="japan-board-scene" aria-hidden="true"><div class="japan-board"><span class="go-stone stone-one"></span><span class="go-stone stone-two"></span><span class="go-stone stone-three"></span><span class="go-stone stone-four"></span><span class="go-stone stone-five"></span></div></div><div class="japan-scroll-hint"><span>⌄</span> DESANN POU WÈ PLIS</div><div class="japan-continue-wrap"><div class="japan-continue-note">Chanpyona a kòmanse lè ou pare</div><button type="button" class="japan-continue" data-ch-go="menu">🏆 KÒMANSE <span>→</span></button></div>';
+ const header=root.querySelector("header");if(header)header.insertAdjacentElement("beforebegin",hero);
+ const menu=document.createElement("section");menu.className="tournament-stage";menu.dataset.chStage="menu";
+ menu.innerHTML='<div class="mrj-calendar-page"><header class="mrj-calendar-brand"><div class="mrj-calendar-logo">👑 <span>Flash<br><b>Gomoku</b></span></div><nav aria-label="Navigasyon championship"><span>⌂<small>Akèy</small></span><b class="active">🏆<small>Championship</small></b><span>⚔<small>Match</small></span><span>▥<small>Rankings</small></span><span>♙<small>Profil</small></span></nav><button type="button" class="mrj-calendar-back" data-ch-go="exit">← Retounen</button></header><section class="mrj-calendar-hero"><div class="mrj-calendar-trophy">🏆</div><div><span>FLASH ARENA • GOMOKU COMPETITION</span><h2>CHAMPIONSHIP CENTER</h2><p>Swiv gwoup, match ak klasman chanpyona yo</p></div><div class="mrj-calendar-board" aria-hidden="true">⚫ ⚪ ⚫<br>⚪ ⚫ ⚪<br>⚫ ⚪ ⚫</div></section><section class="mrj-calendar-menu"><div class="mrj-calendar-section-title"><h3>⚡ ESPAS JWÈ A</h3><span>Chwazi sa ou vle fè</span></div><div class="mrj-calendar-menu-grid"><button type="button" class="mrj-calendar-menu-card" data-ch-go="list"><span>🏆</span><b>Championship disponib</b><small>Chèche yon chanpyona epi enskri.</small><i>Wè championship yo →</i></button><button type="button" class="mrj-calendar-menu-card" data-ch-go="mine"><span>🎯</span><b>Championship mwen yo</b><small>Swiv enskripsyon ak pwogrè ou.</small><i>Wè patisipasyon mwen →</i></button><button type="button" class="mrj-calendar-menu-card" data-ch-go="create"><span>＋</span><b>Kreye championship</b><small>Òganize pwòp konpetisyon ou.</small><i>Kreye kounye a →</i></button><button type="button" class="mrj-calendar-menu-card" data-ch-go="matches"><span>📺</span><b>Match yo</b><small>Swiv orè ak match chanpyona yo.</small><i>Gade match yo →</i></button><button type="button" class="mrj-calendar-menu-card" data-ch-go="ranking"><span>🥇</span><b>Klasman</b><small>Wè pozisyon ak pèfòmans jwè yo.</small><i>Wè klasman an →</i></button></div></section><section class="mrj-calendar-info"><b>ℹ RÈG CHAMPIONSHIP</b><p>8 a 32 jwè. Chak gwoup gen egzakteman 4 jwè. Chak match gen 10 round.</p></section></div>';
+ if(header)header.insertAdjacentElement("afterend",menu);
+ const stages=document.createElement("div");stages.id="championshipNavigationStages";
+ const makeStage=(id,title,node)=>{const sec=document.createElement("section");sec.className="tournament-stage";sec.dataset.chStage=id;const top=document.createElement("div");top.className="mrj-stage-back";top.innerHTML='<button type="button" data-ch-go="menu">← Retounen nan meni Championship</button>';const h=document.createElement("h2");h.className="mrj-feature-title";h.textContent=title;sec.append(top,h,node);stages.append(sec);return sec;};
+ oldGrid.remove();makeStage("create","KREYE CHAMPIONSHIP",form);makeStage("list","CHAMPIONSHIP DISPONIB",list);makeStage("detail","ESPAS CHAMPIONSHIP",detail);
+ root.append(stages);
+ const feature=document.createElement("section");feature.className="tournament-stage";feature.dataset.chStage="feature";feature.innerHTML='<div class="mrj-stage-back"><button type="button" data-ch-go="menu">← Retounen nan meni Championship</button></div><div class="mrj-feature-page"><div class="mrj-feature-title"><span id="champFeatureIcon">🏅</span><div><small>Flash Arena</small><h2 id="champFeatureTitle">Klasman</h2><p id="champFeatureDesc">Klasman chanpyona yo</p></div></div><div id="champFeatureContent" class="mrj-feature-content"></div></div>';stages.append(feature);
+ const all=[hero,menu,...stages.children];
+ function go(id){all.forEach(el=>{const active=(id==="hero"?el===hero:id==="menu"?el===menu:el.dataset.chStage===id);el.classList.toggle("active",active);el.hidden=!active;});screen.classList.toggle("hero-mode",id==="hero");screen.scrollIntoView({behavior:"smooth",block:"start"});if(id==="list")loadChampionshipList();if(id==="detail"&&activeChampionship?.championship_id)championshipSend("championship_detail",{championship_id:activeChampionship.championship_id});}
+ screen._champGo=go;go("menu");
+ screen.addEventListener("click",ev=>{const b=ev.target.closest("[data-ch-go]");if(!b)return;const dest=b.dataset.chGo;if(dest==="exit"){showAccountMenu();return;}if(dest==="mine"||dest==="matches"){championshipNotice("Chwazi yon championship nan lis la pou wè detay, match ak pwogrè li.",true);go("list");return;}if(dest==="ranking"){const c=document.getElementById("champFeatureContent");if(c)c.innerHTML='<p>Klasman an parèt andedan detay chak championship apre rezilta match yo anrejistre.</p>';document.getElementById("champFeatureTitle").textContent="Klasman";document.getElementById("champFeatureDesc").textContent="Pozisyon jwè yo nan gwoup yo";go("feature");return;}go(dest);});
+}
+function setChampionshipStage(stage){initChampionshipNavigation();document.getElementById("championshipScreen")?._champGo?.(stage);}
 function championshipSend(type,payload={}) {
   if(!socket||socket.readyState!==WebSocket.OPEN){championshipNotice("Koneksyon sèvè a poko pare. Tanpri tann epi eseye ankò.",false);return false;}
   socket.send(JSON.stringify({type,...payload}));return true;
@@ -8434,7 +8460,7 @@ function openChampionshipDetails(ch, full=false){
   const players=document.getElementById("championshipDetailPlayers");
   if(players)players.innerHTML=(ch.players||[]).length?(ch.players||[]).map((p,i)=>'<div style="padding:10px;border-radius:9px;background:#ffffff0a;color:#e2e8f0;font-size:13px"><b style="color:#f6d27a">'+(i+1)+'.</b> '+escTournament(p.username||("Jwè "+p.player_id))+'</div>').join(""):'<div style="padding:16px;color:#aebbd0;border:1px dashed #53617a;border-radius:9px">Pa gen jwè ki enskri ankò. Espas la deja disponib pou òganizatè a.</div>';
   if(panel)panel.style.display="block";
-  panel?.scrollIntoView({behavior:"smooth",block:"start"});
+  setChampionshipStage("detail");
   if(!full && ch.championship_id) championshipSend("championship_detail",{championship_id:ch.championship_id});
 }
 function renderChampionshipSchedule(ch){
@@ -8472,7 +8498,7 @@ function renderChampionshipList(items){
   el.querySelectorAll("[data-champ-join]").forEach(btn=>btn.addEventListener("click",()=>championshipSend("championship_join",{championship_id:btn.dataset.champJoin})));
   el.querySelectorAll("[data-champ-open],[data-champ-view]").forEach(btn=>btn.addEventListener("click",()=>{const id=btn.dataset.champOpen||btn.dataset.champView;const item=items.find(x=>String(x.championship_id)===String(id));if(item)openChampionshipDetails(item);}));
 }
-document.getElementById("dashboardChampionshipCard")?.addEventListener("click",()=>{showScreen("championshipScreen");loadChampionshipList();});
+document.getElementById("dashboardChampionshipCard")?.addEventListener("click",()=>{initChampionshipNavigation();showScreen("championshipScreen");setChampionshipStage("menu");});
 document.getElementById("championshipBack")?.addEventListener("click",()=>showAccountMenu());
 document.getElementById("championshipRefresh")?.addEventListener("click",loadChampionshipList);
 document.getElementById("championshipLaunchButton")?.addEventListener("click",()=>{
@@ -8489,7 +8515,7 @@ document.getElementById("championshipScreen")?.addEventListener("click",e=>{
   const watch=e.target.closest("[data-champ-watch]");
   if(watch){activeTournamentMatchRoom=watch.dataset.champWatch;onlineConnectionMode="spectator";onlinePlayer=0;onlineRoom=activeTournamentMatchRoom;championshipSend("watch",{room:activeTournamentMatchRoom});}
 });
-document.getElementById("championshipDetailBack")?.addEventListener("click",()=>{const p=document.getElementById("championshipDetail");if(p)p.style.display="none";document.getElementById("championshipScreen")?.scrollIntoView({behavior:"smooth",block:"start"});});
+document.getElementById("championshipDetailBack")?.addEventListener("click",()=>{setChampionshipStage("list");});
 document.getElementById("championshipCreateForm")?.addEventListener("submit",ev=>{
   ev.preventDefault();
   const title=document.getElementById("championshipTitle")?.value?.trim();
