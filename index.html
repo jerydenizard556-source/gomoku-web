@@ -2044,6 +2044,9 @@ td, th { overflow-wrap: anywhere; }
  width:100%!important;height:auto!important;max-height:none!important;
  aspect-ratio:4/3!important;object-fit:cover!important
 }
+#onlineGameScreen .online-match-camera-panel.spectator-camera-layout #onlineTournamentLocalCamera{display:none!important}
+#onlineGameScreen .online-match-camera-panel.spectator-camera-layout #onlineTournamentRemoteCameras{display:grid!important;grid-column:1/-1!important;grid-row:auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;min-width:0!important;gap:7px!important}
+#onlineGameScreen .online-match-camera-panel.spectator-camera-layout #onlineTournamentRemoteCameras .tournament-camera-tile{width:100%!important;min-width:0!important}
 #onlineGameScreen #onlineBoard{
  grid-column:1/-1!important;grid-row:7!important;
  width:min(100%,760px)!important;max-width:760px!important;
@@ -9025,7 +9028,7 @@ function joinTournamentCameraRoom(room){
   activeTournamentMatchRoom=room;
   socket.send(JSON.stringify({type:"camera_join",room:room}));
   tournamentCameraJoined=true;
-  const panel=document.getElementById("onlineMatchCameraPanel");if(panel)panel.style.display="block";
+  const panel=document.getElementById("onlineMatchCameraPanel");if(panel){panel.style.display="block";panel.classList.toggle("spectator-camera-layout",onlineConnectionMode==="spectator");}
   const start=document.getElementById("onlineTournamentCameraStart");
   if(start)start.disabled=onlineConnectionMode==="spectator"||Boolean(tournamentCameraStream);
 }
@@ -9141,7 +9144,7 @@ function closeTournamentCamera(){
   tournamentCameraPeers.forEach((pc,id)=>{try{pc.close();}catch(e){}document.getElementById("tournament-camera-"+id)?.remove();});tournamentCameraPeers.clear();
   if(tournamentCameraStream)tournamentCameraStream.getTracks().forEach(track=>track.stop());tournamentCameraStream=null;tournamentCameraJoined=false;
   const start=document.getElementById("onlineTournamentCameraStart"),stop=document.getElementById("onlineTournamentCameraStop"),local=document.getElementById("onlineTournamentLocalCamera");
-  if(local)local.replaceChildren();if(start){start.disabled=onlineConnectionMode==="spectator";start.textContent="📹 Aktive kamera mwen";}if(stop)stop.disabled=true;tournamentCameraStatus("Kamera etenn.");
+  if(local)local.replaceChildren();const panel=document.getElementById("onlineMatchCameraPanel");if(panel)panel.classList.remove("spectator-camera-layout");if(start){start.disabled=onlineConnectionMode==="spectator";start.textContent="📹 Aktive kamera mwen";}if(stop)stop.disabled=true;tournamentCameraStatus("Kamera etenn.");
 }
 async function ensureTournamentCameraPeer(peerId,makeOffer){
   peerId=String(peerId||"");if(!peerId||peerId==="undefined")return null;
