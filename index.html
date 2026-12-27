@@ -5606,6 +5606,10 @@ let onlineBlackScore = 0;
 let onlineRedScore = 0;
 
 let onlineGameNumber = 1;
+let onlineFriendlySeries = true;
+let onlineSeriesLimit = 10;
+let onlineSeriesComplete = false;
+let onlineSeriesWinner = null;
 
 let onlineStarter = 1;
 
@@ -6891,10 +6895,11 @@ function connectServer(callback) {
                             data.red_score || 0
                         );
 
-                    onlineGameNumber =
-                        Number(
-                            data.game_number || 1
-                        );
+                    onlineGameNumber = Number(data.game_number || 1);
+                    onlineFriendlySeries = data.friendly_series !== false;
+                    onlineSeriesLimit = Number(data.series_limit || 10);
+                    onlineSeriesComplete = Boolean(data.series_complete);
+                    onlineSeriesWinner = data.series_winner ? Number(data.series_winner) : null;
 
                     if (onlineGameOver && !onlineDraw && !onlineAbandonment && onlineConnectionMode !== "spectator" && Number(onlineWinner) === Number(onlinePlayer)) {
                         recordGomokuVictory(data);
@@ -7214,6 +7219,25 @@ function updateOnlineResult() {
         "show"
     );
 
+    if (onlineFriendlySeries) {
+        const myScore = Number(onlinePlayer) === 1 ? onlineBlackScore : onlineRedScore;
+        const opponentScore = Number(onlinePlayer) === 1 ? onlineRedScore : onlineBlackScore;
+        if (!onlineSeriesComplete) {
+            result.textContent = "🎮 ROUND " + onlineGameNumber + "/" + onlineSeriesLimit + " TERMINÉ — pwochen round lan ap kòmanse otomatikman.";
+            return;
+        }
+        if (onlineDraw) {
+            result.textContent = "🤝 SERI 10 ROUND YO FINI — MATCH NUL (" + myScore + "–" + opponentScore + ").";
+            return;
+        }
+        if (Number(onlineWinner) === Number(onlinePlayer)) {
+            result.textContent = "🏆 OU GENYEN — SERI 10 ROUND YO FINI (" + myScore + "–" + opponentScore + ").";
+            return;
+        }
+        result.textContent = "❌ OU PÈDI — SERI 10 ROUND YO FINI (" + myScore + "–" + opponentScore + ").";
+        return;
+    }
+
     if (onlineDraw) {
 
         result.textContent =
@@ -7416,6 +7440,9 @@ function updateRematchUI() {
     if (onlineConnectionMode === "spectator" || !onlineGameOver) {
         return;
     }
+    if (onlineFriendlySeries && !onlineSeriesComplete) {
+        return;
+    }
 
     if (onlineRematchRequest !== null) {
         box.style.visibility = "visible";
@@ -7460,8 +7487,10 @@ function updateRematchUI() {
 
 function requestRematch() {
     if (!socket || socket.readyState !== WebSocket.OPEN || !onlineRoom) return;
-    if (!onlineGameOver || onlineDraw || !onlineWinner) return;
-    if (Number(onlineWinner) === Number(onlinePlayer)) return;
+    if (!onlineGameOver) return;
+    if (onlineFriendlySeries && !onlineSeriesComplete) return;
+    if (!onlineDraw && !onlineWinner) return;
+    if (!onlineDraw && Number(onlineWinner) === Number(onlinePlayer)) return;
 
     socket.send(JSON.stringify({
         type: "rematch_request",
