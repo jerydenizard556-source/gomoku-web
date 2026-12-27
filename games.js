@@ -82,7 +82,7 @@
   async function startMedia(kind){
    try{
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Navigatè a pa sipòte kamera/mikwo.');
-    const constraints=kind==='camera'?{video:{facingMode:'user'},audio:true}:{audio:true};
+    const constraints=kind==='camera'?{video:{facingMode:'user'},audio:false}:{audio:true};
     const stream=await navigator.mediaDevices.getUserMedia(constraints);
     if(!localStream)localStream=new MediaStream();
     stream.getTracks().forEach(track=>{
