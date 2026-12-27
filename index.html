@@ -3435,10 +3435,13 @@ td, th { overflow-wrap: anywhere; }
     </div>
 
     <div id="inviteSettings" class="online-players-box" style="margin-bottom:12px">
-        <div class="online-players-title">⚙️ Paramètres de l’invitation</div>
+        <div class="online-players-title">⚙️ Paramètres du match</div>
         <div class="invite-settings-grid">
             <label>Durée du match
                 <select id="inviteDuration"><option value="1">1 minute</option><option value="2">2 minutes</option><option value="3">3 minutes</option><option value="4">4 minutes</option><option value="5" selected>5 minutes</option><option value="6">6 minutes</option><option value="7">7 minutes</option><option value="8">8 minutes</option><option value="9">9 minutes</option><option value="10">10 minutes</option><option value="11">11 minutes</option><option value="12">12 minutes</option><option value="13">13 minutes</option><option value="14">14 minutes</option><option value="15">15 minutes</option><option value="16">16 minutes</option><option value="17">17 minutes</option><option value="18">18 minutes</option><option value="19">19 minutes</option><option value="20">20 minutes</option><option value="21">21 minutes</option><option value="22">22 minutes</option><option value="23">23 minutes</option><option value="24">24 minutes</option><option value="25">25 minutes</option><option value="26">26 minutes</option><option value="27">27 minutes</option><option value="28">28 minutes</option><option value="29">29 minutes</option><option value="30">30 minutes</option></select>
+            </label>
+            <label>Nombre de matchs à jouer
+                <select id="inviteSeriesLimit"><option value="2">2 matchs</option><option value="4">4 matchs</option><option value="6">6 matchs</option><option value="8">8 matchs</option><option value="10" selected>10 matchs</option></select>
             </label>
             <label>Gwosè tablo
                 <select id="inviteBoardSize"><option value="13">13 × 13</option><option value="14">14 × 14</option><option value="15" selected>15 × 15</option><option value="16">16 × 16</option><option value="17">17 × 17</option><option value="18">18 × 18</option><option value="19">19 × 19</option><option value="20">20 × 20</option></select>
@@ -5760,9 +5763,9 @@ function renderOnlinePlayers(list) {
     });
 }
 function requestOnlinePlayers(){if(socket&&socket.readyState===WebSocket.OPEN)socket.send(JSON.stringify({type:"online_players"}));}
-function showGameInvite(id,from,duration,size){pendingGameInviteId=id||null;const b=document.getElementById("gameInviteBox"),m=document.getElementById("gameInviteMessage");if(b&&m){m.textContent="🎮 "+(from||"Un joueur")+" vous invite à jouer — "+(duration||5)+" min · tableau "+(size||15)+"×"+(size||15)+".";b.style.display="block";}}
+function showGameInvite(id,from,duration,size,seriesLimit){pendingGameInviteId=id||null;const b=document.getElementById("gameInviteBox"),m=document.getElementById("gameInviteMessage");if(b&&m){m.textContent="🎮 "+(from||"Un joueur")+" vous invite à jouer — "+(duration||5)+" min · "+(seriesLimit||10)+" matchs · tableau "+(size||15)+"×"+(size||15)+".";b.style.display="block";}}
 function hideGameInvite(){pendingGameInviteId=null;const b=document.getElementById("gameInviteBox"),m=document.getElementById("gameInviteMessage");if(b)b.style.display="none";if(m)m.textContent="";}
-function sendGameInvite(id){if(!accountConnected)return;if(!socket||socket.readyState!==WebSocket.OPEN){document.getElementById("onlineError").textContent="Connexion au serveur en cours...";return;}const duration=Number(document.getElementById("inviteDuration")?.value||5);const boardSize=Number(document.getElementById("inviteBoardSize")?.value||15);socket.send(JSON.stringify({type:"invite_player",target_player_id:Number(id),duration_minutes:Math.max(1,Math.min(30,duration)),board_size:Math.max(13,Math.min(20,boardSize))}));}
+function sendGameInvite(id){if(!accountConnected)return;if(!socket||socket.readyState!==WebSocket.OPEN){document.getElementById("onlineError").textContent="Connexion au serveur en cours...";return;}const duration=Number(document.getElementById("inviteDuration")?.value||5);const boardSize=Number(document.getElementById("inviteBoardSize")?.value||15);const seriesLimit=Number(document.getElementById("inviteSeriesLimit")?.value||10);socket.send(JSON.stringify({type:"invite_player",target_player_id:Number(id),duration_minutes:Math.max(1,Math.min(30,duration)),board_size:Math.max(13,Math.min(20,boardSize)),series_limit:[2,4,6,8,10].includes(seriesLimit)?seriesLimit:10}));}
 function answerGameInvite(ok){if(!pendingGameInviteId||!socket||socket.readyState!==WebSocket.OPEN)return;socket.send(JSON.stringify({type:"invite_response",invitation_id:pendingGameInviteId,accepted:Boolean(ok)}));hideGameInvite();}
 document.getElementById("acceptGameInviteBtn").addEventListener("click",function(){answerGameInvite(true);});
 document.getElementById("refuseGameInviteBtn").addEventListener("click",function(){answerGameInvite(false);});
@@ -6494,7 +6497,7 @@ function connectServer(callback) {
                 ================================== */
 
                 if (data.type === "online_players") { renderOnlinePlayers(data.players || []); return; }
-                if (data.type === "game_invite") { showGameInvite(data.invitation_id, data.from_username, data.duration_minutes, data.board_size); return; }
+                if (data.type === "game_invite") { showGameInvite(data.invitation_id, data.from_username, data.duration_minutes, data.board_size, data.series_limit); return; }
                 if (data.type === "invite_result") { const b=document.getElementById("onlineError"); if(b)b.textContent=data.message||""; return; }
                 if (data.type === "direct_match") {
                     onlineRoom=data.room; onlinePlayer=Number(data.player); onlineSessionToken=data.session_token||null; onlineConnectionMode="direct_invite"; onlineLastMove=null; onlineRematchRequest=null; onlineUndoRequest=null;
@@ -7324,7 +7327,7 @@ function updateOnlineResult() {
             if (!onlineSeriesComplete) {
                 result.textContent = "🎮 ROUND " + onlineGameNumber + "/" + onlineSeriesLimit + " TERMINÉ.";
             } else if (onlineDraw) {
-                result.textContent = "🤝 SERI 10 ROUND YO FINI — MATCH NUL (" + onlineBlackScore + "–" + onlineRedScore + ").";
+                result.textContent = "🤝 SERI " + onlineSeriesLimit + " MATCH YO FINI — MATCH NUL (" + onlineBlackScore + "–" + onlineRedScore + ").";
             } else {
                 const winnerName = onlinePlayersState[String(onlineWinner)]?.name || onlinePlayersState[String(onlineWinner)]?.username || "Le joueur gagnant";
                 result.textContent = "🏆 Gagnant de la série : " + winnerName + " (" + onlineBlackScore + "–" + onlineRedScore + ").";
@@ -7336,14 +7339,14 @@ function updateOnlineResult() {
             return;
         }
         if (onlineDraw) {
-            result.textContent = "🤝 SERI 10 ROUND YO FINI — MATCH NUL (" + myScore + "–" + opponentScore + ").";
+            result.textContent = "🤝 SERI " + onlineSeriesLimit + " MATCH YO FINI — MATCH NUL (" + myScore + "–" + opponentScore + ").";
             return;
         }
         if (Number(onlineWinner) === Number(onlinePlayer)) {
-            result.textContent = "🏆 OU GENYEN — SERI 10 ROUND YO FINI (" + myScore + "–" + opponentScore + ").";
+            result.textContent = "🏆 OU GENYEN — SERI " + onlineSeriesLimit + " MATCH YO FINI (" + myScore + "–" + opponentScore + ").";
             return;
         }
-        result.textContent = "❌ OU PÈDI — SERI 10 ROUND YO FINI (" + myScore + "–" + opponentScore + ").";
+        result.textContent = "❌ OU PÈDI — SERI " + onlineSeriesLimit + " MATCH YO FINI (" + myScore + "–" + opponentScore + ").";
         return;
     }
 
@@ -7599,7 +7602,7 @@ function requestRematch() {
     if (!onlineGameOver) return;
     if (onlineFriendlySeries && !onlineSeriesComplete) return;
     if (!onlineDraw && !onlineWinner) return;
-    if (!onlineDraw && Number(onlineWinner) === Number(onlinePlayer)) return;
+    /* Either player may request a rematch after the full series ends. */
 
     socket.send(JSON.stringify({
         type: "rematch_request",
@@ -7876,12 +7879,15 @@ document
             connectServer(
                 function() {
 
-                    socket.send(
-                        JSON.stringify({
-                            type:
-                                "create"
-                        })
-                    );
+                    const duration=Number(document.getElementById("inviteDuration")?.value||10);
+                    const boardSize=Number(document.getElementById("inviteBoardSize")?.value||15);
+                    const seriesLimit=Number(document.getElementById("inviteSeriesLimit")?.value||10);
+                    socket.send(JSON.stringify({
+                        type:"create",
+                        duration_minutes:Math.max(1,Math.min(30,duration)),
+                        board_size:Math.max(13,Math.min(20,boardSize)),
+                        series_limit:[2,4,6,8,10].includes(seriesLimit)?seriesLimit:10
+                    }));
                 }
             );
         }
