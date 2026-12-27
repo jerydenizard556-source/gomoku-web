@@ -2467,20 +2467,22 @@ td, th { overflow-wrap: anywhere; }
 
 
 <style id="mrj-camera-compact-v3">
-/* Further reduce camera height and lift the name/score row directly underneath. */
+/* Enlarge the camera image inside its existing frame; leave names, scores and clocks untouched. */
 #onlineGameScreen .online-match-camera-panel{padding:4px 6px!important;gap:2px 5px!important;margin-bottom:0!important}
 #onlineGameScreen .online-match-camera-panel .tournament-camera-tile{padding:2px!important}
-#onlineGameScreen .online-match-camera-panel .tournament-camera-tile video{max-height:92px!important;aspect-ratio:16/9!important}
-#onlineGameScreen .score-player:first-child,
-#onlineGameScreen .score-player:last-child{margin-top:-3px!important;min-height:32px!important;padding:3px 3px!important}
+#onlineGameScreen .online-match-camera-panel .tournament-camera-tile video{
+ width:100%!important;height:clamp(150px,24vw,230px)!important;max-height:230px!important;
+ aspect-ratio:16/9!important;object-fit:cover!important
+}
 @media(max-width:620px){
  #onlineGameScreen .online-match-camera-panel{padding:3px!important;gap:2px 4px!important}
- #onlineGameScreen .online-match-camera-panel .tournament-camera-tile video{max-height:68px!important;aspect-ratio:16/9!important}
- #onlineGameScreen .score-player:first-child,
- #onlineGameScreen .score-player:last-child{margin-top:-4px!important;min-height:30px!important;padding:3px 2px!important}
+ #onlineGameScreen .online-match-camera-panel .tournament-camera-tile video{
+  width:100%!important;height:clamp(125px,38vw,185px)!important;max-height:185px!important;
+  aspect-ratio:16/9!important;object-fit:cover!important
+ }
 }
 @media(max-width:390px){
- #onlineGameScreen .online-match-camera-panel .tournament-camera-tile video{max-height:62px!important}
+ #onlineGameScreen .online-match-camera-panel .tournament-camera-tile video{height:155px!important;max-height:155px!important}
 }
 </style>
 
