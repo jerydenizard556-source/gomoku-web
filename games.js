@@ -27,114 +27,123 @@
  $('mrjgLudo')?.addEventListener('click',startLudo);
  $('mrjgAriana').addEventListener('click',()=>{try{startCarRacing();}catch(err){console.error('Classic Racing failed to open:',err);panel.removeAttribute('hidden');panel.hidden=false;panel.style.display='block';panel.innerHTML='<h2>🏁 Flash Classic Racing</h2><p style="color:#ffd36a">Gen yon erè ki anpeche jwèt la louvri. Rafrechi paj la epi eseye ankò.</p>';status.textContent='Erè ouvèti jwèt la: '+(err&&err.message?err.message:'erè enkoni');panel.scrollIntoView({behavior:'smooth',block:'start'});}});
  function startTic(){
-  showPanel('⭕ 3×3 MORPION','<p class="mrjg-muted">Jwe sou entènèt ak kamera, mikwo ak chat. Konekte sou kont ou pou kreye oswa antre nan yon chanm.</p><div id="ticLobby" class="mrjg-status" style="display:grid;gap:10px"><button type="button" id="ticCreate">＋ Kreye chanm</button><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="ticRoomCode" maxlength="6" placeholder="Kòd chanm nan" style="min-width:0;flex:1;padding:12px;border-radius:10px"><button type="button" id="ticJoin">Antre nan chanm</button></div><div id="ticNotice" aria-live="polite">Pare pou konekte.</div></div><section id="ticOnline" hidden><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><strong>Chanm: <span id="ticRoomLabel">------</span></strong><span id="ticStatus" class="mrjg-status">Ap tann lòt jwè a…</span></div><div id="ticPlayers" class="mrjg-muted"></div><div id="ticMedia" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0"><div><video id="ticLocalVideo" autoplay muted playsinline style="width:100%;aspect-ratio:4/3;object-fit:cover;background:#101827;border-radius:12px"></video><small>Ou menm</small></div><div id="ticRemoteTiles"></div></div><div class="mrjg-controls"><button type="button" id="ticCamera">📷 Aktive kamera</button><button type="button" id="ticMic">🎙️ Aktive mikwo</button></div><div id="ticBoard" class="mrjg-board mrjg-tic" style="margin:14px auto;max-width:360px;display:grid;grid-template-columns:repeat(3,1fr)">'+Array.from({length:9},(_,i)=>'<button type="button" data-i="'+i+'" aria-label="Case '+(i+1)+'" disabled></button>').join('')+'</div><div class="mrjg-controls"><button type="button" id="ticReset">↻ Nouvo match</button></div><section style="margin-top:16px"><h3>💬 Kòmantè</h3><div id="ticChatMessages" style="max-height:180px;overflow:auto;padding:10px;background:#101827;border-radius:10px"></div><div style="display:flex;gap:8px;margin-top:8px"><input id="ticChatInput" maxlength="300" placeholder="Ekri yon kòmantè..." style="min-width:0;flex:1;padding:11px;border-radius:10px"><button type="button" id="ticChatSend">Voye</button></div></section></section>');
-  const bridge=window.MRJTTTBridge, notice=$('ticNotice'), lobby=$('ticLobby'), online=$('ticOnline');
-  let room=null,mark=null,board=Array(9).fill(''),turn='X',finished=false,localStream=null,remoteId=null,selfId=null;
-  const peers=new Map(),chatItems=[];
-  const say=t=>{if(notice)notice.textContent=t;};
-  const send=o=>{if(!bridge||!bridge.send(o)){say('Koneksyon ak sèvè a pa disponib. Rekonekte epi eseye ankò.');return false;}return true;};
-  function draw(){
-   const cells=[...$('ticBoard').querySelectorAll('button')];
-   cells.forEach((c,i)=>{c.textContent=board[i]||'';c.disabled=!room||finished||!board[i]&&turn!==mark||!!board[i];});
-   const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-   const line=wins.find(x=>x.every(i=>board[i]&&board[i]===board[x[0]]));
-   if(line){finished=true;$('ticStatus').textContent='🏆 '+board[line[0]]+' genyen!';}
-   else if(board.every(Boolean)){finished=true;$('ticStatus').textContent='Match nil!';}
-   else $('ticStatus').textContent=turn===mark?'Se tou pa ou ('+turn+')':'Se tou advèsè a ('+turn+')';
+  showPanel('⭕ MOPYON 3×3','<p class="mrjg-muted">Chwazi kijan ou vle jwe.</p><div class="mrjg-controls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px"><button type="button" id="ticVsBot" class="mrjg-primary">🤖 Jwe kont Robo</button><button type="button" id="ticVsHuman">👥 Jwe ak yon moun</button></div><div id="ticArea" style="margin-top:14px"></div>');
+  const bridge=window.MRJTTTBridge,area=$('ticArea');
+  let room=null,player=0,gameType='local',board=Array(9).fill(0),turn=1,finished=false,searching=false,unsubscribe=null,inviteId=null,chatFingerprint='',mediaMoved=false;
+  const send=o=>bridge&&bridge.send(o);
+  const say=t=>{const n=$('ticNotice');if(n)n.textContent=t;};
+  function renderBoard(){
+   const root=$('ticBoard');if(!root)return;
+   root.innerHTML=board.map((v,i)=>'<button type="button" data-cell="'+i+'" aria-label="Kare '+(i+1)+'" '+(v||finished||gameType==='online'&&turn!==player?'disabled':'')+'>'+(!v?'':v===1?'X':'O')+'</button>').join('');
+   root.querySelectorAll('[data-cell]').forEach(b=>b.addEventListener('click',()=>play(Number(b.dataset.cell))));
+   const status=$('ticStatus');
+   if(status){if(finished)status.textContent=board.some(Boolean)&&winner(board)?'🏆 '+(winner(board)===1?'X':'O')+' genyen!': 'Match nil!';else status.textContent=gameType==='online'?(turn===player?'Se tou pa ou ('+(player===1?'X':'O')+')':'Se tou advèsè a'):'Se tou '+(turn===1?'X':'O');}
   }
-  function renderChat(item){
+  function winner(b){
+   for(const line of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(b[line[0]]&&b[line[0]]===b[line[1]]&&b[line[1]]===b[line[2]])return b[line[0]];
+   return 0;
+  }
+  function minimax(b,side){
+   const w=winner(b);if(w===1)return {score:-10};if(w===2)return {score:10};if(b.every(Boolean))return {score:0};
+   const moves=[];for(let i=0;i<9;i++)if(!b[i]){b[i]=side;const result=minimax(b,side===2?1:2);moves.push({index:i,score:result.score});b[i]=0;}
+   return moves.reduce((best,m)=>side===2?(m.score>best.score?m:best):(m.score<best.score?m:best),moves[0]);
+  }
+  function play(i){
+   if(!Number.isInteger(i)||i<0||i>8||board[i]||finished)return;
+   if(gameType==='online'){if(turn!==player)return;send({type:'move',room,row:Math.floor(i/3),col:i%3});return;}
+   board[i]=turn;turn=2;let w=winner(board);if(w||board.every(Boolean)){finished=true;renderBoard();return;}
+   const best=minimax(board.slice(),2);if(best&&best.index!==undefined)board[best.index]=2;
+   w=winner(board);if(w||board.every(Boolean))finished=true;turn=1;renderBoard();
+  }
+  function showLocal(){
+   gameType='local';board=Array(9).fill(0);turn=1;finished=false;
+   area.innerHTML='<p class="mrjg-muted">Ou se X. Robo a ap jwe O.</p><div id="ticStatus" class="mrjg-status"></div><div id="ticBoard" class="mrjg-board mrjg-tic" style="max-width:360px;margin:14px auto;display:grid;grid-template-columns:repeat(3,1fr)"></div><div class="mrjg-controls"><button type="button" id="ticAgain">↻ Rekòmanse</button><button type="button" id="ticChoose">← Retounen</button></div>';
+   renderBoard();$('ticAgain').onclick=showLocal;$('ticChoose').onclick=showChoices;
+  }
+  function showChoices(){if(room)leaveOnline();area.innerHTML='<div class="mrjg-controls" style="display:grid;gap:10px"><button type="button" id="ticSearch">🔎 Chèche yon jwè otomatikman</button><button type="button" id="ticPlayers">🟢 Defi yon jwè ki sou entènèt</button><button type="button" id="ticWatch">👁️ Gade match Mopyon an dirèk</button><div id="ticNotice" class="mrjg-status" aria-live="polite"></div><div id="ticPeople"></div><div id="ticLive"></div></div><button type="button" id="ticBackChoice" style="margin-top:12px">← Retounen</button>';
+   $('ticSearch').onclick=startSearch;$('ticPlayers').onclick=loadPlayers;$('ticWatch').onclick=loadLive;$('ticBackChoice').onclick=()=>{area.innerHTML='<div class="mrjg-controls"><button id="ticVsBot">🤖 Jwe kont Robo</button><button id="ticVsHuman">👥 Jwe ak yon moun</button></div>';$('ticVsBot').onclick=showLocal;$('ticVsHuman').onclick=showChoices;};
+  }
+  function ensureListener(){
+   if(unsubscribe)return;
+   unsubscribe=bridge.onMessage(async d=>{
+    if(d.type==='online_players'){renderPeople(d.players||[]);return;}
+    if(d.type==='mopyon_game_invite'){inviteId=d.invitation_id;showInvite(d.from_username);return;}
+    if(d.type==='mopyon_invite_result'){say(d.message||'');return;}
+    if(d.type==='mopyon_searching'){searching=true;say('N ap chèche yon advèsè Mopyon 3×3…');return;}
+    if(d.type==='mopyon_match_found'||d.type==='mopyon_direct_match'){searching=false;enterOnline(d);return;}
+    if(d.type==='mopyon_watching'){searching=false;enterOnline(d,true);return;}
+    if(d.type==='mopyon_live_matches'){renderLive(d.matches||[]);return;}
+    if(d.type==='state'&&d.game_type==='mopyon'&&d.room===room){board=(d.board||[]).flat().slice(0,9);turn=Number(d.turn)||1;finished=!!d.game_over;renderBoard();renderOnlineChat(d.chat||[]);return;}
+    if(d.type==='error'&&gameType==='online')say(d.message||'Erè koneksyon.');
+   });
+  }
+  function showInvite(from){
+   const old=$('ticInvite');if(old)old.remove();
+   const box=document.createElement('div');box.id='ticInvite';box.className='mrjg-status';box.innerHTML='<strong>🎮 '+String(from||'Yon jwè')+' envite w nan Mopyon 3×3.</strong><div class="mrjg-controls"><button id="ticAccept">Aksepte</button><button id="ticDecline">Refize</button></div>';
+   area.prepend(box);
+   $('ticAccept').onclick=()=>{send({type:'invite_response',invitation_id:inviteId,accepted:true});box.remove();};
+   $('ticDecline').onclick=()=>{send({type:'invite_response',invitation_id:inviteId,accepted:false});box.remove();};
+  }
+  function startSearch(){
+   if(!accountReady())return;
+   searching=true;say('N ap chèche yon advèsè…');
+   bridge.connect(()=>send({type:'find_match',duration_minutes:5,board_size:3,series_limit:2,game_type:'mopyon'}));
+  }
+  function accountReady(){if(window.accountConnected===false){say('Konekte sou kont ou anvan ou jwe sou entènèt.');return false;}return true;}
+  function loadPlayers(){
+   if(!accountReady())return;
+   say('N ap chaje jwè ki konekte yo…');bridge.connect(()=>send({type:'online_players'}));
+  }
+  function renderPeople(list){
+   const root=$('ticPeople');if(!root)return;
+   root.innerHTML=list.length?list.map(p=>'<div class="mrjg-status" style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin:6px 0"><strong>🟢 '+esc(p.username||'Jwè')+'</strong><button type="button" data-invite="'+Number(p.player_id)+'" '+(p.in_game?'disabled':'')+'>Envite</button></div>').join(''):'<p class="mrjg-muted">Pa gen lòt jwè konekte kounye a.</p>';
+   root.querySelectorAll('[data-invite]').forEach(b=>b.onclick=()=>send({type:'invite_player',target_player_id:Number(b.dataset.invite),duration_minutes:5,board_size:3,series_limit:2,game_type:'mopyon'}));
+  }
+  function loadLive(){say('N ap chèche match k ap dewoule…');bridge.connect(()=>send({type:'mopyon_live_matches'}));}
+  function renderLive(list){
+   const root=$('ticLive');if(!root)return;
+   root.innerHTML=list.length?list.map(m=>'<div class="mrjg-status" style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin:6px 0"><span>'+esc(m.player1)+' vs '+esc(m.player2)+'</span><button type="button" data-watch="'+esc(m.room)+'">Gade</button></div>').join(''):'<p class="mrjg-muted">Pa gen match Mopyon an dirèk kounye a.</p>';
+   root.querySelectorAll('[data-watch]').forEach(b=>b.onclick=()=>send({type:'mopyon_watch',room:b.dataset.watch}));
+  }
+  function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function enterOnline(d,spectator=false){
+   room=d.room;player=spectator?0:Number(d.player)||0;gameType='online';board=Array(9).fill(0);turn=1;finished=false;
+   onlineConnectionMode=spectator?'spectator':'player';activeTournamentMatchRoom=room;tournamentCameraJoined=false;tournamentVoiceJoined=false;
+   area.innerHTML='<div class="mrjg-status"><strong>'+(spectator?'👁️ W ap gade match la':'🎮 Match Mopyon 3×3')+'</strong><span id="ticStatus"></span></div><div id="ticBoard" class="mrjg-board mrjg-tic" style="max-width:360px;margin:14px auto;display:grid;grid-template-columns:repeat(3,1fr)"></div><section id="ticMediaMount" style="margin:12px 0"></section><section style="margin-top:14px"><h3>💬 Kòmantè</h3><div id="ticChatMessages" style="max-height:160px;overflow:auto;padding:10px;background:#101827;border-radius:10px"></div><div class="mrjg-controls"><input id="ticChatInput" maxlength="300" placeholder="Ekri yon kòmantè"><button id="ticChatSend">Voye</button></div></section><div class="mrjg-controls"><button id="ticExit">Kite match la</button></div>';
+   renderBoard();
+   const mount=$('ticMediaMount');
+   const camera=document.getElementById('onlineMatchCameraPanel'),comms=document.getElementById('tournamentMatchComms');
+   if(camera&&mount){mount.appendChild(camera);camera.style.display='block';mediaMoved=true;}
+   if(comms&&mount){mount.appendChild(comms);comms.style.display='block';mediaMoved=true;}
+   if(typeof joinTournamentCameraRoom==='function')joinTournamentCameraRoom(room);
+   if(typeof showTournamentMatchComms==='function')showTournamentMatchComms(true);
+   if(typeof joinTournamentVoiceRoom==='function')joinTournamentVoiceRoom();
+   $('ticChatSend').onclick=sendChat;$('ticChatInput').onkeydown=e=>{if(e.key==='Enter')sendChat();};
+   $('ticExit').onclick=()=>{leaveOnline();showChoices();};
+  }
+  function renderOnlineChat(items){
    const root=$('ticChatMessages');if(!root)return;
-   chatItems.push(item);while(chatItems.length>80)chatItems.shift();root.replaceChildren();
-   chatItems.forEach(m=>{const row=document.createElement('p');row.style.margin='4px 0';const who=document.createElement('strong');who.textContent=(m.sender||'Jwè')+': ';const msg=document.createElement('span');msg.textContent=m.text||'';row.append(who,msg);root.append(row);});
-   root.scrollTop=root.scrollHeight;
+   const fingerprint=JSON.stringify(items.slice(-1)[0]||{});
+   if(fingerprint===chatFingerprint)return;chatFingerprint=fingerprint;
+   root.innerHTML=items.slice(-50).map(m=>'<p><strong>'+esc(m.sender||'Jwè')+': </strong>'+esc(m.text||'')+'</p>').join('');root.scrollTop=root.scrollHeight;
   }
-  function peerConfiguration(){return {iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]};}
-  async function ensurePeer(id,offer){
-   id=String(id);if(peers.has(id))return peers.get(id);
-   const pc=new RTCPeerConnection(peerConfiguration());peers.set(id,pc);
-   if(localStream)localStream.getTracks().forEach(track=>pc.addTrack(track,localStream));
-   pc.onicecandidate=e=>{if(e.candidate)send({type:'ttt_camera_signal',room,to:id,signal_type:'ice',payload:e.candidate.toJSON()});};
-   pc.ontrack=e=>{
-    let tile=document.getElementById('ticRemoteVideo_'+id);
-    if(!tile){const wrap=document.createElement('div');tile=document.createElement('video');tile.id='ticRemoteVideo_'+id;tile.autoplay=true;tile.playsInline=true;tile.style.cssText='width:100%;aspect-ratio:4/3;object-fit:cover;background:#101827;border-radius:12px';wrap.append(tile);const label=document.createElement('small');label.textContent='Advèsè';wrap.append(label);$('ticRemoteTiles').replaceChildren(wrap);}
-    if(e.streams&&e.streams[0])tile.srcObject=e.streams[0];
-   };
-   pc.onconnectionstatechange=()=>{if(['failed','closed','disconnected'].includes(pc.connectionState)){try{pc.close();}catch(e){}peers.delete(id);}};
-   if(offer){
-    const desc=await pc.createOffer();await pc.setLocalDescription(desc);
-    send({type:'ttt_camera_signal',room,to:id,signal_type:'description',payload:pc.localDescription.toJSON()});
+  function sendChat(){const input=$('ticChatInput'),msg=input&&input.value.trim();if(msg&&room){send({type:'chat',room,message:msg});input.value='';}}
+  function leaveOnline(){
+   if(searching)send({type:'cancel_match'});searching=false;
+   if(room){send({type:'camera_leave',room});send({type:'voice_leave',room});if(gameType==='online'&&player===0)send({type:'stop_watching',room});else send({type:'leave_match',room});}
+   if(typeof closeTournamentCamera==='function')closeTournamentCamera();
+   if(typeof closeTournamentVoice==='function')closeTournamentVoice();
+   if(mediaMoved){
+    const main=document.getElementById('onlineGameScreen');
+    const camera=document.getElementById('onlineMatchCameraPanel'),comms=document.getElementById('tournamentMatchComms');
+    if(main&&camera)main.appendChild(camera);if(main&&comms)main.appendChild(comms);
+    mediaMoved=false;
    }
-   return pc;
+   activeTournamentMatchRoom=null;room=null;player=0;gameType='local';
   }
-  async function handleSignal(d){
-   const id=String(d.from_id||'');if(!id)return;
-   const polite=Number(selfId)>Number(id);let pc=peers.get(id);
-   if(!pc)pc=await ensurePeer(id,false);
-   const collision=d.signal_type==='description'&&pc.signalingState!=='stable';
-   if(collision&&!polite)return;
-   try{
-    if(d.signal_type==='description'){
-     await pc.setRemoteDescription(d.payload);
-     if(d.payload.type==='offer'){const answer=await pc.createAnswer();await pc.setLocalDescription(answer);send({type:'ttt_camera_signal',room,to:id,signal_type:'description',payload:pc.localDescription.toJSON()});}
-    }else if(d.signal_type==='ice'&&d.payload)await pc.addIceCandidate(d.payload);
-   }catch(e){console.warn('[Mopyon RTC]',e);}
-  }
-  async function startMedia(kind){
-   try{
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Navigatè a pa sipòte kamera/mikwo.');
-    const constraints=kind==='camera'?{video:{facingMode:'user'},audio:false}:{audio:true};
-    const stream=await navigator.mediaDevices.getUserMedia(constraints);
-    if(!localStream)localStream=new MediaStream();
-    stream.getTracks().forEach(track=>{
-     localStream.addTrack(track);
-     peers.forEach(pc=>{const sender=pc.getSenders().find(x=>x.track&&x.track.kind===track.kind);if(sender)sender.replaceTrack(track).catch(()=>{});else pc.addTrack(track,localStream);});
-    });
-    if(kind==='camera'){$('ticLocalVideo').srcObject=localStream;$('ticCamera').textContent='📷 Kamera aktive';}
-    $('ticMic').textContent=localStream.getAudioTracks().some(t=>t.enabled)?'🎙️ Etenn mikwo':'🎙️ Aktive mikwo';
-    if(room)send({type:'ttt_camera_join',room});
-   }catch(e){say('Pa kapab aktive '+(kind==='camera'?'kamera':'mikwo')+': '+(e.message||'pèmisyon refize.'));}
-  }
-  function closeMedia(){
-   peers.forEach(pc=>{try{pc.close();}catch(e){}});peers.clear();
-   if(localStream)localStream.getTracks().forEach(t=>t.stop());localStream=null;
-   if(room)send({type:'ttt_camera_leave',room});
-  }
-  function enterRoom(code,player){
-   room=code;mark=player;board=Array(9).fill('');turn='X';finished=false;lobby.hidden=true;online.hidden=false;
-   $('ticRoomLabel').textContent=code;$('ticPlayers').textContent='Ou se '+(player==='X'?'X':'O')+'. Pataje kòd chanm nan ak lòt jwè a.';
-   draw();send({type:'ttt_camera_join',room});
-  }
-  const unsubscribe=bridge&&bridge.onMessage(async d=>{
-   if(!room||d.room!==room)return;
-   if(d.type==='ttt_created'){enterRoom(d.room,d.player);say(d.message||'Chanm kreye.');}
-   if(d.type==='ttt_joined'){enterRoom(d.room,d.player);}
-   if(d.type==='ttt_opponent_joined'){$('ticPlayers').textContent='De jwè konekte. Match la pare.';send({type:'ttt_camera_join',room});}
-   if(d.type==='ttt_state'){board=Array.isArray(d.board)?d.board.slice(0,9):board;turn=d.turn||'X';finished=d.status==='finished';$('ticPlayers').textContent=Object.values(d.players||{}).join('  vs  ');draw();if(finished&&d.winner==='draw')$('ticStatus').textContent='Match nil!';else if(finished&&d.winner)$('ticStatus').textContent='🏆 '+d.winner+' genyen!';}
-   if(d.type==='ttt_error')say(d.message||'Erè nan chanm nan.');
-   if(d.type==='ttt_chat_message')renderChat(d.message||{});
-   if(d.type==='camera_peer_list'){selfId=d.self_id||selfId;(d.peers||[]).forEach(p=>ensurePeer(p.peer_id,Number(selfId)<Number(p.peer_id)).catch(console.warn));}
-   if(d.type==='camera_peer_join'){ensurePeer(d.peer_id,Number(selfId)<Number(d.peer_id)).catch(console.warn);}
-   if(d.type==='camera_peer_leave'){const pc=peers.get(String(d.peer_id));if(pc)pc.close();peers.delete(String(d.peer_id));document.getElementById('ticRemoteVideo_'+d.peer_id)?.remove();}
-   if(d.type==='camera_signal')await handleSignal(d);
-  });
-  cleanup=()=>{if(unsubscribe)unsubscribe();closeMedia();if(room)send({type:'ttt_leave',room});room=null;};
-  $('ticCreate').addEventListener('click',()=>{say('N ap kreye chanm nan…');bridge.connect(()=>send({type:'ttt_create'}));});
-  $('ticJoin').addEventListener('click',()=>{const code=$('ticRoomCode').value.trim().toUpperCase();if(code.length!==6){say('Antre yon kòd chanm ki gen 6 karaktè.');return;}say('N ap antre nan chanm nan…');bridge.connect(()=>send({type:'ttt_join',room:code}));});
-  $('ticCamera').addEventListener('click',()=>{
-   const track=localStream&&localStream.getVideoTracks()[0];
-   if(track){track.enabled=!track.enabled;$('ticCamera').textContent=track.enabled?'📷 Etenn kamera':'📷 Aktive kamera';return;}
-   startMedia('camera');
-  });
-  $('ticMic').addEventListener('click',async()=>{
-   if(!localStream||!localStream.getAudioTracks().length){await startMedia('mic');return;}
-   const track=localStream.getAudioTracks()[0];track.enabled=!track.enabled;$('ticMic').textContent=track.enabled?'🎙️ Etenn mikwo':'🎙️ Aktive mikwo';
-  });
-  $('ticBoard').querySelectorAll('button').forEach((c,i)=>c.addEventListener('click',()=>{if(!room||finished||board[i]||turn!==mark)return;send({type:'ttt_move',room,index:i});}));
-  $('ticReset').addEventListener('click',()=>say('Pou rekòmanse, kreye yon nouvo chanm pou kounye a.'));
-  function sendChat(){const input=$('ticChatInput'),message=input.value.trim();if(!message||!room)return;if(send({type:'ttt_chat',room,message}))input.value='';}
-  $('ticChatSend').addEventListener('click',sendChat);$('ticChatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
-  if(!bridge){say('Sistèm koneksyon an pa disponib.');return;}
-  bridge.connect(()=>say('Konekte. Ou ka kreye oswa antre nan chanm nan.'));
+  $('ticVsBot').onclick=showLocal;$('ticVsHuman').onclick=showChoices;
+  ensureListener();
+  cleanup=()=>{leaveOnline();if(unsubscribe){unsubscribe();unsubscribe=null;}};
  }
 
  function start2048(){
