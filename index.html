@@ -2286,6 +2286,10 @@ td, th { overflow-wrap: anywhere; }
 @media(max-width:760px){#championshipScreen .mrj-calendar-menu{padding:15px!important}#championshipScreen .mrj-calendar-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}#championshipScreen button.mrj-calendar-menu-card{min-height:166px!important;padding:14px!important}}
 @media(max-width:430px){#championshipScreen .mrj-calendar-menu-grid{grid-template-columns:1fr!important}#championshipScreen button.mrj-calendar-menu-card{min-height:145px!important}#championshipScreen .mrj-calendar-menu .mrj-calendar-section-title{align-items:flex-start!important;flex-direction:column!important}}
 </style>
+<style id="mrj-dashboard-avatar-sync">
+.dashboard-user .dash-avatar,.dash-profile-card .dash-big-avatar{display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto;border-radius:50%}
+.dashboard-user .dash-avatar img,.dash-profile-card .dash-big-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+</style>
 </head>
 
 <body>
@@ -3563,6 +3567,21 @@ document.getElementById("boardStyleSelect")?.addEventListener("change",e=>applyB
 function refreshDashboardUser(){
   const u=document.getElementById('dashboardUsername'); if(u) u.textContent=currentUsername||'Joueur';
   const au=document.getElementById('accountMenuUser'); if(au) au.textContent='👤 '+(currentUsername||'Connecté');
+  // Keep the dashboard avatars synchronized with the saved account profile photo.
+  document.querySelectorAll('#accountMenuScreen .dash-avatar, #accountMenuScreen .dash-big-avatar').forEach(function(node){
+    node.replaceChildren();
+    if(currentAvatarUrl){
+      const img=document.createElement('img');
+      img.src=currentAvatarUrl;
+      img.alt='Foto pwofil '+(currentUsername||'jwè');
+      img.loading='eager';
+      img.referrerPolicy='no-referrer';
+      img.onerror=function(){node.textContent=(currentUsername||'♟').trim().charAt(0).toUpperCase()||'♟';};
+      node.appendChild(img);
+    }else{
+      node.textContent=(currentUsername||'♟').trim().charAt(0).toUpperCase()||'♟';
+    }
+  });
 }
 
 function openWalletFromDashboard(){ showScreen('walletScreen'); }
@@ -6234,7 +6253,7 @@ function connectServer(callback) {
                 if (data.type === "update_avatar_result") {
                     const status=document.getElementById("profileAvatarUploadStatus");
                     if(status) status.textContent=data.message || (data.success ? "Foto sove." : "Upload la pa reyisi.");
-                    if(data.success){currentAvatarUrl=data.avatar_url||null;refreshMrjPlayerProfile();updateOnlineScoreDisplay();const footer=document.getElementById("profileDataStatus");if(footer)footer.textContent=data.message||"Foto pwofil mete ajou.";const modal=document.getElementById("profileAvatarModal");if(modal)modal.hidden=true;mrjPendingAvatarImage=null;}
+                    if(data.success){currentAvatarUrl=data.avatar_url||null;refreshDashboardUser();refreshMrjPlayerProfile();updateOnlineScoreDisplay();const footer=document.getElementById("profileDataStatus");if(footer)footer.textContent=data.message||"Foto pwofil mete ajou.";const modal=document.getElementById("profileAvatarModal");if(modal)modal.hidden=true;mrjPendingAvatarImage=null;}
                     return;
                 }
                 if (data.type === "restore_session_result") {
