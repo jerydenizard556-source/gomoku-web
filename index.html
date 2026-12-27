@@ -10372,6 +10372,35 @@ el("fxPrizeTile")?.addEventListener("click",()=>{if(typeof showScreen==="functio
 el("fxRulesBtn")?.addEventListener("click",()=>{if(typeof showScreen==="function")showScreen("aboutScreen");});
 el("fcFooterAbout2")?.addEventListener("click",()=>{if(typeof showScreen==="function")showScreen("aboutScreen");});
 })();
+
+/* Resume the saved player session when the browser returns from another app/tab. */
+(function installFlashReturnReconnect(){
+    let resumeCheckQueued = false;
+    function resumeFlashConnection(){
+        if (document.visibilityState === "hidden" || resumeCheckQueued) return;
+        let savedToken = null;
+        try { savedToken = localStorage.getItem("mrjery_account_token"); } catch(e) {}
+        if (!savedToken) return;
+        if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) return;
+        resumeCheckQueued = true;
+        setTimeout(function(){
+            resumeCheckQueued = false;
+            if (document.visibilityState === "hidden") return;
+            if (accountReconnectTimer) {
+                clearTimeout(accountReconnectTimer);
+                accountReconnectTimer = null;
+            }
+            if (!socket || (socket.readyState !== WebSocket.OPEN && socket.readyState !== WebSocket.CONNECTING)) {
+                connectServer();
+            }
+        }, 250);
+    }
+    document.addEventListener("visibilitychange", function(){
+        if (document.visibilityState === "visible") resumeFlashConnection();
+    });
+    window.addEventListener("focus", resumeFlashConnection);
+    window.addEventListener("pageshow", resumeFlashConnection);
+})();
 </script>
 </body>
 </html>
