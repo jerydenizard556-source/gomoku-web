@@ -6549,6 +6549,8 @@ function connectServer(callback) {
                    JOUEURS EN LIGNE / INVITATIONS
                 ================================== */
 
+                if (data.type === "mopyon_game_invite" && !window.MRJIsMopyonActive) { showGameInvite(data.invitation_id, data.from_username, data.duration_minutes, 3, data.series_limit); return; }
+                if (data.type === "mopyon_direct_match" && !window.MRJIsMopyonActive) { if (typeof window.MRJOpenMopyonMatch === "function") window.MRJOpenMopyonMatch(data); return; }
                 if (data.type === "online_players") { renderOnlinePlayers(data.players || []); return; }
                 if (data.type === "game_invite") { showGameInvite(data.invitation_id, data.from_username, data.duration_minutes, data.board_size, data.series_limit); return; }
                 if (data.type === "invite_result") { const b=document.getElementById("onlineError"); if(b)b.textContent=data.message||""; return; }
