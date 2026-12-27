@@ -120,7 +120,11 @@
   cleanup=()=>{if(unsubscribe)unsubscribe();closeMedia();if(room)send({type:'ttt_leave',room});room=null;};
   $('ticCreate').addEventListener('click',()=>{say('N ap kreye chanm nan…');bridge.connect(()=>send({type:'ttt_create'}));});
   $('ticJoin').addEventListener('click',()=>{const code=$('ticRoomCode').value.trim().toUpperCase();if(code.length!==6){say('Antre yon kòd chanm ki gen 6 karaktè.');return;}say('N ap antre nan chanm nan…');bridge.connect(()=>send({type:'ttt_join',room:code}));});
-  $('ticCamera').addEventListener('click',()=>startMedia('camera'));
+  $('ticCamera').addEventListener('click',()=>{
+   const track=localStream&&localStream.getVideoTracks()[0];
+   if(track){track.enabled=!track.enabled;$('ticCamera').textContent=track.enabled?'📷 Etenn kamera':'📷 Aktive kamera';return;}
+   startMedia('camera');
+  });
   $('ticMic').addEventListener('click',async()=>{
    if(!localStream||!localStream.getAudioTracks().length){await startMedia('mic');return;}
    const track=localStream.getAudioTracks()[0];track.enabled=!track.enabled;$('ticMic').textContent=track.enabled?'🎙️ Etenn mikwo':'🎙️ Aktive mikwo';
