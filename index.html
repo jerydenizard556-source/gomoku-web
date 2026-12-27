@@ -311,6 +311,37 @@ h1 {
 #onlineStatus.opponent-turn { font-size: 22px; font-weight: 900; color: #FBBF24; }
 #onlineMatchNotice { min-height: 28px; }
 #onlineBoard { contain: layout paint; }
+#onlineGameScreen #onlineBoard .board { position: relative; }
+#onlineGameScreen #onlineBoard .board > #rematchBox {
+    position: absolute;
+    z-index: 40;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(92%, 460px);
+    max-width: 460px;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 14px;
+    box-sizing: border-box;
+    background: rgba(7, 18, 38, .97);
+    border: 2px solid #D4AF37;
+    border-radius: 14px;
+    box-shadow: 0 12px 38px rgba(0,0,0,.6);
+    pointer-events: auto;
+}
+#onlineGameScreen #onlineBoard .board > #rematchBox .rematch-message {
+    font-size: clamp(13px, 2.5vw, 17px);
+    line-height: 1.35;
+    margin-bottom: 9px;
+}
+#onlineGameScreen #onlineBoard .board > #rematchBox .rematch-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
 #rematchBox .rematch-button, #undoBox .rematch-button { min-height: 46px; padding: 11px 18px; font-size: 16px; }
 
 .rematch-box.show {
@@ -7545,8 +7576,14 @@ function updateRematchUI() {
     const box = document.getElementById("rematchBox");
     const message = document.getElementById("rematchMessage");
     const actions = document.getElementById("rematchActions");
+    const board = document.querySelector("#onlineBoard .board");
 
     if (!box || !message || !actions) return;
+
+    // Affiche le panneau de revanche directement au centre du plateau.
+    if (board && box.parentElement !== board) {
+        board.appendChild(box);
+    }
 
     box.style.visibility = "hidden";
     box.classList.remove("show");
