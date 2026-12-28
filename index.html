@@ -2710,11 +2710,24 @@ td, th { overflow-wrap: anywhere; }
                 <input id="loginInput" type="text" placeholder="Nom d'utilisateur ou e-mail">
                 <label>Mot de passe</label>
                 <input id="loginPassword" type="password" placeholder="Mot de passe">
-                <div class="auth-options"><label class="check"><input type="checkbox"> <span>Se souvenir de moi</span></label><button type="button" class="link-btn">Mot de passe oublié ?</button></div>
+                <div class="auth-options"><label class="check"><input type="checkbox"> <span>Se souvenir de moi</span></label><button type="button" class="link-btn" id="forgotPasswordBtn">Mot de passe oublié ?</button></div>
                 <button class="auth-main-btn" id="loginBtn" type="button">Se connecter <b>›</b></button>
-                <div class="auth-or"><span>OU</span></div>
-                <button class="google-btn" type="button">G <span>Se connecter avec Google</span></button>
                 <p class="switch-line">Vous n'avez pas de compte ? <button type="button" id="goRegisterBtn" class="link-btn">Créer un compte</button></p>
+            </div>
+
+            <div id="passwordResetPanel" style="display:none">
+                <label>E-mail du compte</label>
+                <input id="resetEmail" type="email" maxlength="255" placeholder="Adresse e-mail utilisée pour le compte">
+                <button class="auth-main-btn" id="resetSendCodeBtn" type="button">Envoyer le code <b>›</b></button>
+                <div style="height:14px"></div>
+                <label>Code à 6 chiffres</label>
+                <input id="resetCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+                <label>Nouveau mot de passe</label>
+                <input id="resetNewPassword" type="password" autocomplete="new-password" placeholder="8 caractères minimum">
+                <label>Confirmer le nouveau mot de passe</label>
+                <input id="resetConfirmPassword" type="password" autocomplete="new-password" placeholder="Confirmer le mot de passe">
+                <button class="auth-main-btn" id="resetConfirmBtn" type="button">Changer le mot de passe <b>›</b></button>
+                <p class="switch-line"><button type="button" id="resetBackLoginBtn" class="link-btn">← Retour à la connexion</button></p>
             </div>
 
             <div id="registerPanel" style="display:none">
@@ -6570,6 +6583,25 @@ function connectServer(callback) {
                     return;
                 }
 
+                if (data.type === "password_reset_request_result") {
+                    accountRequestInProgress = false;
+                    clearAuthRequestTimeout();
+                    showAccountMessage((data.success ? "✉️ " : "❌ ") + (data.message || "Demann lan fini."), !!data.success);
+                    return;
+                }
+                if (data.type === "password_reset_confirm_result") {
+                    accountRequestInProgress = false;
+                    clearAuthRequestTimeout();
+                    showAccountMessage((data.success ? "✅ " : "❌ ") + (data.message || "Repons rekiperasyon an fini."), !!data.success);
+                    if (data.success) {
+                        ["resetCode","resetNewPassword","resetConfirmPassword"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
+                        setAuthMode("login");
+                        document.getElementById("loginInput").value=document.getElementById("resetEmail").value.trim();
+                        document.getElementById("loginPassword").value="";
+                    }
+                    return;
+                }
+
                 if (data.type === "update_avatar_result") {
                     const status=document.getElementById("profileAvatarUploadStatus");
                     if(status) status.textContent=data.message || (data.success ? "Foto sove." : "Upload la pa reyisi.");
@@ -8749,7 +8781,8 @@ const landingTranslations={
 };
 function setLanguage(lang){const t=landingTranslations[lang]||landingTranslations.fr;document.documentElement.lang=lang;try{localStorage.setItem('mrjery_language',lang);}catch(error){console.warn('Language preference could not be saved',error);}document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(t[key])el.textContent=t[key]});const names={fr:'Français',en:'English',es:'Español',ht:'Kreyòl Ayisyen',pt:'Português'};const n=names[lang]||names.fr;['currentLanguage','aboutCurrentLanguage'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=n});document.getElementById('languageMenu')?.classList.remove('show');}
 function openAuth(mode){showScreen('accountScreen');setAuthMode(mode);}
-function setAuthMode(mode){const login=mode==='login';document.getElementById('loginPanel').style.display=login?'block':'none';document.getElementById('registerPanel').style.display=login?'none':'block';document.getElementById('authLoginTab').classList.toggle('active',login);document.getElementById('authRegisterTab').classList.toggle('active',!login);document.getElementById('authTitle').textContent=login?'Connexion':'Créer un compte';document.getElementById('authSubtitle').textContent=login?'Connecte-toi à ton compte':'Rejoins la communauté Flash Gomoku';}
+function setAuthMode(mode){const login=mode==='login';document.getElementById('loginPanel').style.display=login?'block':'none';document.getElementById('registerPanel').style.display=login?'none':'block';document.getElementById('passwordResetPanel').style.display='none';document.getElementById('authLoginTab').classList.toggle('active',login);document.getElementById('authRegisterTab').classList.toggle('active',!login);document.getElementById('authTitle').textContent=login?'Connexion':'Créer un compte';document.getElementById('authSubtitle').textContent=login?'Connecte-toi à ton compte':'Rejoins la communauté Flash Gomoku';}
+function openPasswordReset(){const loginEmail=document.getElementById('loginInput').value.trim();document.getElementById('resetEmail').value=loginEmail.includes('@')?loginEmail:'';document.getElementById('loginPanel').style.display='none';document.getElementById('registerPanel').style.display='none';document.getElementById('passwordResetPanel').style.display='block';document.getElementById('authTitle').textContent='Récupérer mon compte';document.getElementById('authSubtitle').textContent='Un code sécurisé sera envoyé à votre adresse e-mail';document.getElementById('authLoginTab').classList.remove('active');document.getElementById('authRegisterTab').classList.remove('active');}
 // Attach the landing authentication buttons before optional language/storage setup.
 const landingLoginButton=document.getElementById('landingLoginBtn');
 if(landingLoginButton){
@@ -8777,6 +8810,30 @@ document.getElementById('authLoginTab')?.addEventListener('click',()=>setAuthMod
 document.getElementById('authRegisterTab')?.addEventListener('click',()=>setAuthMode('register'));
 document.getElementById('goRegisterBtn')?.addEventListener('click',()=>setAuthMode('register'));
 document.getElementById('goLoginBtn')?.addEventListener('click',()=>setAuthMode('login'));
+document.getElementById('forgotPasswordBtn')?.addEventListener('click',openPasswordReset);
+document.getElementById('resetBackLoginBtn')?.addEventListener('click',()=>setAuthMode('login'));
+document.getElementById('resetSendCodeBtn')?.addEventListener('click',function(){
+  const email=document.getElementById('resetEmail').value.trim();
+  if(!email){showAccountMessage("Entrez l'adresse e-mail de votre compte.",false);return;}
+  accountRequestInProgress=true;startAuthRequestTimeout();showAccountMessage("⏳ Envoi du code de récupération...",true);
+  connectServer(function(){
+    if(!socket||socket.readyState!==WebSocket.OPEN){accountRequestInProgress=false;clearAuthRequestTimeout();showAccountMessage("❌ Serveur non disponible.",false);return;}
+    socket.send(JSON.stringify({type:"password_reset_request",email}));
+  });
+});
+document.getElementById('resetConfirmBtn')?.addEventListener('click',function(){
+  const email=document.getElementById('resetEmail').value.trim();
+  const code=document.getElementById('resetCode').value.trim();
+  const password=document.getElementById('resetNewPassword').value;
+  const confirmation=document.getElementById('resetConfirmPassword').value;
+  if(!email||!code||!password||!confirmation){showAccountMessage("Remplissez tous les champs de récupération.",false);return;}
+  if(password!==confirmation){showAccountMessage("Les nouveaux mots de passe ne correspondent pas.",false);return;}
+  accountRequestInProgress=true;startAuthRequestTimeout();showAccountMessage("⏳ Vérification du code et changement du mot de passe...",true);
+  connectServer(function(){
+    if(!socket||socket.readyState!==WebSocket.OPEN){accountRequestInProgress=false;clearAuthRequestTimeout();showAccountMessage("❌ Serveur non disponible.",false);return;}
+    socket.send(JSON.stringify({type:"password_reset_confirm",email,code,new_password:password}));
+  });
+});
 
 
 // Au chargement, tenter de restaurer le compte sauvegardé sans exiger une nouvelle connexion.
