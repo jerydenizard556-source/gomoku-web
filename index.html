@@ -7121,7 +7121,7 @@ function connectServer(callback) {
                     onlineSeriesComplete = Boolean(data.series_complete);
                     onlineSeriesWinner = data.series_winner ? Number(data.series_winner) : null;
 
-                    if (onlineGameOver && !onlineDraw && !onlineAbandonment && onlineConnectionMode !== "spectator" && Number(onlineWinner) === Number(onlinePlayer)) {
+                    if (onlineGameOver && !onlineDraw && onlineConnectionMode !== "spectator" && Number(onlineWinner) === Number(onlinePlayer)) {
                         recordGomokuVictory(data);
                     }
 
@@ -7438,6 +7438,21 @@ function updateOnlineResult() {
     result.classList.add(
         "show"
     );
+
+    if (onlineAbandonment) {
+        const myScore = Number(onlinePlayer) === 1 ? onlineBlackScore : onlineRedScore;
+        const opponentName = onlinePlayersState[String(Number(onlinePlayer) === 1 ? 2 : 1)]?.name ||
+            onlinePlayersState[String(Number(onlinePlayer) === 1 ? 2 : 1)]?.username || "Advèsè ou";
+        if (onlineConnectionMode === "spectator") {
+            const winnerName = onlinePlayersState[String(onlineWinner)]?.name || onlinePlayersState[String(onlineWinner)]?.username || "Jwè ki rete a";
+            result.textContent = "🚪 " + winnerName + " genyen: advèsè li a kite match la.";
+        } else if (Number(onlineWinner) === Number(onlinePlayer)) {
+            result.textContent = "🏆 OU GENYEN! " + opponentName + " kite match la. Score: " + myScore + "–" + (Number(onlinePlayer) === 1 ? onlineRedScore : onlineBlackScore) + ".";
+        } else {
+            result.textContent = "🚪 OU PÈDI: ou kite match la. Advèsè ou genyen.";
+        }
+        return;
+    }
 
     if (onlineFriendlySeries) {
         const myScore = Number(onlinePlayer) === 1 ? onlineBlackScore : onlineRedScore;
