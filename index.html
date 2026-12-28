@@ -2624,6 +2624,7 @@ td, th { overflow-wrap: anywhere; }
                     <span>⚡ <b data-i18n="fFast">Rapid &amp; fluid</b></span>
                     <span>♛ <b data-i18n="fRewards">Defi &amp; rekonpans</b></span>
                 </div>
+                <p style="color:#ead398;font-size:13px;font-weight:600;margin:10px 0">18+ · Plateforme réservée aux adultes</p>
                 <div class="hero-actions">
                     <button class="hero-btn gold" id="landingLoginBtn">👤 <span data-i18n="login">Connexion</span> <b>›</b></button>
                     <button class="hero-btn outline" id="landingRegisterBtn">👥 <span data-i18n="register">Créer un compte</span> <b>›</b></button>
@@ -2692,6 +2693,16 @@ td, th { overflow-wrap: anywhere; }
     </div>
 </section>
 
+<dialog id="flashAgeDialog" aria-labelledby="flashAgeTitle" style="background:#111c31;color:#fff;border:1px solid #c5a661;border-radius:20px;padding:24px;width:min(400px,calc(100% - 28px));text-align:left">
+  <form id="flashAgeForm">
+    <h2 id="flashAgeTitle" style="margin:0 0 8px;color:#e8cb83">Flash Gomoku · 18+</h2>
+    <p style="color:#c7d1e3;line-height:1.5">Cette plateforme est réservée aux adultes. Veuillez confirmer votre date de naissance pour continuer.</p>
+    <label for="flashGuestBirth">Date de naissance</label><input id="flashGuestBirth" type="date" required style="display:block;width:100%;margin:8px 0 12px;padding:12px;border:1px solid #43536e;border-radius:8px;background:#1f2b43;color:#fff;color-scheme:dark">
+    <p id="flashAgeNotice" role="alert" style="color:#fca5a5;font-size:13px"></p>
+    <button type="submit" class="auth-main-btn">Continuer</button>
+    <button type="button" id="flashAgeCancel" class="action-button" style="width:100%">Retour à l'accueil</button>
+  </form>
+</dialog>
 <!-- COMPTE -->
 <section id="accountScreen" class="screen">
     <div class="auth-page">
@@ -2710,6 +2721,7 @@ td, th { overflow-wrap: anywhere; }
                 <input id="loginInput" type="text" placeholder="Nom d'utilisateur ou e-mail">
                 <label>Mot de passe</label>
                 <input id="loginPassword" type="password" placeholder="Mot de passe">
+                <div id="loginAgeField" hidden><label for="loginBirthDate">Date de naissance – confirmation 18+</label><input id="loginBirthDate" type="date" autocomplete="bday"><small style="color:#b6c3d8">Confirmation unique. La date ne sera pas conservée.</small></div>
                 <div class="auth-options"><label class="check"><input type="checkbox"> <span>Se souvenir de moi</span></label><button type="button" class="link-btn" id="forgotPasswordBtn">Mot de passe oublié ?</button></div>
                 <button class="auth-main-btn" id="loginBtn" type="button">Se connecter <b>›</b></button>
                 <p class="switch-line">Vous n'avez pas de compte ? <button type="button" id="goRegisterBtn" class="link-btn">Créer un compte</button></p>
@@ -2739,6 +2751,7 @@ td, th { overflow-wrap: anywhere; }
                 <input id="registerPassword" type="password" placeholder="Mot de passe">
                 <label>Confirmer le mot de passe</label>
                 <input id="registerPasswordConfirmation" type="password" placeholder="Confirmer le mot de passe">
+                <label for="registerBirthDate">Date de naissance (18 ans minimum)</label><input id="registerBirthDate" type="date" autocomplete="bday" required><small style="color:#b6c3d8">Seule la confirmation de majorité est enregistrée.</small>
                 <label>Pays de résidence</label>
                 <select id="registerCountry"><option>Haiti</option><option>United States</option><option>Canada</option><option>France</option><option>Dominican Republic</option><option>Other</option></select>
                 <label>Langue préférée</label>
@@ -2857,7 +2870,7 @@ td, th { overflow-wrap: anywhere; }
             <textarea id="flashChatInput" rows="2" maxlength="700" placeholder="Ekri kestyon ou isit la..." required></textarea>
             <button id="flashChatSend" type="submit" aria-label="Voye mesaj">➤</button>
           </form>
-          <div class="flash-chat-footer"><small>Mesaj IA ka trete pa yon founisè ekstèn. Pa mete modpas, kòd oswa enfòmasyon bankè.</small><button type="button" id="flashChatHuman">Kontakte ekip la →</button></div>
+          <div class="flash-chat-footer"><small>Gemini reponn sou sijè sipò jeneral yo kote li elijib. Se sijè a sèlman ki voye bay IA a, pa mesaj pèsonèl ou. Pa mete modpas, kòd oswa enfòmasyon bankè.</small><button type="button" id="flashChatHuman">Kontakte ekip la →</button></div>
         </section>
         <section class="flash-support-panel" data-flash-support-panel="contact" hidden>
           <form id="flashSupportForm" class="flash-support-contact">
@@ -4052,8 +4065,40 @@ document.getElementById('dashboardDepositHtg')?.addEventListener('click',openWal
 const screens =
     document.querySelectorAll(".screen");
 
+let flashAgeTarget=null;
+let flashGuestAgeConfirmed=false;
+try{flashGuestAgeConfirmed=sessionStorage.getItem('flash_18_confirmed_v1')==='1';}catch(e){}
+const flashPublicScreens=new Set(['landingScreen','aboutScreen','accountScreen']);
+const flashOfflineScreens=new Set(['homeScreen','localScreen','robotScreen','mrjGamesScreen','winScreen']);
+function flashAdultDate(value){
+    const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value||'');
+    if(!m)return false;
+    const [y,mo,d]=m.slice(1).map(Number),birth=new Date(y,mo-1,d),now=new Date();
+    if(birth.getFullYear()!==y||birth.getMonth()!==mo-1||birth.getDate()!==d)return false;
+    const age=now.getFullYear()-y-Number(now.getMonth()<mo-1||(now.getMonth()===mo-1&&now.getDate()<d));
+    return age>=18&&age<=125;
+}
+function flashRequireAge(id){
+    flashAgeTarget=id;
+    const dialog=document.getElementById('flashAgeDialog');
+    document.getElementById('flashGuestBirth').value='';
+    document.getElementById('flashAgeNotice').textContent='';
+    if(!dialog.open)dialog.showModal();
+}
+document.getElementById('flashAgeForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const field=document.getElementById('flashGuestBirth');
+    if(!flashAdultDate(field.value)){document.getElementById('flashAgeNotice').textContent='Vous devez avoir au moins 18 ans pour accéder à Flash Gomoku.';return;}
+    flashGuestAgeConfirmed=true;try{sessionStorage.setItem('flash_18_confirmed_v1','1');}catch(e){}
+    field.value='';document.getElementById('flashAgeDialog').close();const target=flashAgeTarget;flashAgeTarget=null;if(target)showScreen(target);
+});
+document.getElementById('flashAgeCancel').addEventListener('click',()=>{flashAgeTarget=null;document.getElementById('flashAgeDialog').close();showScreen('landingScreen');});
+document.getElementById('flashAgeDialog').addEventListener('cancel',()=>{flashAgeTarget=null;});
 function showScreen(id) {
-
+    if(!flashPublicScreens.has(id)&&!accountConnected){
+        if(!flashOfflineScreens.has(id)){id='accountScreen';try{setAuthMode('login');}catch(e){}}
+        else if(!flashGuestAgeConfirmed){flashRequireAge(id);return;}
+    }
     screens.forEach(function(screen) {
         screen.classList.remove("active");
     });
@@ -5605,6 +5650,8 @@ document.getElementById("registerBtn").addEventListener("click", function() {
     const email = document.getElementById("registerEmail").value.trim();
     const password = document.getElementById("registerPassword").value;
     const confirmation = document.getElementById("registerPasswordConfirmation").value;
+    const birthDate=document.getElementById("registerBirthDate").value;
+    if(!flashAdultDate(birthDate)){showAccountMessage("Flash Gomoku est réservé aux personnes âgées de 18 ans ou plus.",false);return;}
 
     if (!username || !email || !password || !confirmation) {
         showAccountMessage("⚠️ Remplissez tous les champs.", false);
@@ -5630,7 +5677,8 @@ document.getElementById("registerBtn").addEventListener("click", function() {
             username: username,
             email: email,
             password: password,
-            password_confirmation: confirmation
+            password_confirmation: confirmation,
+            birth_date: birthDate
         }));
     });
 });
@@ -5638,6 +5686,9 @@ document.getElementById("registerBtn").addEventListener("click", function() {
 document.getElementById("loginBtn").addEventListener("click", function() {
     const login = document.getElementById("loginInput").value.trim();
     const password = document.getElementById("loginPassword").value;
+    const ageField=document.getElementById("loginAgeField");
+    const birthDate=document.getElementById("loginBirthDate").value;
+    if(!ageField.hidden&&!flashAdultDate(birthDate)){showAccountMessage("Veuillez confirmer une date de naissance correspondant à 18 ans ou plus.",false);return;}
 
     if (!login || !password) {
         showAccountMessage("⚠️ Entrez votre pseudo/email et votre mot de passe.", false);
@@ -5657,7 +5708,8 @@ document.getElementById("loginBtn").addEventListener("click", function() {
         socket.send(JSON.stringify({
             type: "login",
             login: login,
-            password: password
+            password: password,
+            birth_date: birthDate
         }));
     });
 });
@@ -6670,6 +6722,7 @@ function connectServer(callback) {
                     clearAuthRequestTimeout();
 
                     if (data.success) {
+                        document.getElementById("registerBirthDate").value="";
                         reconnectAttempts = 0;
                         if (accountReconnectTimer) { clearTimeout(accountReconnectTimer); accountReconnectTimer = null; }
                         currentPlayerId = data.player_id || null;
@@ -6708,7 +6761,9 @@ function connectServer(callback) {
                     accountRequestInProgress = false;
                     clearAuthRequestTimeout();
 
+                    if(data.age_required){document.getElementById("loginAgeField").hidden=false;document.getElementById("loginBirthDate").focus();}
                     if (data.success) {
+                        document.getElementById("loginBirthDate").value="";document.getElementById("loginAgeField").hidden=true;
                         currentPlayerId = data.player_id || null;
                         currentUsername = data.username || null;
                         currentEmail = data.email || null;
@@ -6779,7 +6834,8 @@ function connectServer(callback) {
                         accountToken = null;
                         try { localStorage.removeItem("mrjery_account_token"); } catch(e) {}
                         openAuth("login");
-                        showAccountMessage("Ta session a expiré ou n'est plus valide. Connecte-toi à nouveau.", false);
+                        if(data.age_required){document.getElementById("loginAgeField").hidden=false;showAccountMessage("Veuillez vous connecter et confirmer votre date de naissance (18+).",false);}
+                        else showAccountMessage("Ta session a expiré ou n'est plus valide. Connecte-toi à nouveau.", false);
                     }
                     const cb = pendingRestoreCallback;
                     pendingRestoreCallback = null;
@@ -8864,18 +8920,30 @@ function resetFlashChat(){
 function flashChatWelcome(){
     if(!flashSupportEl("flashChatMessages").children.length)flashChatAdd("assistant","Bonjou! Mwen se Flash Assistant. Mwen ka ede w ak kont ou, match, klasman, Wallet ak lòt pwoblèm sou Flash. Kijan mwen ka ede w jodi a?");
 }
-function flashChatCheckStatus(){
+async function flashChatGeoProof(requestId){
+    if(!accountToken)return "";
+    const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),4500);
+    try{
+        const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(accountToken)));
+        const accountHash=Array.from(digest,x=>x.toString(16).padStart(2,"0")).join("");
+        const response=await fetch("/api/flash-ai-eligibility",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({requestId,accountHash}),signal:controller.signal,cache:"no-store"});
+        if(!response.ok)return "";
+        const data=await response.json();return typeof data.proof==="string"?data.proof:"";
+    }catch(e){return "";}finally{clearTimeout(timer);}
+}
+async function flashChatCheckStatus(){
     const id=crypto.randomUUID();clearTimeout(flashChatStatusTimer);flashChatStatusId=id;
     const fail=()=>{if(flashChatStatusId!==id)return;clearTimeout(flashChatStatusTimer);flashChatStatusId=null;flashChatStatus("Koneksyon pa disponib");};
     flashChatStatusTimer=setTimeout(fail,35000);
-    flashSupportSendSocket({type:"support_ai_status",request_id:id},()=>flashChatStatusId===id,fail);
+    const proof=await flashChatGeoProof(id);if(flashChatStatusId!==id)return;
+    flashSupportSendSocket({type:"support_ai_status",request_id:id,geo_proof:proof},()=>flashChatStatusId===id,fail);
 }
 function flashChatOpen(category){
     flashChatWelcome();
     flashSupportSelectTab(category==="report"?"contact":"chat");
     flashChatCheckStatus();
 }
-function flashChatSend(question){
+async function flashChatSend(question){
     const message=String(question||"").trim();
     if(!message||message.length>700||flashChatPending)return;
     if(!accountConnected||!accountToken||String(currentPlayerId)!==flashSupportOwner){flashChatAdd("assistant","Konekte sou kont Flash ou an avan.");return;}
@@ -8885,7 +8953,8 @@ function flashChatSend(question){
     flashChatAdd("typing","Ap prepare repons lan...");
     const fail=()=>{if(flashChatPending!==id)return;clearTimeout(flashChatTimer);flashChatPending=null;flashChatBusy(false);flashChatStatus("Koneksyon pa disponib");flashChatAdd("assistant","Nou pa rive jwenn repons lan. Eseye ankò oswa kontakte ekip la.");};
     flashChatTimer=setTimeout(fail,50000);
-    flashSupportSendSocket({type:"support_ai_chat",request_id:id,message,history},()=>flashChatPending===id,fail);
+    const proof=await flashChatGeoProof(id);if(flashChatPending!==id)return;
+    flashSupportSendSocket({type:"support_ai_chat",request_id:id,message,history,geo_proof:proof,language:document.documentElement.lang||"ht"},()=>flashChatPending===id,fail);
 }
 function handleFlashChatResult(data){
     if(!accountConnected||String(currentPlayerId)!==flashSupportOwner)return;
@@ -8901,7 +8970,7 @@ function handleFlashChatResult(data){
     if(!data.success){flashChatAdd("assistant",data.message||"Nou pa jwenn repons lan. Kontakte ekip la.");return;}
     if(data.source==="ai")flashChatStatus("Ajan IA · disponib",true);
     else if(data.reason==="limit")flashChatStatus("Gid otomatik · limit IA rive");
-    else if(data.reason==="not_configured")flashChatStatus("Gid otomatik");
+    else if(data.reason==="not_configured"||data.reason==="topic")flashChatStatus("Gid otomatik");
     else flashChatStatus("Gid otomatik · IA pa disponib");
     const answer=String(data.answer||"Mwen pa jwenn yon repons. Kontakte ekip la.");
     flashChatTurns.push({role:"assistant",content:answer.slice(0,700)});flashChatTurns=flashChatTurns.slice(-12);
