@@ -11074,7 +11074,7 @@ body{
      const earned=Number(match.points_earned||0);
      const points=(earned>0?'+':'')+earned+' pwen';
      const date=match.created_at?new Date(match.created_at).toLocaleString('fr-HT'):'Dat pa disponib';
-     item.textContent='🎮 '+result+' · Kont '+(match.opponent||'Jwè')+' · '+points+' · '+date;
+     item.textContent='🎮 '+(match.game_type||'Match ofisyèl')+' · '+result+' · Kont '+(match.opponent||'Jwè')+' · '+points+' · '+date;
      list.appendChild(item);
    });
  };
