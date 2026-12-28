@@ -2568,6 +2568,7 @@ td, th { overflow-wrap: anywhere; }
 }
 </style>
 
+<link rel="stylesheet" href="./flash-universe.css?v=1">
 </head>
 
 <body>
@@ -2585,64 +2586,48 @@ td, th { overflow-wrap: anywhere; }
 <!-- MENU PRINCIPAL -->
 
 <section id="landingScreen" class="screen active">
-
-    <div class="landing-shell">
-        <header class="landing-header">
-            <div class="brand-mini" aria-label="Flash Gomoku"><span class="brand-crown">♛</span><span>Flash <b>Gomoku</b></span></div>
-            <nav class="landing-nav">
-                <button type="button" class="nav-link active" id="landingHomeBtn">⌂ <span data-i18n="navHome">Accueil</span></button>
-                <button type="button" class="nav-link" id="landingAboutBtn">ⓘ <span data-i18n="navAbout">À propos</span></button>
-            </nav>
-            <div class="language-wrap">
-                <button type="button" class="language-button" id="languageButton">🌐 <span id="currentLanguage">Français</span> <span>⌄</span></button>
-                <div class="language-menu" id="languageMenu">
-                    <button data-lang="fr">🇫🇷 Français</button>
-                    <button data-lang="en">🇺🇸 English</button>
-                    <button data-lang="es">🇪🇸 Español</button>
-                    <button data-lang="ht">🇭🇹 Kreyòl Ayisyen</button>
-                    <button data-lang="pt">🇧🇷 Português</button>
-                </div>
-            </div>
-        </header>
-
-        <main class="landing-hero">
-            <div class="world-map" aria-hidden="true"></div>
-            <div class="hero-logo">
-                <div class="logo-crown">♛</div>
-                <div class="logo-ring">
-                    <div class="logo-board-mini"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                </div>
-                <div class="logo-title"><span>Flash</span><strong>Gomoku</strong></div>
-            </div>
-            <div class="hero-copy">
-                <h1 data-i18n="heroTitle">Plis pase yon jwèt... <em>yon kominote!</em></h1>
-                <p data-i18n="heroText">Jwe ak moun ki soti nan tout mond lan, leve defi, fè konpetisyon epi monte nan klasman Flash Gomoku.</p>
-                <div class="hero-features">
-                    <span>🌍 <b data-i18n="fGlobal">Jwè nan tout mond lan</b></span>
-                    <span>🛡️ <b data-i18n="fSecure">Sekirize &amp; serye</b></span>
-                    <span>⚡ <b data-i18n="fFast">Rapid &amp; fluid</b></span>
-                    <span>♛ <b data-i18n="fRewards">Defi &amp; rekonpans</b></span>
-                </div>
-                <p style="color:#ead398;font-size:13px;font-weight:600;margin:10px 0">18+ · Plateforme réservée aux adultes</p>
-                <div class="hero-actions">
-                    <button class="hero-btn gold" id="landingLoginBtn">👤 <span data-i18n="login">Connexion</span> <b>›</b></button>
-                    <button class="hero-btn outline" id="landingRegisterBtn">👥 <span data-i18n="register">Créer un compte</span> <b>›</b></button>
-                </div>
-                <button class="about-pill" id="landingAboutPill">ⓘ <span data-i18n="about">À propos</span> <b>›</b></button>
-            </div>
-        </main>
-
-        <section class="landing-features">
-            <div><span>🌐</span><h3 data-i18n="cardOnline">Jwe Anliy</h3><p data-i18n="cardOnlineText">Defi e jwè nan tout peyi.</p></div>
-            <div><span>🛡️</span><h3 data-i18n="cardSecurity">Sekirite</h3><p data-i18n="cardSecurityText">Pwoteksyon pou kont ou ak jwèt yo.</p></div>
-            <div><span>👥</span><h3 data-i18n="cardCommunity">Kominote</h3><p data-i18n="cardCommunityText">Rankontre jwè ak nouvo advèsè.</p></div>
-            <div><span>⚡</span><h3 data-i18n="cardFast">Rapid</h3><p data-i18n="cardFastText">Match vit, san konplikasyon.</p></div>
-            <div><span>🏆</span><h3 data-i18n="cardChallenge">Defi</h3><p data-i18n="cardChallengeText">Montre kapasite w sou tablo a.</p></div>
-        </section>
-
-        <footer class="landing-footer"><span>Flash Gomoku</span><small data-i18n="footer">Jwe • Defi • Gagne</small></footer>
-    </div>
-
+<div id="flash-premium-preview">
+  <div class="fp-page universe">
+    <header class="fp-header">
+      <div class="fp-logo" aria-label="Flash Gomoku"><span class="fp-crown" aria-hidden="true">♛</span><div>Flash <strong>Gomoku</strong><small>FLASH GAMES</small></div></div>
+      <nav class="fp-nav" aria-label="Navigation"><button type="button" id="landingHomeBtn" data-i18n="navHome">Accueil</button><button type="button" id="landingAboutBtn" data-i18n="navAbout">À propos</button></nav>
+      <div class="fp-lang-wrap"><button type="button" class="fp-lang" id="languageButton" aria-controls="languageMenu"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></svg> <span id="currentLanguage">Français</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="language-menu" id="languageMenu">
+          <button type="button" data-lang="fr">🇫🇷 Français</button><button type="button" data-lang="en">🇺🇸 English</button><button type="button" data-lang="es">🇪🇸 Español</button><button type="button" data-lang="ht">🇭🇹 Kreyòl Ayisyen</button><button type="button" data-lang="pt">🇧🇷 Português</button>
+        </div>
+      </div>
+    </header>
+    <main class="fp-content">
+      <div class="fp-hero">
+        <div class="fp-copy">
+          <p class="fp-slogan" data-i18n="universeSlogan">Joue • Défi • Gagne</p>
+          <h1><span data-i18n="universeTitleLead">Ton univers.</span><br><strong data-i18n="universeTitleStrong">Tous tes jeux.</strong></h1>
+          <p class="fp-description" data-i18n="universeDescription">Bienvenue sur Flash Gomoku. Retrouve tes jeux préférés, relève des défis et joue avec la communauté.</p>
+          <div class="fp-actions"><button type="button" class="fp-btn fp-primary" id="landingLoginBtn"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/></svg> <span data-i18n="login">Connexion</span></button><button type="button" class="fp-btn fp-secondary" id="landingRegisterBtn"><span data-i18n="register">Créer un compte</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button></div>
+          <p class="fp-age"><span>18+</span><small data-i18n="universeAdult">Plateforme réservée aux adultes</small></p>
+        </div>
+        <div class="fp-hero-art" aria-hidden="true">
+          <div class="fp-poster first"><div class="fp-image" style="--x:33.333333333%;--y:0%"></div></div><div class="fp-poster third"><div class="fp-image" style="--x:100%;--y:50%"></div></div><div class="fp-poster second"><div class="fp-image" style="--x:0%;--y:0%"></div></div>
+        </div>
+      </div>
+      <section class="fp-library"><div class="fp-library-heading"><h2>Flash Games</h2><p data-i18n="universePlayHint">Connecte-toi pour jouer</p></div><div class="fp-grid"><article class="fp-card"><div class="fp-image" style="--x:0%;--y:0%" aria-hidden="true"></div><span class="fp-card-name">Gomoku</span></article>
+<article class="fp-card"><div class="fp-image" style="--x:33.333333333333336%;--y:0%" aria-hidden="true"></div><span class="fp-card-name" data-i18n="universeMorpion">Morpion 3×3</span></article>
+<article class="fp-card"><div class="fp-image" style="--x:66.66666666666667%;--y:0%" aria-hidden="true"></div><span class="fp-card-name">2048</span></article>
+<article class="fp-card"><div class="fp-image" style="--x:100%;--y:0%" aria-hidden="true"></div><span class="fp-card-name">Memory</span></article>
+<article class="fp-card"><div class="fp-image" style="--x:0%;--y:50%" aria-hidden="true"></div><span class="fp-card-name">Snake</span></article>
+<article class="fp-card"><div class="fp-image" style="--x:33.333333333333336%;--y:50%" aria-hidden="true"></div><span class="fp-card-name">Sudoku</span></article>
+<article class="fp-card"><div class="fp-image" style="--x:66.66666666666667%;--y:50%" aria-hidden="true"></div><span class="fp-card-name">Quiz</span></article>
+<article class="fp-card"><div class="fp-image" style="--x:100%;--y:50%" aria-hidden="true"></div><span class="fp-card-name" data-i18n="universeChess">Échecs</span></article>
+<article class="fp-card"><div class="fp-image" style="--x:0%;--y:100%" aria-hidden="true"></div><span class="fp-card-name" data-i18n="universeCheckers">Dames</span></article>
+<article class="fp-card"><div class="fp-image" style="--x:33.333333333333336%;--y:100%" aria-hidden="true"></div><span class="fp-card-name" data-i18n="universeConnect4">Puissance 4</span></article>
+<article class="fp-card"><div class="fp-image" style="--x:66.66666666666667%;--y:100%" aria-hidden="true"></div><span class="fp-card-name">Block Puzzle</span></article>
+<article class="fp-card"><div class="fp-image" style="--x:100%;--y:100%" aria-hidden="true"></div><span class="fp-card-name">Ludo</span></article>
+<article class="fp-card"><div class="fp-image fp-racing"  aria-hidden="true"></div><span class="fp-card-name">Flash Classic Racing</span></article></div></section>
+    </main>
+    <section class="fp-features" aria-label="Les avantages de Flash Gomoku"><div class="fp-feature"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></svg><b data-i18n="universeOnline">Jeu en ligne</b></div><div class="fp-feature"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><b data-i18n="cardSecurity">Sécurité</b></div><div class="fp-feature"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></svg><b data-i18n="cardCommunity">Communauté</b></div><div class="fp-feature"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg><b data-i18n="universeFast">Rapide et fluide</b></div><div class="fp-feature"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8m-4-4v4M7 4h10v7a5 5 0 0 1-10 0V4Zm0 2H3v2a4 4 0 0 0 4 4M17 6h4v2a4 4 0 0 1-4 4"/></svg><b data-i18n="cardChallenge">Défis</b></div></section>
+    <footer class="fp-footer"><strong>Flash Gomoku</strong><span data-i18n="universeSlogan">Joue • Défi • Gagne</span></footer>
+  </div>
+</div>
 </section>
 
 <section id="homeScreen" class="screen">
@@ -9238,6 +9223,11 @@ const landingTranslations={
  ht:{navHome:'Akèy',navGame:'Jwèt',navAbout:'A Pwopo',heroTitle:'Plis pase yon jwèt... yon kominote!',heroText:'Jwe ak moun ki soti nan tout mond lan, leve defi, fè konpetisyon epi monte nan Flash Gomoku.',fGlobal:'Jwè nan tout mond lan',fSecure:'Sekirize & serye',fFast:'Rapid & fluid',fRewards:'Defi & rekonpans',login:'Connexion',register:'Kreye yon kont',about:'A pwopo',cardOnline:'Jwe Anliy',cardOnlineText:'Defi e jwè nan tout peyi.',cardSecurity:'Sekirite',cardSecurityText:'Pwoteksyon pou kont ou ak jwèt yo.',cardCommunity:'Kominote',cardCommunityText:'Rankontre nouvo jwè ak advèsè.',cardFast:'Rapid',cardFastText:'Match fluid, san konplikasyon.',cardChallenge:'Defi',cardChallengeText:'Montre kapasite w sou tablo a.',footer:'Jwe • Defi • Gagne',aboutTitle:'Plis pase yon jwèt... yon kominote!',aboutText:'Flash Gomoku se yon platfòm pou jwe, rankontre jwè, leve defi epi suiv pwogrè ou.',vision:'Vizyon',visionText:'Rasanble jwè morpion atravè mond lan.',mission:'Misyon',missionText:'Bay yon eksperyans rapid, senp ak agreyab.',values:'Valè',valuesText:'Respè, fair-play, kominote ak evolisyon.'},
  pt:{navHome:'Início',navGame:'Jogo',navAbout:'Sobre',heroTitle:'Mais que um jogo... uma comunidade!',heroText:'Enfrente jogadores do mundo inteiro, aceite desafios e avance no Flash Gomoku.',fGlobal:'Jogadores do mundo inteiro',fSecure:'Seguro e confiável',fFast:'Rápido e fluido',fRewards:'Desafios e recompensas',login:'Entrar',register:'Criar uma conta',about:'Sobre',cardOnline:'Jogar online',cardOnlineText:'Desafie jogadores do mundo inteiro.',cardSecurity:'Segurança',cardSecurityText:'Proteção para sua conta e partidas.',cardCommunity:'Comunidade',cardCommunityText:'Conheça novos jogadores.',cardFast:'Rápido',cardFastText:'Partidas fluidas e simples.',cardChallenge:'Desafios',cardChallengeText:'Mostre suas habilidades.',footer:'Jogue • Desafie • Vença',aboutTitle:'Mais que um jogo... uma comunidade!',aboutText:'Flash Gomoku é uma plataforma para jogar, conhecer jogadores, aceitar desafios e acompanhar seu progresso.',vision:'Visão',visionText:'Reunir jogadores de morpion do mundo inteiro.',mission:'Missão',missionText:'Oferecer uma experiência rápida, simples e agradável.',values:'Valores',valuesText:'Respeito, fair play, comunidade e evolução.'}
 };
+Object.assign(landingTranslations.fr,{"universeTitleLead":"Ton univers.","universeTitleStrong":"Tous tes jeux.","universeSlogan":"Joue • Défi • Gagne","universeDescription":"Bienvenue sur Flash Gomoku. Retrouve tes jeux préférés, relève des défis et joue avec la communauté.","universeAdult":"Plateforme réservée aux adultes","universePlayHint":"Connecte-toi pour jouer","universeOnline":"Jeu en ligne","universeFast":"Rapide et fluide","universeMorpion":"Morpion 3×3","universeChess":"Échecs","universeCheckers":"Dames","universeConnect4":"Puissance 4"});
+Object.assign(landingTranslations.en,{"universeTitleLead":"Your universe.","universeTitleStrong":"All your games.","universeSlogan":"Play • Challenge • Win","universeDescription":"Welcome to Flash Gomoku. Discover your favorite games, take on challenges and play with the community.","universeAdult":"Adults-only platform","universePlayHint":"Log in to play","universeOnline":"Online games","universeFast":"Fast and smooth","universeMorpion":"Tic-tac-toe 3×3","universeChess":"Chess","universeCheckers":"Checkers","universeConnect4":"Connect 4"});
+Object.assign(landingTranslations.es,{"universeTitleLead":"Tu universo.","universeTitleStrong":"Todos tus juegos.","universeSlogan":"Juega • Desafía • Gana","universeDescription":"Bienvenido a Flash Gomoku. Descubre tus juegos favoritos, acepta desafíos y juega con la comunidad.","universeAdult":"Plataforma solo para adultos","universePlayHint":"Inicia sesión para jugar","universeOnline":"Juego en línea","universeFast":"Rápido y fluido","universeMorpion":"Tres en raya 3×3","universeChess":"Ajedrez","universeCheckers":"Damas","universeConnect4":"Conecta 4"});
+Object.assign(landingTranslations.ht,{"universeTitleLead":"Linivè pa w.","universeTitleStrong":"Tout jwèt ou yo.","universeSlogan":"Jwe • Defi • Gagne","universeDescription":"Byenveni sou Flash Gomoku. Dekouvri jwèt ou pi renmen yo, leve defi epi jwe ak kominote a.","universeAdult":"Platfòm pou granmoun sèlman","universePlayHint":"Konekte pou jwe","universeOnline":"Jwe anliy","universeFast":"Rapid ak fluid","universeMorpion":"Mopyon 3×3","universeChess":"Echèk","universeCheckers":"Dam","universeConnect4":"Connect 4"});
+Object.assign(landingTranslations.pt,{"universeTitleLead":"Seu universo.","universeTitleStrong":"Todos os seus jogos.","universeSlogan":"Jogue • Desafie • Vença","universeDescription":"Bem-vindo ao Flash Gomoku. Descubra seus jogos favoritos, aceite desafios e jogue com a comunidade.","universeAdult":"Plataforma exclusiva para adultos","universePlayHint":"Entre para jogar","universeOnline":"Jogo online","universeFast":"Rápido e fluido","universeMorpion":"Jogo da velha 3×3","universeChess":"Xadrez","universeCheckers":"Damas","universeConnect4":"Conecta 4"});
 function setLanguage(lang){const t=landingTranslations[lang]||landingTranslations.fr;document.documentElement.lang=lang;try{localStorage.setItem('mrjery_language',lang);}catch(error){console.warn('Language preference could not be saved',error);}document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(t[key])el.textContent=t[key]});const names={fr:'Français',en:'English',es:'Español',ht:'Kreyòl Ayisyen',pt:'Português'};const n=names[lang]||names.fr;['currentLanguage','aboutCurrentLanguage'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=n});document.getElementById('languageMenu')?.classList.remove('show');}
 function openAuth(mode){showScreen('accountScreen');setAuthMode(mode);}
 function setAuthMode(mode){const login=mode==='login';document.getElementById('loginPanel').style.display=login?'block':'none';document.getElementById('registerPanel').style.display=login?'none':'block';document.getElementById('passwordResetPanel').style.display='none';document.getElementById('authLoginTab').classList.toggle('active',login);document.getElementById('authRegisterTab').classList.toggle('active',!login);document.getElementById('authTitle').textContent=login?'Connexion':'Créer un compte';document.getElementById('authSubtitle').textContent=login?'Connecte-toi à ton compte':'Rejoins la communauté Flash Gomoku';}
