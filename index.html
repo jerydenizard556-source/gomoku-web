@@ -8892,7 +8892,7 @@ function handleFlashChatResult(data){
     if(data.type==="support_ai_status_result"){
         if(data.request_id!==flashChatStatusId)return;
         clearTimeout(flashChatStatusTimer);flashChatStatusId=null;
-        if(data.success)flashChatStatus(data.configured?"Ajan IA · pare pou kestyon":"Gid otomatik · IA poko aktive",!!data.configured);
+        if(data.success)flashChatStatus(data.configured?"Ajan IA · pare pou kestyon":"Gid otomatik",!!data.configured);
         else flashChatStatus("Konekte ankò");
         return;
     }
@@ -8901,7 +8901,7 @@ function handleFlashChatResult(data){
     if(!data.success){flashChatAdd("assistant",data.message||"Nou pa jwenn repons lan. Kontakte ekip la.");return;}
     if(data.source==="ai")flashChatStatus("Ajan IA · disponib",true);
     else if(data.reason==="limit")flashChatStatus("Gid otomatik · limit IA rive");
-    else if(data.reason==="not_configured")flashChatStatus("Gid otomatik · IA poko aktive");
+    else if(data.reason==="not_configured")flashChatStatus("Gid otomatik");
     else flashChatStatus("Gid otomatik · IA pa disponib");
     const answer=String(data.answer||"Mwen pa jwenn yon repons. Kontakte ekip la.");
     flashChatTurns.push({role:"assistant",content:answer.slice(0,700)});flashChatTurns=flashChatTurns.slice(-12);
