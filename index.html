@@ -5719,6 +5719,7 @@ document.getElementById("settingsBtn")?.addEventListener("click", function() {
 });
 
 document.getElementById("logoutBtn").addEventListener("click", function() {
+    if (!window.confirm("Êtes-vous sûr de vouloir vous déconnecter ?")) return;
     try { if(socket && socket.readyState===WebSocket.OPEN && accountToken) socket.send(JSON.stringify({type:"logout_session", account_token:accountToken})); localStorage.removeItem("mrjery_account_token"); } catch(e) {}
     closeOnlineConnection();
     accountConnected = false;
@@ -5734,7 +5735,7 @@ document.getElementById("logoutBtn").addEventListener("click", function() {
     document.getElementById("loginInput").value = "";
     document.getElementById("loginPassword").value = "";
     updateAccountDisplay();
-    openAuth("login");
+    showScreen("landingScreen");
 });
 
 document.getElementById("accountMenuBack")?.addEventListener("click", function() {
