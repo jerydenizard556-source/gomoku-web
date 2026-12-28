@@ -2517,6 +2517,57 @@ td, th { overflow-wrap: anywhere; }
 }
 </style>
 
+
+<style id="mrj-match-score-and-board-frame">
+/* Make the live match score easy to read for players and spectators. */
+#onlineGameScreen .score-player{
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  font-weight:900;
+  letter-spacing:.01em;
+}
+#onlineGameScreen .score-player span[id$="Score"]{
+  display:inline-grid;
+  place-items:center;
+  min-width:34px;
+  min-height:32px;
+  padding:3px 8px;
+  margin-left:3px;
+  border:1px solid rgba(245,206,106,.72);
+  border-radius:8px;
+  background:rgba(4,12,25,.88);
+  color:#ffe08a;
+  font-size:clamp(17px,2vw,23px);
+  font-weight:1000;
+  font-variant-numeric:tabular-nums;
+}
+/* Distinct frame around the actual Gomoku grid, not only its coordinate area. */
+#onlineGameScreen #onlineBoard{
+  border:3px solid #d4af37!important;
+  border-radius:11px!important;
+  padding:5px!important;
+  background:linear-gradient(145deg,#f8fafc,#e7edf5)!important;
+  box-shadow:0 0 0 2px rgba(212,175,55,.18),0 12px 28px rgba(0,0,0,.3),inset 0 0 0 1px #172033!important;
+}
+#onlineGameScreen #onlineBoard .board{
+  outline:2px solid #172033;
+  outline-offset:-2px;
+  border-radius:2px;
+}
+#onlineGameScreen .online-result.show{
+  line-height:1.5;
+  box-shadow:0 8px 22px rgba(0,0,0,.22);
+}
+@media(max-width:620px){
+  #onlineGameScreen .score-player{min-height:42px;gap:4px}
+  #onlineGameScreen .score-player span[id$="Score"]{min-width:29px;min-height:28px;padding:2px 6px}
+  #onlineGameScreen #onlineBoard{border-width:2px!important;padding:3px!important}
+}
+</style>
+
 </head>
 
 <body>
@@ -7382,7 +7433,7 @@ function updateOnlineResult() {
         const opponentScore = Number(onlinePlayer) === 1 ? onlineRedScore : onlineBlackScore;
         if (onlineConnectionMode === "spectator") {
             if (!onlineSeriesComplete) {
-                result.textContent = "🎮 ROUND " + onlineGameNumber + "/" + onlineSeriesLimit + " TERMINÉ.";
+                result.textContent = "🎮 ROUND " + onlineGameNumber + "/" + onlineSeriesLimit + " TERMINÉ — SCORE : " + onlineBlackScore + "–" + onlineRedScore + ".";
             } else if (onlineDraw) {
                 result.textContent = "🤝 SERI " + onlineSeriesLimit + " MATCH YO FINI — MATCH NUL (" + onlineBlackScore + "–" + onlineRedScore + ").";
             } else {
@@ -7392,7 +7443,7 @@ function updateOnlineResult() {
             return;
         }
         if (!onlineSeriesComplete) {
-            result.textContent = "🎮 ROUND " + onlineGameNumber + "/" + onlineSeriesLimit + " TERMINÉ — pwochen round lan ap kòmanse otomatikman.";
+            result.textContent = "🎮 ROUND " + onlineGameNumber + "/" + onlineSeriesLimit + " TERMINÉ — SCORE : " + onlineBlackScore + "–" + onlineRedScore + " — pwochen round lan ap kòmanse otomatikman.";
             return;
         }
         if (onlineDraw) {
