@@ -2813,7 +2813,7 @@ td, th { overflow-wrap: anywhere; }
         <button class="dashboard-card" id="dashboardRankingCard"><span class="dash-card-visual visual-ranking" aria-hidden="true"><span>🥇</span></span><strong>Classement</strong><small>Gade pi bon jwè yo.</small></button>
         <button class="dashboard-card" id="walletBtn"><span class="dash-card-visual visual-wallet" aria-hidden="true"><span>👛</span></span><strong>Wallet</strong><small>Jere balans ak tranzaksyon ou yo.</small></button>
         <button class="dashboard-card gold-card" id="premiumBtn"><span class="dash-card-visual visual-premium" aria-hidden="true"><span>⭐</span></span><strong>Premium</strong><small>Chwazi oswa jere abònman Premium ou.</small></button>
-        <button class="dashboard-card" id="dashboardSupportCard" type="button" onclick="openFlashSupport()"><span class="dash-card-visual visual-support" aria-hidden="true"><span>🎧</span></span><strong>Sipò Kliyan</strong><small>Jwenn èd oswa rapòte yon pwoblèm.</small></button>
+        <button class="dashboard-card" id="dashboardSupportCard" type="button" onclick="openFlashSupport()"><span class="dash-card-visual visual-support" aria-hidden="true"><span>🎧</span></span><strong>Sipò Kliyan</strong><small>Chat ak Flash Assistant oswa kontakte ekip la.</small></button>
       </section>
 
       <section class="dashboard-footer-banner"><span>♛</span><strong>Rantre nan kominote a epi vin yon lejand!</strong><button type="button" id="logoutBtn">🚪 Déconnexion</button></section>
@@ -2826,13 +2826,42 @@ td, th { overflow-wrap: anywhere; }
 <section id="flashSupportScreen" class="screen">
   <div class="flash-support-shell">
     <header class="flash-support-header">
+      <div class="flash-support-brand"><span class="flash-support-brand-mark">F</span><div><strong>Flash Games</strong><small>Centre d'assistance</small></div></div>
       <button type="button" id="flashSupportBack" class="flash-support-secondary">← Retounen</button>
-      <span>Flash Games</span>
     </header>
-    <div class="flash-support-hero"><h1>Sipò Kliyan</h1><p>Rapòte yon pwoblèm oswa mande ekip Flash la èd.</p></div>
-    <div class="flash-support-grid">
-      <form id="flashSupportForm" class="flash-support-panel">
-        <h2>Voye yon demann</h2>
+    <div class="flash-support-title"><h1>Sant Sipò Kliyan</h1><p>Nou la pou ede w jwenn yon solisyon.</p></div>
+    <div class="flash-support-layout">
+      <aside class="flash-support-sidebar" aria-label="Navigasyon sipò">
+        <nav class="flash-support-tabs">
+          <button type="button" data-flash-support-tab="chat" class="is-selected" aria-current="page"><i>✦</i><span><strong>Flash Assistant</strong><small>Chat ak asistan an</small></span></button>
+          <button type="button" data-flash-support-tab="contact"><i>✉</i><span><strong>Kontakte ekip la</strong><small>Voye yon demann</small></span></button>
+          <button type="button" data-flash-support-tab="history"><i>☷</i><span><strong>Demann mwen yo</strong><small>Swiv demann ou</small></span></button>
+        </nav>
+        <div class="flash-support-sidebar-note"><strong>Bezwen plis èd?</strong><p>Yon manm ekip Flash la kapab reponn ou sou imèl kont ou.</p></div>
+      </aside>
+      <main class="flash-support-content">
+        <section id="flashSupportChatPanel" class="flash-support-chat" data-flash-support-panel="chat">
+          <header class="flash-chat-header">
+            <div class="flash-chat-agent"><span class="flash-chat-avatar">✦</span><div><h2>Flash Assistant</h2><span id="flashChatStatus" class="flash-chat-status">Ap verifye koneksyon...</span></div></div>
+            <button type="button" id="flashChatNew" class="flash-support-secondary">＋ Nouvo chat</button>
+          </header>
+          <div id="flashChatMessages" class="flash-chat-messages" role="log" aria-label="Konvèsasyon ak asistan Flash" aria-live="polite"></div>
+          <div class="flash-chat-actions">
+            <button type="button" data-flash-chat-prompt="Mwen bezwen èd pou kont mwen.">Kont ak koneksyon</button>
+            <button type="button" data-flash-chat-prompt="Kijan klasman ak pwen yo mache?">Match ak klasman</button>
+            <button type="button" data-flash-chat-prompt="Mwen gen yon pwoblèm peman nan Wallet.">Wallet ak peman</button>
+            <button type="button" data-flash-chat-prompt="Kijan pou m rapòte yon jwè?">Rapòte yon jwè</button>
+          </div>
+          <form id="flashChatForm" class="flash-chat-form">
+            <label for="flashChatInput" class="flash-chat-sr">Mesaj ou</label>
+            <textarea id="flashChatInput" rows="2" maxlength="700" placeholder="Ekri kestyon ou isit la..." required></textarea>
+            <button id="flashChatSend" type="submit" aria-label="Voye mesaj">➤</button>
+          </form>
+          <div class="flash-chat-footer"><small>Mesaj IA ka trete pa yon founisè ekstèn. Pa mete modpas, kòd oswa enfòmasyon bankè.</small><button type="button" id="flashChatHuman">Kontakte ekip la →</button></div>
+        </section>
+        <section class="flash-support-panel" data-flash-support-panel="contact" hidden>
+          <form id="flashSupportForm" class="flash-support-contact">
+        <h2>Kontakte ekip sipò a</h2>
         <label for="flashSupportCategory">Kategori</label>
         <select id="flashSupportCategory" required>
           <option value="">Chwazi yon kategori</option>
@@ -2852,44 +2881,93 @@ td, th { overflow-wrap: anywhere; }
         <button id="flashSupportSend" class="flash-support-primary" type="submit">Voye demann lan</button>
         <p id="flashSupportNotice" role="status" aria-live="polite"></p>
       </form>
-      <section class="flash-support-panel">
-        <div class="flash-support-history-heading"><h2>Demann mwen yo</h2><button type="button" id="flashSupportRefresh" class="flash-support-secondary">Actualiser</button></div>
-        <div id="flashSupportHistory" aria-live="polite" class="flash-support-history">Ap chaje...</div>
-      </section>
+        </section>
+        <section class="flash-support-panel" data-flash-support-panel="history" hidden>
+          <div class="flash-support-history-heading"><div><h2>Demann mwen yo</h2><p>Gade referans ak eta voye mesaj ou yo.</p></div><button type="button" id="flashSupportRefresh" class="flash-support-secondary">↻ Actualiser</button></div>
+          <div id="flashSupportHistory" aria-live="polite" class="flash-support-history">Ap chaje...</div>
+        </section>
+      </main>
     </div>
   </div>
 </section>
 <style id="flash-support-style">
 #accountMenuScreen .visual-support{background:radial-gradient(ellipse at 74% 50%,#254e68,#101b2c 66%)!important}
 #accountMenuScreen .visual-support>span{left:50%!important;bottom:50%!important;transform:translate(-50%,50%)!important;width:48px!important;height:48px!important;font-size:24px!important}
-#flashSupportScreen{min-height:100vh;padding:20px 12px;color:#edf4fb;background:#080d16;text-align:left;box-sizing:border-box}
-#flashSupportScreen .flash-support-shell{max-width:1000px;margin:0 auto}
-#flashSupportScreen .flash-support-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;color:#e6b66b;font-weight:850}
-#flashSupportScreen .flash-support-hero{padding:25px 22px;margin-bottom:16px;border:1px solid #34465c;border-radius:12px;background:linear-gradient(125deg,#172e46,#0c1828)}
-#flashSupportScreen h1{font-size:clamp(25px,4vw,36px);color:#f2d18b;margin:0 0 8px;text-align:left}
-#flashSupportScreen h2{font-size:18px;margin:0 0 16px;color:#f2d18b;text-align:left}
-#flashSupportScreen .flash-support-hero p{margin:0;color:#b4c4d7;line-height:1.5}
-#flashSupportScreen .flash-support-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
-#flashSupportScreen .flash-support-panel{min-width:0;padding:20px;border:1px solid #30435b;border-radius:12px;background:#101e30;text-align:left}
-#flashSupportScreen label{display:block;font-size:13px;font-weight:750;color:#e4edf8;margin:14px 0 7px}
-#flashSupportScreen input,#flashSupportScreen select,#flashSupportScreen textarea{box-sizing:border-box;width:100%;margin:0;padding:12px;border:1px solid #405875;border-radius:8px;background:#0a1728;color:#f2f6fb;font:inherit;font-size:14px}
-#flashSupportScreen textarea{resize:vertical;min-height:130px}
-#flashSupportScreen input:focus,#flashSupportScreen select:focus,#flashSupportScreen textarea:focus{outline:2px solid #e8c66f;outline-offset:2px}
+#flashSupportScreen{min-height:100vh;padding:24px 16px 40px;box-sizing:border-box;color:#eaf2fc;background:radial-gradient(ellipse at 75% 0,#152c46 0,transparent 42%),#080f1b;text-align:left;font-family:Inter,ui-sans-serif,system-ui}
+#flashSupportScreen *{box-sizing:border-box}
+#flashSupportScreen [hidden]{display:none!important}
+#flashSupportScreen .flash-support-shell{max-width:1120px;margin:0 auto}
+#flashSupportScreen .flash-support-header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #2b3d52;padding:0 0 17px}
+#flashSupportScreen .flash-support-brand{display:flex;align-items:center;gap:12px}
+#flashSupportScreen .flash-support-brand-mark{display:grid;place-items:center;width:40px;height:40px;background:linear-gradient(145deg,#f5dba0,#b88c44);color:#142031;font-size:25px;font-weight:950;border-radius:10px;box-shadow:0 5px 22px #b88c4425}
+#flashSupportScreen .flash-support-brand strong,#flashSupportScreen .flash-support-brand small{display:block}
+#flashSupportScreen .flash-support-brand strong{color:#f1f5f9;font-size:16px;font-weight:850}
+#flashSupportScreen .flash-support-brand small{color:#9eb3cb;font-size:11px;margin-top:3px}
+#flashSupportScreen .flash-support-title{padding:24px 0 19px}
+#flashSupportScreen h1{font-size:clamp(25px,4vw,34px);font-weight:900;letter-spacing:-.7px;margin:0 0 7px;color:#f5f7fb;text-align:left}
+#flashSupportScreen .flash-support-title p{margin:0;color:#9eb0c7;font-size:14px}
+#flashSupportScreen .flash-support-layout{display:grid;grid-template-columns:250px minmax(0,1fr);align-items:start;gap:18px}
+#flashSupportScreen .flash-support-sidebar{background:#101e30;border:1px solid #2c4058;border-radius:15px;padding:12px;text-align:left}
+#flashSupportScreen .flash-support-tabs{display:grid;gap:7px}
+#flashSupportScreen .flash-support-tabs button{display:flex;align-items:center;text-align:left;gap:11px;width:100%;margin:0;padding:13px 10px;border:1px solid transparent;border-radius:10px;color:#c6d4e5;background:transparent;min-width:0}
+#flashSupportScreen .flash-support-tabs button.is-selected{border-color:#b38c50;background:#26313e;color:#f7d990;box-shadow:inset 3px 0 #e0b869}
+#flashSupportScreen .flash-support-tabs button:hover{background:#1e3149}
+#flashSupportScreen .flash-support-tabs button i{display:grid;place-items:center;border:1px solid #40546c;background:#14263b;color:#e3c17d;width:34px;height:34px;flex:0 0 34px;font-size:20px;font-style:normal;border-radius:9px}
+#flashSupportScreen .flash-support-tabs button strong,#flashSupportScreen .flash-support-tabs button small{display:block;line-height:1.3;overflow-wrap:anywhere}
+#flashSupportScreen .flash-support-tabs button strong{font-size:13px}
+#flashSupportScreen .flash-support-tabs button small{color:#a4b5c9;font-size:10px;margin-top:4px;font-weight:500}
+#flashSupportScreen .flash-support-sidebar-note{border-top:1px solid #2b4057;margin:15px 0 0;padding:15px 7px 4px}
+#flashSupportScreen .flash-support-sidebar-note strong{font-size:12px;color:#e1c17f}
+#flashSupportScreen .flash-support-sidebar-note p{color:#9fb2c9;font-size:12px;line-height:1.55;margin:7px 0 0}
+#flashSupportScreen .flash-support-content{min-width:0;margin:0;padding:0;width:auto}
+#flashSupportScreen .flash-support-chat,#flashSupportScreen .flash-support-panel{min-width:0;border:1px solid #32465e;border-radius:15px;background:#101e30;box-shadow:0 15px 45px #0003;overflow:hidden}
+#flashSupportScreen .flash-chat-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;background:linear-gradient(110deg,#192e45,#111e30);border-bottom:1px solid #32465e}
+#flashSupportScreen .flash-chat-agent{display:flex;align-items:center;gap:12px;min-width:0}
+#flashSupportScreen .flash-chat-avatar{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border-radius:14px;color:#f2d18b;border:1px solid #8e7447;background:linear-gradient(145deg,#374055,#19283c);font-size:25px}
+#flashSupportScreen h2{font-size:18px;margin:0;color:#f0f4fa;font-weight:850;text-align:left}
+#flashSupportScreen .flash-chat-status{display:block;color:#a9bdd5;font-size:11px;margin-top:5px}
+#flashSupportScreen .flash-chat-status.is-ai{color:#84ddae}
+#flashSupportScreen .flash-chat-messages{height:clamp(285px,45vh,465px);overflow:auto;padding:23px 21px;display:flex;flex-direction:column;gap:16px;background:linear-gradient(165deg,#101e30,#0c1726)}
+#flashSupportScreen .flash-chat-row{display:flex;align-items:flex-start;gap:9px;max-width:100%;text-align:left}
+#flashSupportScreen .flash-chat-row.user{justify-content:flex-end}
+#flashSupportScreen .flash-chat-row-avatar{display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border:1px solid #52637a;border-radius:8px;color:#e7c77f;background:#21334b;font-size:15px}
+#flashSupportScreen .flash-chat-bubble{max-width:min(84%,570px);text-align:left;padding:12px 14px;border:1px solid #354b65;border-radius:2px 13px 13px 13px;background:#1a2b40;color:#e7eff9;font-size:14px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}
+#flashSupportScreen .flash-chat-row.user .flash-chat-bubble{background:#d9b66c;color:#172233;border-color:#e9c77e;border-radius:13px 2px 13px 13px}
+#flashSupportScreen .flash-chat-label{display:block;font-size:10px;color:#a7b9d0;font-weight:700;margin:0 0 5px;white-space:normal}
+#flashSupportScreen .flash-chat-row.user .flash-chat-label{color:#465069}
+#flashSupportScreen .flash-chat-row.typing .flash-chat-bubble{color:#a5b8cc;font-style:italic}
+#flashSupportScreen .flash-chat-actions{padding:10px 18px 4px;display:flex;flex-wrap:wrap;gap:7px;border-top:1px solid #253951}
+#flashSupportScreen .flash-chat-actions button{margin:0;padding:8px 11px;border-radius:20px;background:#142940;color:#c3d7ed;border:1px solid #38536e;font-size:11px;font-weight:700;width:auto}
+#flashSupportScreen .flash-chat-actions button:hover{border-color:#e0b869;color:#f1d38f}
+#flashSupportScreen .flash-chat-form{display:flex;align-items:flex-end;gap:10px;margin:10px 18px 0;padding:9px;border:1px solid #425c77;border-radius:12px;background:#0b1727}
+#flashSupportScreen .flash-chat-form:focus-within{border-color:#e0b869}
+#flashSupportScreen .flash-chat-form textarea{display:block;width:100%;margin:0;padding:7px 8px;min-height:46px;max-height:110px;resize:vertical;border:0;background:transparent;color:white;font:inherit;font-size:14px;outline:none}
+#flashSupportScreen .flash-chat-form button{margin:0;width:42px;height:42px;flex:0 0 42px;border:0;border-radius:10px;background:linear-gradient(145deg,#f0d18b,#c69a50);color:#172233;font-size:20px}
+#flashSupportScreen .flash-chat-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 18px 16px}
+#flashSupportScreen .flash-chat-footer small{font-size:10px;line-height:1.45;color:#8fa4ba;max-width:470px}
+#flashSupportScreen .flash-chat-footer button{border:0;background:transparent;color:#f0cc83;padding:3px 0;margin:0;width:auto;font-size:11px;white-space:nowrap}
+#flashSupportScreen .flash-chat-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+#flashSupportScreen .flash-support-panel{padding:24px;text-align:left}
+#flashSupportScreen .flash-support-panel form h2{margin:0 0 16px;color:#f2d18b}
+#flashSupportScreen .flash-support-panel label{display:block;font-size:13px;font-weight:750;color:#e4edf8;margin:14px 0 7px}
+#flashSupportScreen .flash-support-panel input,#flashSupportScreen .flash-support-panel select,#flashSupportScreen .flash-support-panel textarea{width:100%;margin:0;padding:12px;border:1px solid #405875;border-radius:8px;background:#0a1728;color:#f2f6fb;font:inherit;font-size:14px}
+#flashSupportScreen .flash-support-panel textarea{resize:vertical;min-height:130px}
+#flashSupportScreen button:focus-visible,#flashSupportScreen .flash-support-panel :is(input,select,textarea):focus{outline:2px solid #e8c66f;outline-offset:2px}
 #flashSupportScreen .flash-support-muted,#flashSupportScreen .flash-support-reply{display:block;color:#a7b9ce;font-size:12px;line-height:1.55;margin:10px 0;overflow-wrap:anywhere}
 #flashSupportScreen .flash-support-reply strong{color:#e9eef4}
-#flashSupportScreen button{cursor:pointer;font-size:13px;font-weight:800}
-#flashSupportScreen .flash-support-primary{width:100%;padding:14px;background:linear-gradient(145deg,#f0d18b,#b58a43);border:0;border-radius:8px;color:#101827}
+#flashSupportScreen button{cursor:pointer;font-weight:800}
 #flashSupportScreen button:disabled{opacity:.55;cursor:wait}
-#flashSupportScreen .flash-support-secondary{background:#182d43;border:1px solid #3d5874;color:#c4d9ed;border-radius:7px;padding:10px 13px;margin:0;width:auto}
-#flashSupportScreen .flash-support-history-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-#flashSupportScreen .flash-support-history-heading h2{margin:0}
+#flashSupportScreen .flash-support-primary{width:100%;padding:14px;background:linear-gradient(145deg,#f0d18b,#b58a43);border:0;border-radius:8px;color:#101827}
+#flashSupportScreen .flash-support-secondary{background:#172b43;border:1px solid #405978;color:#d5e4f5;border-radius:8px;padding:10px 13px;margin:0;width:auto;font-size:12px;white-space:nowrap}
+#flashSupportScreen .flash-support-history-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+#flashSupportScreen .flash-support-history-heading p{color:#a5b8ce;font-size:12px;line-height:1.4;margin:6px 0 0}
 #flashSupportScreen .flash-support-history{color:#b4c3d4;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
-#flashSupportScreen .flash-support-ticket{background:#0a1728;border:1px solid #293d55;border-radius:8px;padding:12px;margin-bottom:9px}
+#flashSupportScreen .flash-support-ticket{background:#0a1728;border:1px solid #293d55;border-radius:8px;padding:14px;margin-bottom:9px}
 #flashSupportScreen .flash-support-ticket summary{cursor:pointer;color:#edf4fb;font-weight:750}
 #flashSupportScreen .flash-support-ticket-meta{display:block;font-size:11px;color:#a7b9ce;margin-top:7px}
 #flashSupportScreen .flash-support-ticket p{white-space:pre-wrap;margin:9px 0 0;font-size:13px}
 #flashSupportNotice{min-height:16px;color:#b4c3d4;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
-@media(max-width:700px){#flashSupportScreen{padding:10px}#flashSupportScreen .flash-support-grid{grid-template-columns:1fr}#flashSupportScreen .flash-support-panel{padding:16px}}
+@media(max-width:760px){#flashSupportScreen{padding:12px 10px 24px}#flashSupportScreen .flash-support-layout{grid-template-columns:1fr;gap:11px}#flashSupportScreen .flash-support-title{padding:17px 0 13px}#flashSupportScreen .flash-support-sidebar{padding:7px}#flashSupportScreen .flash-support-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#flashSupportScreen .flash-support-tabs button{padding:9px 5px;flex-direction:column;gap:5px;text-align:center}#flashSupportScreen .flash-support-tabs button i{width:28px;height:28px;flex-basis:28px;font-size:16px}#flashSupportScreen .flash-support-tabs button strong{font-size:11px}#flashSupportScreen .flash-support-tabs button small,#flashSupportScreen .flash-support-sidebar-note{display:none}#flashSupportScreen .flash-chat-header{padding:13px 12px}#flashSupportScreen .flash-chat-messages{height:clamp(260px,41vh,410px);padding:15px 12px}#flashSupportScreen .flash-chat-bubble{font-size:13px;max-width:88%}#flashSupportScreen .flash-chat-actions{padding:9px 10px 2px}#flashSupportScreen .flash-chat-form{margin:8px 10px 0}#flashSupportScreen .flash-chat-footer{padding:9px 11px 13px;flex-wrap:wrap}#flashSupportScreen .flash-support-panel{padding:16px}}
 </style>
 
 <!-- Flash Games HUB -->
@@ -6504,6 +6582,7 @@ function connectServer(callback) {
                     mrjTttMessageListeners.slice().forEach(function(listener){try{listener(data);}catch(error){console.warn('[MRJ-TTT] listener error',error);}});
                 }
 
+                if (data.type === "support_ai_status_result" || data.type === "support_ai_chat_result") { handleFlashChatResult(data); return; }
                 if (data.type === "support_submit_result" || data.type === "support_history_result") { handleFlashSupportResult(data); return; }
                 if (data.type === "leaderboard_result") { renderPlayerLeaderboard(data); return; }
                 if (data.type === "match_history_result") { window.renderPlayerMatchHistory?.(data); return; }
@@ -8661,6 +8740,7 @@ function resetFlashSupport(){
     flashSupportEl("flashSupportHistory").textContent="";
     flashSupportNotice("");flashSupportBusy(false);
     flashSupportEl("flashSupportRefresh").disabled=false;
+    resetFlashChat();
 }
 function openFlashSupport(returnScreen="accountMenuScreen",category=""){
     if(!accountConnected||!accountToken||!currentPlayerId){openAuth("login");return;}
@@ -8669,7 +8749,7 @@ function openFlashSupport(returnScreen="accountMenuScreen",category=""){
     if(category && Object.hasOwn(flashSupportCategories,category))flashSupportEl("flashSupportCategory").value=category;
     flashSupportEl("flashSupportEmail").textContent=currentEmail||"Imèl kont ou";
     showScreen("flashSupportScreen");
-    flashSupportLoadHistory();
+    flashChatOpen(category);
 }
 function flashSupportSendSocket(payload,stillCurrent,onFailure){
     const owner=flashSupportOwner;
@@ -8737,6 +8817,107 @@ flashSupportEl("flashSupportForm").addEventListener("submit",event=>{
     flashSupportSubmitTimer=setTimeout(fail,60000);
     flashSupportSendSocket(payload,()=>flashSupportPending===id,fail);
 });
+
+/* Flash customer service chat: conversation is kept only in memory, not localStorage. */
+let flashChatTurns=[],flashChatPending=null,flashChatTimer=null,flashChatStatusId=null,flashChatStatusTimer=null,flashChatTab="chat";
+function flashSupportSelectTab(tab){
+    if(!["chat","contact","history"].includes(tab))return;
+    flashChatTab=tab;
+    document.querySelectorAll("#flashSupportScreen [data-flash-support-tab]").forEach(btn=>{
+        const active=btn.dataset.flashSupportTab===tab;btn.classList.toggle("is-selected",active);
+        if(active)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");
+    });
+    document.querySelectorAll("#flashSupportScreen [data-flash-support-panel]").forEach(panel=>{panel.hidden=panel.dataset.flashSupportPanel!==tab;});
+    if(tab==="history")flashSupportLoadHistory();
+    if(tab==="chat")flashChatScroll();
+}
+function flashChatStatus(message,ai=false){
+    const node=flashSupportEl("flashChatStatus");node.textContent=message;node.classList.toggle("is-ai",ai);
+}
+function flashChatScroll(){
+    const box=flashSupportEl("flashChatMessages");box.scrollTop=box.scrollHeight;
+}
+function flashChatAdd(role,text,source){
+    const box=flashSupportEl("flashChatMessages"),row=document.createElement("div");
+    row.className="flash-chat-row "+(role==="user"?"user":role==="typing"?"typing":"assistant");
+    if(role!=="user"){const avatar=document.createElement("span");avatar.className="flash-chat-row-avatar";avatar.setAttribute("aria-hidden","true");avatar.textContent="✦";row.append(avatar);}
+    const bubble=document.createElement("div");bubble.className="flash-chat-bubble";
+    const label=document.createElement("span");label.className="flash-chat-label";label.textContent=role==="user"?"Ou":source==="ai"?"Flash Assistant · IA":source==="guide"?"Gid otomatik":"Flash Assistant";
+    const content=document.createElement("div");content.textContent=String(text||"");
+    bubble.append(label,content);row.append(bubble);
+    if(role==="typing")row.id="flashChatTyping";
+    box.append(row);
+    while(box.children.length>60)box.firstElementChild.remove();
+    flashChatScroll();
+}
+function flashChatBusy(value){
+    flashSupportEl("flashChatSend").disabled=value;flashSupportEl("flashChatNew").disabled=value;
+    document.querySelectorAll("#flashSupportScreen [data-flash-chat-prompt]").forEach(b=>b.disabled=value);
+    if(!value)flashSupportEl("flashChatTyping")?.remove();
+}
+function resetFlashChat(){
+    clearTimeout(flashChatTimer);clearTimeout(flashChatStatusTimer);
+    flashChatPending=null;flashChatStatusId=null;flashChatTurns=[];flashChatTab="chat";
+    flashSupportEl("flashChatMessages").replaceChildren();flashSupportEl("flashChatInput").value="";
+    flashChatBusy(false);flashChatStatus("Ap verifye koneksyon...");
+}
+function flashChatWelcome(){
+    if(!flashSupportEl("flashChatMessages").children.length)flashChatAdd("assistant","Bonjou! Mwen se Flash Assistant. Mwen ka ede w ak kont ou, match, klasman, Wallet ak lòt pwoblèm sou Flash. Kijan mwen ka ede w jodi a?");
+}
+function flashChatCheckStatus(){
+    const id=crypto.randomUUID();clearTimeout(flashChatStatusTimer);flashChatStatusId=id;
+    const fail=()=>{if(flashChatStatusId!==id)return;clearTimeout(flashChatStatusTimer);flashChatStatusId=null;flashChatStatus("Koneksyon pa disponib");};
+    flashChatStatusTimer=setTimeout(fail,35000);
+    flashSupportSendSocket({type:"support_ai_status",request_id:id},()=>flashChatStatusId===id,fail);
+}
+function flashChatOpen(category){
+    flashChatWelcome();
+    flashSupportSelectTab(category==="report"?"contact":"chat");
+    flashChatCheckStatus();
+}
+function flashChatSend(question){
+    const message=String(question||"").trim();
+    if(!message||message.length>700||flashChatPending)return;
+    if(!accountConnected||!accountToken||String(currentPlayerId)!==flashSupportOwner){flashChatAdd("assistant","Konekte sou kont Flash ou an avan.");return;}
+    const id=crypto.randomUUID();const history=flashChatTurns.slice(-6).map(x=>({role:x.role,content:x.content.slice(0,700)}));
+    flashChatTurns.push({role:"user",content:message});flashChatTurns=flashChatTurns.slice(-12);
+    flashChatPending=id;flashSupportEl("flashChatInput").value="";flashChatAdd("user",message);flashChatBusy(true);
+    flashChatAdd("typing","Ap prepare repons lan...");
+    const fail=()=>{if(flashChatPending!==id)return;clearTimeout(flashChatTimer);flashChatPending=null;flashChatBusy(false);flashChatStatus("Koneksyon pa disponib");flashChatAdd("assistant","Nou pa rive jwenn repons lan. Eseye ankò oswa kontakte ekip la.");};
+    flashChatTimer=setTimeout(fail,50000);
+    flashSupportSendSocket({type:"support_ai_chat",request_id:id,message,history},()=>flashChatPending===id,fail);
+}
+function handleFlashChatResult(data){
+    if(!accountConnected||String(currentPlayerId)!==flashSupportOwner)return;
+    if(data.type==="support_ai_status_result"){
+        if(data.request_id!==flashChatStatusId)return;
+        clearTimeout(flashChatStatusTimer);flashChatStatusId=null;
+        if(data.success)flashChatStatus(data.configured?"Ajan IA · pare pou kestyon":"Gid otomatik · IA poko aktive",!!data.configured);
+        else flashChatStatus("Konekte ankò");
+        return;
+    }
+    if(data.request_id!==flashChatPending)return;
+    clearTimeout(flashChatTimer);flashChatPending=null;flashChatBusy(false);
+    if(!data.success){flashChatAdd("assistant",data.message||"Nou pa jwenn repons lan. Kontakte ekip la.");return;}
+    if(data.source==="ai")flashChatStatus("Ajan IA · disponib",true);
+    else if(data.reason==="limit")flashChatStatus("Gid otomatik · limit IA rive");
+    else if(data.reason==="not_configured")flashChatStatus("Gid otomatik · IA poko aktive");
+    else flashChatStatus("Gid otomatik · IA pa disponib");
+    const answer=String(data.answer||"Mwen pa jwenn yon repons. Kontakte ekip la.");
+    flashChatTurns.push({role:"assistant",content:answer.slice(0,700)});flashChatTurns=flashChatTurns.slice(-12);
+    flashChatAdd("assistant",answer,data.source==="ai"?"ai":"guide");
+}
+document.querySelectorAll("#flashSupportScreen [data-flash-support-tab]").forEach(btn=>btn.addEventListener("click",()=>flashSupportSelectTab(btn.dataset.flashSupportTab)));
+document.querySelectorAll("#flashSupportScreen [data-flash-chat-prompt]").forEach(btn=>btn.addEventListener("click",()=>flashChatSend(btn.dataset.flashChatPrompt)));
+flashSupportEl("flashChatForm").addEventListener("submit",e=>{e.preventDefault();flashChatSend(flashSupportEl("flashChatInput").value);});
+flashSupportEl("flashChatInput").addEventListener("keydown",e=>{
+    if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();flashChatSend(flashSupportEl("flashChatInput").value);}
+});
+flashSupportEl("flashChatNew").addEventListener("click",()=>{
+    if(flashChatPending)return;
+    resetFlashChat();flashChatWelcome();flashSupportSelectTab("chat");flashChatCheckStatus();flashSupportEl("flashChatInput").focus();
+});
+flashSupportEl("flashChatHuman").addEventListener("click",()=>{flashSupportSelectTab("contact");flashSupportEl("flashSupportCategory").focus();});
 
 function stopAllTimers() {
 
