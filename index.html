@@ -2813,6 +2813,7 @@ td, th { overflow-wrap: anywhere; }
         <button class="dashboard-card" id="dashboardRankingCard"><span class="dash-card-visual visual-ranking" aria-hidden="true"><span>🥇</span></span><strong>Classement</strong><small>Gade pi bon jwè yo.</small></button>
         <button class="dashboard-card" id="walletBtn"><span class="dash-card-visual visual-wallet" aria-hidden="true"><span>👛</span></span><strong>Wallet</strong><small>Jere balans ak tranzaksyon ou yo.</small></button>
         <button class="dashboard-card gold-card" id="premiumBtn"><span class="dash-card-visual visual-premium" aria-hidden="true"><span>⭐</span></span><strong>Premium</strong><small>Chwazi oswa jere abònman Premium ou.</small></button>
+        <button class="dashboard-card" id="dashboardSupportCard" type="button" onclick="openFlashSupport()"><span class="dash-card-visual visual-support" aria-hidden="true"><span>🎧</span></span><strong>Sipò Kliyan</strong><small>Jwenn èd oswa rapòte yon pwoblèm.</small></button>
       </section>
 
       <section class="dashboard-footer-banner"><span>♛</span><strong>Rantre nan kominote a epi vin yon lejand!</strong><button type="button" id="logoutBtn">🚪 Déconnexion</button></section>
@@ -2820,6 +2821,76 @@ td, th { overflow-wrap: anywhere; }
   </div>
 </section>
 
+
+
+<section id="flashSupportScreen" class="screen">
+  <div class="flash-support-shell">
+    <header class="flash-support-header">
+      <button type="button" id="flashSupportBack" class="flash-support-secondary">← Retounen</button>
+      <span>Flash Games</span>
+    </header>
+    <div class="flash-support-hero"><h1>Sipò Kliyan</h1><p>Rapòte yon pwoblèm oswa mande ekip Flash la èd.</p></div>
+    <div class="flash-support-grid">
+      <form id="flashSupportForm" class="flash-support-panel">
+        <h2>Voye yon demann</h2>
+        <label for="flashSupportCategory">Kategori</label>
+        <select id="flashSupportCategory" required>
+          <option value="">Chwazi yon kategori</option>
+          <option value="account">Kont ak koneksyon</option>
+          <option value="technical">Pwoblèm teknik</option>
+          <option value="match">Match, klasman ak konpetisyon</option>
+          <option value="payment">Wallet ak peman</option>
+          <option value="report">Rapòte yon jwè</option>
+          <option value="other">Lòt demann</option>
+        </select>
+        <label for="flashSupportSubject">Sijè</label>
+        <input id="flashSupportSubject" type="text" minlength="5" maxlength="100" placeholder="Egzanp: Pwen match mwen yo pa parèt" required>
+        <label for="flashSupportMessage">Mesaj ou</label>
+        <textarea id="flashSupportMessage" rows="6" minlength="15" maxlength="2000" placeholder="Eksplike sa ki pase. Si sa nesesè, mete non jwè a oswa referans match/tranzaksyon an." required></textarea>
+        <small class="flash-support-muted">Pa mete modpas, PIN, kòd verifikasyon ni nimewo kat bankè.</small>
+        <p class="flash-support-reply">Ekip sipò a ap kapab reponn nan imèl kont ou: <strong id="flashSupportEmail"></strong></p>
+        <button id="flashSupportSend" class="flash-support-primary" type="submit">Voye demann lan</button>
+        <p id="flashSupportNotice" role="status" aria-live="polite"></p>
+      </form>
+      <section class="flash-support-panel">
+        <div class="flash-support-history-heading"><h2>Demann mwen yo</h2><button type="button" id="flashSupportRefresh" class="flash-support-secondary">Actualiser</button></div>
+        <div id="flashSupportHistory" aria-live="polite" class="flash-support-history">Ap chaje...</div>
+      </section>
+    </div>
+  </div>
+</section>
+<style id="flash-support-style">
+#accountMenuScreen .visual-support{background:radial-gradient(ellipse at 74% 50%,#254e68,#101b2c 66%)!important}
+#accountMenuScreen .visual-support>span{left:50%!important;bottom:50%!important;transform:translate(-50%,50%)!important;width:48px!important;height:48px!important;font-size:24px!important}
+#flashSupportScreen{min-height:100vh;padding:20px 12px;color:#edf4fb;background:#080d16;text-align:left;box-sizing:border-box}
+#flashSupportScreen .flash-support-shell{max-width:1000px;margin:0 auto}
+#flashSupportScreen .flash-support-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;color:#e6b66b;font-weight:850}
+#flashSupportScreen .flash-support-hero{padding:25px 22px;margin-bottom:16px;border:1px solid #34465c;border-radius:12px;background:linear-gradient(125deg,#172e46,#0c1828)}
+#flashSupportScreen h1{font-size:clamp(25px,4vw,36px);color:#f2d18b;margin:0 0 8px;text-align:left}
+#flashSupportScreen h2{font-size:18px;margin:0 0 16px;color:#f2d18b;text-align:left}
+#flashSupportScreen .flash-support-hero p{margin:0;color:#b4c4d7;line-height:1.5}
+#flashSupportScreen .flash-support-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+#flashSupportScreen .flash-support-panel{min-width:0;padding:20px;border:1px solid #30435b;border-radius:12px;background:#101e30;text-align:left}
+#flashSupportScreen label{display:block;font-size:13px;font-weight:750;color:#e4edf8;margin:14px 0 7px}
+#flashSupportScreen input,#flashSupportScreen select,#flashSupportScreen textarea{box-sizing:border-box;width:100%;margin:0;padding:12px;border:1px solid #405875;border-radius:8px;background:#0a1728;color:#f2f6fb;font:inherit;font-size:14px}
+#flashSupportScreen textarea{resize:vertical;min-height:130px}
+#flashSupportScreen input:focus,#flashSupportScreen select:focus,#flashSupportScreen textarea:focus{outline:2px solid #e8c66f;outline-offset:2px}
+#flashSupportScreen .flash-support-muted,#flashSupportScreen .flash-support-reply{display:block;color:#a7b9ce;font-size:12px;line-height:1.55;margin:10px 0;overflow-wrap:anywhere}
+#flashSupportScreen .flash-support-reply strong{color:#e9eef4}
+#flashSupportScreen button{cursor:pointer;font-size:13px;font-weight:800}
+#flashSupportScreen .flash-support-primary{width:100%;padding:14px;background:linear-gradient(145deg,#f0d18b,#b58a43);border:0;border-radius:8px;color:#101827}
+#flashSupportScreen button:disabled{opacity:.55;cursor:wait}
+#flashSupportScreen .flash-support-secondary{background:#182d43;border:1px solid #3d5874;color:#c4d9ed;border-radius:7px;padding:10px 13px;margin:0;width:auto}
+#flashSupportScreen .flash-support-history-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#flashSupportScreen .flash-support-history-heading h2{margin:0}
+#flashSupportScreen .flash-support-history{color:#b4c3d4;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#flashSupportScreen .flash-support-ticket{background:#0a1728;border:1px solid #293d55;border-radius:8px;padding:12px;margin-bottom:9px}
+#flashSupportScreen .flash-support-ticket summary{cursor:pointer;color:#edf4fb;font-weight:750}
+#flashSupportScreen .flash-support-ticket-meta{display:block;font-size:11px;color:#a7b9ce;margin-top:7px}
+#flashSupportScreen .flash-support-ticket p{white-space:pre-wrap;margin:9px 0 0;font-size:13px}
+#flashSupportNotice{min-height:16px;color:#b4c3d4;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:700px){#flashSupportScreen{padding:10px}#flashSupportScreen .flash-support-grid{grid-template-columns:1fr}#flashSupportScreen .flash-support-panel{padding:16px}}
+</style>
 
 <!-- Flash Games HUB -->
 <section id="mrjGamesScreen" class="screen">
@@ -5720,6 +5791,7 @@ document.getElementById("settingsBtn")?.addEventListener("click", function() {
 
 document.getElementById("logoutBtn").addEventListener("click", function() {
     if (!window.confirm("Êtes-vous sûr de vouloir vous déconnecter ?")) return;
+    resetFlashSupport();
     try { if(socket && socket.readyState===WebSocket.OPEN && accountToken) socket.send(JSON.stringify({type:"logout_session", account_token:accountToken})); localStorage.removeItem("mrjery_account_token"); } catch(e) {}
     closeOnlineConnection();
     accountConnected = false;
@@ -6432,6 +6504,7 @@ function connectServer(callback) {
                     mrjTttMessageListeners.slice().forEach(function(listener){try{listener(data);}catch(error){console.warn('[MRJ-TTT] listener error',error);}});
                 }
 
+                if (data.type === "support_submit_result" || data.type === "support_history_result") { handleFlashSupportResult(data); return; }
                 if (data.type === "leaderboard_result") { renderPlayerLeaderboard(data); return; }
                 if (data.type === "match_history_result") { window.renderPlayerMatchHistory?.(data); return; }
                 if (data.type === "server_config") { tournamentTestMode=String(data.gomoku_mode||"live").toLowerCase()==="test"; applyTournamentModeUI(); if(tournamentTestMode)updateTournamentCreationFeePreview(); return; }
@@ -8565,6 +8638,106 @@ function closeOnlineConnection() {
    TIMERS GLOBAL
 ================================================== */
 
+
+let flashSupportOwner=null, flashSupportReturn="accountMenuScreen", flashSupportPending=null,
+    flashSupportHistoryRequest=null, flashSupportSubmitTimer=null, flashSupportHistoryTimer=null, flashSupportRetry=null;
+const flashSupportEl=id=>document.getElementById(id);
+const flashSupportCategories={account:"Kont ak koneksyon",technical:"Pwoblèm teknik",match:"Match, klasman ak konpetisyon",payment:"Wallet ak peman",report:"Rapòte yon jwè",other:"Lòt demann"};
+function flashSupportNotice(message,good=false){
+    const node=flashSupportEl("flashSupportNotice");
+    node.textContent=message;
+    node.style.color=good?"#86efac":"#fca5a5";
+}
+function flashSupportBusy(b){
+    const button=flashSupportEl("flashSupportSend");
+    button.disabled=b;
+    button.textContent=b?"Ap voye...":"Voye demann lan";
+}
+function resetFlashSupport(){
+    clearTimeout(flashSupportSubmitTimer);clearTimeout(flashSupportHistoryTimer);
+    flashSupportPending=null;flashSupportHistoryRequest=null;flashSupportRetry=null;flashSupportOwner=null;
+    flashSupportEl("flashSupportForm").reset();
+    flashSupportEl("flashSupportEmail").textContent="";
+    flashSupportEl("flashSupportHistory").textContent="";
+    flashSupportNotice("");flashSupportBusy(false);
+    flashSupportEl("flashSupportRefresh").disabled=false;
+}
+function openFlashSupport(returnScreen="accountMenuScreen",category=""){
+    if(!accountConnected||!accountToken||!currentPlayerId){openAuth("login");return;}
+    if(String(currentPlayerId)!==flashSupportOwner){resetFlashSupport();flashSupportOwner=String(currentPlayerId);}
+    flashSupportReturn=returnScreen==="tournamentScreen"?"tournamentScreen":"accountMenuScreen";
+    if(category && Object.hasOwn(flashSupportCategories,category))flashSupportEl("flashSupportCategory").value=category;
+    flashSupportEl("flashSupportEmail").textContent=currentEmail||"Imèl kont ou";
+    showScreen("flashSupportScreen");
+    flashSupportLoadHistory();
+}
+function flashSupportSendSocket(payload,stillCurrent,onFailure){
+    const owner=flashSupportOwner;
+    connectServer(()=>{
+        if(!stillCurrent()||owner!==flashSupportOwner)return;
+        if(!accountConnected||String(currentPlayerId)!==owner||!socket||socket.readyState!==WebSocket.OPEN){onFailure();return;}
+        try{socket.send(JSON.stringify(payload));}catch(e){onFailure();}
+    });
+}
+function flashSupportLoadHistory(){
+    if(!accountConnected||String(currentPlayerId)!==flashSupportOwner)return;
+    const id=crypto.randomUUID(), history=flashSupportEl("flashSupportHistory"), button=flashSupportEl("flashSupportRefresh");
+    clearTimeout(flashSupportHistoryTimer);flashSupportHistoryRequest=id;
+    button.disabled=true;history.textContent="Ap chaje demann ou yo...";
+    const fail=()=>{if(flashSupportHistoryRequest!==id)return;clearTimeout(flashSupportHistoryTimer);flashSupportHistoryRequest=null;button.disabled=false;history.textContent="Nou pa rive chaje demann yo. Peze Actualiser pou eseye ankò.";};
+    flashSupportHistoryTimer=setTimeout(fail,45000);
+    flashSupportSendSocket({type:"support_history",request_id:id},()=>flashSupportHistoryRequest===id,fail);
+}
+function flashSupportRenderHistory(tickets){
+    const history=flashSupportEl("flashSupportHistory");history.replaceChildren();
+    if(!tickets.length){history.textContent="Ou poko voye okenn demann.";return;}
+    for(const ticket of tickets){
+        const detail=document.createElement("details");detail.className="flash-support-ticket";
+        const head=document.createElement("summary");head.textContent=ticket.subject;
+        const meta=document.createElement("span");meta.className="flash-support-ticket-meta";
+        const status=ticket.status==="sent"?"Voye bay sipò":ticket.status==="failed"?"Voye pa konfime":"Ap trete / pa konfime";
+        const date=new Date(ticket.created_at);
+        meta.textContent=(flashSupportCategories[ticket.category]||"Lòt demann")+" · "+status+" · "+(Number.isNaN(date.getTime())?"":date.toLocaleString("fr-FR"));
+        const ref=document.createElement("span");ref.className="flash-support-ticket-meta";ref.textContent="Referans: "+ticket.id;
+        const body=document.createElement("p");body.textContent=ticket.message;
+        detail.append(head,meta,ref,body);history.append(detail);
+    }
+}
+function handleFlashSupportResult(data){
+    if(!accountConnected||String(currentPlayerId)!==flashSupportOwner)return;
+    if(data.type==="support_history_result"){
+        if(data.request_id!==flashSupportHistoryRequest)return;
+        clearTimeout(flashSupportHistoryTimer);flashSupportHistoryRequest=null;flashSupportEl("flashSupportRefresh").disabled=false;
+        if(data.success)flashSupportRenderHistory(Array.isArray(data.tickets)?data.tickets:[]);
+        else flashSupportEl("flashSupportHistory").textContent=data.message||"Nou pa rive chaje demann yo.";
+        return;
+    }
+    if(data.request_id!==flashSupportPending)return;
+    clearTimeout(flashSupportSubmitTimer);flashSupportPending=null;flashSupportBusy(false);
+    if(data.success){flashSupportEl("flashSupportForm").reset();flashSupportRetry=null;}
+    else if(data.status!=="pending")flashSupportRetry=null;
+    flashSupportNotice((data.message||"Demann lan pa konfime.")+(data.ticket_id?" Referans: "+data.ticket_id:""),!!data.success);
+    flashSupportLoadHistory();
+}
+flashSupportEl("flashSupportBack").addEventListener("click",()=>showScreen(flashSupportReturn));
+flashSupportEl("flashSupportRefresh").addEventListener("click",flashSupportLoadHistory);
+flashSupportEl("flashSupportForm").addEventListener("submit",event=>{
+    event.preventDefault();
+    if(flashSupportPending)return;
+    if(!accountConnected||!accountToken||String(currentPlayerId)!==flashSupportOwner){flashSupportNotice("Konekte sou kont ou ankò.");return;}
+    const category=flashSupportEl("flashSupportCategory").value;
+    const subject=flashSupportEl("flashSupportSubject").value.trim();
+    const message=flashSupportEl("flashSupportMessage").value.trim();
+    if(!Object.hasOwn(flashSupportCategories,category)||subject.length<5||subject.length>100||message.length<15||message.length>2000){flashSupportNotice("Chwazi kategori, antre 5–100 karaktè pou sijè ak 15–2000 pou mesaj.");return;}
+    const same=flashSupportRetry&&flashSupportRetry.category===category&&flashSupportRetry.subject===subject&&flashSupportRetry.message===message;
+    const id=same?flashSupportRetry.request_id:crypto.randomUUID();
+    const payload={type:"support_submit",request_id:id,category,subject,message};flashSupportRetry=payload;flashSupportPending=id;
+    flashSupportBusy(true);flashSupportNotice("Demann lan ap voye...",true);
+    const fail=()=>{if(flashSupportPending!==id)return;clearTimeout(flashSupportSubmitTimer);flashSupportPending=null;flashSupportBusy(false);flashSupportNotice("Voye demann lan pa konfime. Verifye istorik ou epi eseye ankò si sa nesesè.");flashSupportLoadHistory();};
+    flashSupportSubmitTimer=setTimeout(fail,60000);
+    flashSupportSendSocket(payload,()=>flashSupportPending===id,fail);
+});
+
 function stopAllTimers() {
 
     stopLocalTimer();
@@ -9157,6 +9330,7 @@ const MRJ_FEATURES={
  chat:{icon:"💬",title:"Chat ant jwè yo",description:"Pale ak lòt jwè nan chanm chat tounwa yo."}
 };
 function openTournamentFeature(key){
+ if(key==="support"){openFlashSupport("tournamentScreen","match");return;}
  const f=MRJ_FEATURES[key];if(!f)return;
  const icon=document.getElementById("mrjFeatureIcon"),title=document.getElementById("mrjFeatureTitle"),desc=document.getElementById("mrjFeatureDescription"),content=document.getElementById("mrjFeatureContent");
  if(icon)icon.textContent=f.icon;if(title)title.textContent=f.title;if(desc)desc.textContent=f.description;
@@ -9179,8 +9353,8 @@ function openTournamentFeature(key){
    html=done.length?done.map(m=>'<div class="mrj-feature-row"><div><b>'+esc(m.tournament_title)+'</b><div class="mrj-feature-muted">'+esc(m.player1_name||"Jwè 1")+' vs '+esc(m.player2_name||"Jwè 2")+'</div></div><strong>'+(m.winner_id?'Gayan: '+esc(findTournamentPlayerName(mine,String(m.winner_id))):'Fini')+'</strong></div>').join(""):'<div class="mrj-feature-empty">Pa gen match fini nan istorik ou pou kounye a.</div>';
  }else if(key==="chat"){
    html='<div class="mrj-feature-empty">Chat la disponib andedan detay chak tounwa. Chwazi youn nan tounwa ou yo pou ouvri chat la.<br><br><button class="mrj-feature-cta" data-t-my-open="1">Louvri tounwa mwen yo</button></div>';
- }else if(key==="support"||key==="anticheat"){
-   html='<div class="mrj-feature-empty">'+(key==="support"?'Pou kounye a, ou ka kontakte òganizatè tounwa a atravè detay tounwa a. Fòm sipò dirèk la poko konekte ak sèvè a.':'Nou ankouraje fair-play: pa itilize èd ekstèn, pa manipile koneksyon, epi respekte desizyon jwèt la. Rapò otomatik anti-triche poko konekte ak sèvè a.')+'</div>';
+ }else if(key==="anticheat"){
+   html='<div class="mrj-feature-empty">Nou ankouraje fair-play: pa itilize èd ekstèn, pa manipile koneksyon, epi respekte desizyon jwèt la.<br><br><button type="button" class="mrj-feature-cta" onclick="openFlashSupport(\'tournamentScreen\',\'report\')">Rapòte yon jwè</button></div>';
  }
  content.innerHTML=html;
  content.querySelectorAll("[data-t-open-state]").forEach(b=>b.addEventListener("click",()=>{activeTournamentId=b.dataset.tOpenState;loadTournamentState(activeTournamentId);setTournamentStage(6);}));
