@@ -2591,7 +2591,6 @@ td, th { overflow-wrap: anywhere; }
             <div class="brand-mini" aria-label="Flash Gomoku"><span class="brand-crown">♛</span><span>Flash <b>Gomoku</b></span></div>
             <nav class="landing-nav">
                 <button type="button" class="nav-link active" id="landingHomeBtn">⌂ <span data-i18n="navHome">Accueil</span></button>
-                <button type="button" class="nav-link" id="landingGameBtn">🎮 <span data-i18n="navGame">Jeu</span></button>
                 <button type="button" class="nav-link" id="landingAboutBtn">ⓘ <span data-i18n="navAbout">À propos</span></button>
             </nav>
             <div class="language-wrap">
@@ -9262,7 +9261,6 @@ document.querySelectorAll('#languageMenu [data-lang]').forEach(b=>b.addEventList
 // Registration button is attached safely above.
 document.getElementById('landingAboutBtn')?.addEventListener('click',()=>showScreen('aboutScreen'));
 document.getElementById('landingAboutPill')?.addEventListener('click',()=>showScreen('aboutScreen'));
-document.getElementById('landingGameBtn')?.addEventListener('click',()=>showScreen('localScreen'));
 document.getElementById('aboutLanguageButton')?.addEventListener('click',()=>{showScreen('landingScreen');document.getElementById('languageMenu')?.classList.add('show');});
 document.getElementById('aboutBack')?.addEventListener('click',()=>showScreen('landingScreen'));
 document.getElementById('aboutJoinBtn')?.addEventListener('click',()=>openAuth('register'));
@@ -11680,7 +11678,7 @@ body{
 </script>
 
 <script id="flash-championship-home-actions">
-(()=>{const byId=id=>document.getElementById(id);byId('fcGomokuAction')?.addEventListener('click',()=>showScreen('localScreen'));byId('fcGamesAction')?.addEventListener('click',()=>{const el=byId('landingGameBtn');if(el)el.click();});byId('fcNewsJoin')?.addEventListener('click',()=>byId('landingRegisterBtn')?.click());byId('fcFooterAbout')?.addEventListener('click',()=>showScreen('aboutScreen'));})();
+(()=>{const byId=id=>document.getElementById(id);byId('fcGomokuAction')?.addEventListener('click',()=>showScreen('localScreen'));byId('fcGamesAction')?.addEventListener('click',()=>showScreen('localScreen'));byId('fcNewsJoin')?.addEventListener('click',()=>byId('landingRegisterBtn')?.click());byId('fcFooterAbout')?.addEventListener('click',()=>showScreen('aboutScreen'));})();
 </script>
 <script id="flash-gomoku-reference-home-actions">
 (()=>{const el=id=>document.getElementById(id);const click=id=>el(id)?.click();const run=(fn)=>{try{if(typeof fn==="function")fn();}catch(e){console.warn("Flash home action:",e);}};
