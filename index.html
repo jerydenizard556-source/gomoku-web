@@ -4822,6 +4822,38 @@ function createBoard(container, clickFunction, boardSize=BOARD_SIZE) {
    PION
 ================================================== */
 
+let stoneAudioContext;
+function unlockStoneAudio() {
+    try {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) return;
+        if (!stoneAudioContext) stoneAudioContext = new Audio();
+        if (stoneAudioContext.state === "suspended") stoneAudioContext.resume().catch(() => {});
+    } catch (_) {}
+}
+document.addEventListener("pointerdown", unlockStoneAudio, {passive:true});
+document.addEventListener("keydown", unlockStoneAudio);
+function playStoneBip() {
+    try {
+        if (!stoneAudioContext || stoneAudioContext.state !== "running") return;
+        const t = stoneAudioContext.currentTime;
+        const oscillator = stoneAudioContext.createOscillator();
+        const gain = stoneAudioContext.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(740, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.exponentialRampToValueAtTime(0.12, t + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.085);
+        oscillator.connect(gain);
+        gain.connect(stoneAudioContext.destination);
+        oscillator.start(t);
+        oscillator.stop(t + 0.09);
+    } catch (_) {}
+}
+let stoneSoundRoom = null;
+let stoneSoundRound = null;
+let stoneSoundBoard = null;
+
 function drawStone(cell, color, isLastMove) {
 
     if (!cell) {
@@ -5166,6 +5198,7 @@ function localClick(row, col, cell) {
 
     localBoard[key] =
         localTurn;
+    playStoneBip();
 
     drawStone(
         cell,
@@ -5466,6 +5499,7 @@ function robotClick(row, col, cell) {
 
     robotBoard[key] =
         "black";
+    playStoneBip();
 
     drawStone(
         cell,
@@ -5535,6 +5569,7 @@ function robotMove() {
 
     robotBoard[key] =
         "red";
+    playStoneBip();
 
     const boardElement =
         document.querySelector(
@@ -7947,6 +7982,18 @@ function connectServer(callback) {
                         BOARD_SIZE=incomingSize;createBoard(document.getElementById('onlineBoard'),onlineClick);
                     }
                     onlineBoardState=convertServerBoard(data.board);
+                    const soundRoom = String(data.room || onlineRoom || "");
+                    const soundRound = Number(data.game_number || 1);
+                    const soundKeys = Object.keys(onlineBoardState);
+                    if (stoneSoundBoard && stoneSoundRoom === soundRoom && stoneSoundRound === soundRound &&
+                        soundKeys.length === Object.keys(stoneSoundBoard).length + 1 &&
+                        soundKeys.some(key => !stoneSoundBoard[key]) &&
+                        Object.keys(stoneSoundBoard).every(key => stoneSoundBoard[key] === onlineBoardState[key])) {
+                        playStoneBip();
+                    }
+                    stoneSoundRoom = soundRoom;
+                    stoneSoundRound = soundRound;
+                    stoneSoundBoard = {...onlineBoardState};
 
                     renderRoomReactions(data.reactions||[]);
                     onlinePlayersState =
