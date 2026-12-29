@@ -3539,33 +3539,17 @@ td, th { overflow-wrap: anywhere; }
 
 <!-- KLASMAN JWÈ YO -->
 <section id="rankingScreen" class="screen">
-  <div class="ranking-screen">
-    <div class="ranking-head">
-      <div><h1>🏆 Klasman Flash</h1><p>Mezi pwogrè, viktwa ak pèfòmans tout jwè yo.</p></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="ranking-refresh" id="rankingRefresh">↻ Rafrechi</button><button type="button" class="ranking-back" id="rankingBack">← Retounen</button></div>
+  <div class="fla-variant fla-arena" id="flashArenaProRanking">
+    <div class="fla-product">
+      <nav class="fla-nav"><button type="button" class="fla-back" id="rankingBack"><span aria-hidden="true">‹</span> <span>Retounen</span></button><div class="fla-brand"><span class="fla-bolt" aria-hidden="true">ϟ</span> FLASH<span>GAMES</span></div><button class="fla-reload" type="button" id="rankingRefresh" aria-label="Rafrechi klasman an">↻</button></nav>
+      <header class="fla-heading"><div><p>GOMOKU · MOPYON 3×3</p><h1>Klasman <span>Flash</span></h1></div><div class="fla-elo"><b>ELO</b><small>RATING</small></div></header>
+      <div class="fla-filter" role="group" aria-label="Peryòd klasman"><button type="button" class="active" data-ranking-period="all" aria-pressed="true">Tout tan</button><button type="button" data-ranking-period="month" aria-pressed="false">Mwa aktyèl</button><button type="button" data-ranking-period="week" aria-pressed="false">7 dènye jou</button></div>
+      <div class="fla-insights" id="rankingSummary"><div class="fla-stat my"><small>Pozisyon ou</small><strong id="rankingStatYou">—</strong></div><div class="fla-stat"><small>Jwè klase</small><strong id="rankingStatPlayers">—</strong></div><div class="fla-stat"><small>Match jwe</small><strong id="rankingStatMatches">—</strong></div><div class="fla-stat"><small>Viktwa total</small><strong id="rankingStatWins">—</strong></div></div>
+      <section class="fla-feature" aria-labelledby="rankingPodiumTitle"><div class="fla-section-head"><h2 id="rankingPodiumTitle">Pi bon jwè yo</h2><span>TOP 3</span></div><div class="fla-champion-layout" id="rankingPodium" aria-live="polite"><div class="fla-empty">Ap chaje klasman an...</div></div></section>
+      <section class="fla-board" aria-labelledby="rankingListTitle"><div class="fla-board-head"><div><h2 id="rankingListTitle">Klasman jwè yo</h2><p id="rankingMeta" role="status">Ap chaje done yo...</p></div><label class="fla-search"><span class="fla-search-icon" aria-hidden="true"></span><input id="rankingSearch" type="search" placeholder="Chèche yon jwè…" autocomplete="off" aria-label="Chèche yon jwè"></label></div><div id="rankingTable"><div class="fla-empty">Ap chaje klasman an...</div></div></section>
+      <details class="fla-guide" id="flashRankGuide"><summary>Gade tout grad Flash yo</summary><h3>7 grad pèfòmans · Rating Elo</h3><div id="flashRankGradeGuide" class="flash-guide-grid"></div><p>Grad yo ka monte oswa desann selon pwen ELO ou.</p></details>
+      <p class="fla-note">Pwen ELO monte oswa bese selon rezilta ak fòs advèsè a. Klasman jeneral la pa reset; klasman chak mwa ak semèn apa. ~ : rating pwovizwa (mwens pase 20 match ofisyèl).</p>
     </div>
-    <div class="ranking-hero">
-      <div class="ranking-hero-kicker">🏅 PI BON JWÈ YO</div>
-      <div id="rankingPodium" class="ranking-podium"><div class="ranking-empty" style="grid-column:1/-1">Ap chaje klasman an...</div></div>
-    </div>
-    <div class="ranking-summary" id="rankingSummary">
-      <div class="ranking-stat"><span class="ranking-stat-icon">👥</span><span class="ranking-stat-label">Jwè klase</span><strong id="rankingStatPlayers">—</strong></div>
-      <div class="ranking-stat"><span class="ranking-stat-icon">⚔️</span><span class="ranking-stat-label">Match jwe</span><strong id="rankingStatMatches">—</strong></div>
-      <div class="ranking-stat"><span class="ranking-stat-icon">🏆</span><span class="ranking-stat-label">Viktwa total</span><strong id="rankingStatWins">—</strong></div>
-      <div class="ranking-stat ranking-stat-you"><span class="ranking-stat-icon">📈</span><span class="ranking-stat-label">Pozisyon ou</span><strong id="rankingStatYou">—</strong></div>
-    </div>
-    <div class="ranking-tools">
-      <div class="ranking-tabs" role="group" aria-label="Peryòd klasman">
-        <button type="button" class="ranking-tab active" data-ranking-period="all">Tout tan</button>
-        <button type="button" class="ranking-tab" data-ranking-period="month">Mwa aktyèl</button>
-        <button type="button" class="ranking-tab" data-ranking-period="week">7 dènye jou</button>
-      </div>
-      <div id="rankingMeta" class="ranking-meta">Ap chaje done yo...</div>
-      <label class="ranking-search"><span>⌕</span><input id="rankingSearch" type="search" placeholder="Chèche yon jwè..." autocomplete="off" aria-label="Chèche yon jwè"></label>
-    </div>
-    <div id="rankingTable" class="ranking-table-wrap"><div class="ranking-empty">Ap chaje klasman an...</div></div>
-    <p class="ranking-note">Rating Elo: pwen monte oswa bese selon rezilta ak fòs advèsè a. Klasman jeneral la pa reset; klasman chak mwa ak semèn apa. ~ : rating pwovizwa (mwens pase 20 match ofisyèl).</p>
-    <details class="flash-rank-guide" id="flashRankGuide"><summary>Gade tout grad Flash yo</summary><h3>7 grad pèfòmans · Rating Elo</h3><div class="flash-guide-grid" id="flashRankGradeGuide"></div><p>Grad yo ka monte oswa desann selon pwen ELO ou.</p></details>
   </div>
 </section>
 
@@ -11428,6 +11412,7 @@ document.getElementById("tournamentScreen")?.addEventListener("click",e=>{
 let leaderboardPeriod="all";
 let leaderboardPlayers=[];
 let flashLeaderboardSelf=null;
+let arenaRankingReady=false;
 function rankingEscape(value){
   return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
@@ -11443,24 +11428,29 @@ function openRankingScreen(){
 }
 function loadPlayerLeaderboard(period){
   leaderboardPeriod=["all","week","month"].includes(period)?period:"all";
-  document.querySelectorAll("[data-ranking-period]").forEach(button=>button.classList.toggle("active",button.dataset.rankingPeriod===leaderboardPeriod));
+  document.querySelectorAll("[data-ranking-period]").forEach(button=>{const active=button.dataset.rankingPeriod===leaderboardPeriod;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
+  arenaRankingReady=false;
+  ["rankingStatPlayers","rankingStatMatches","rankingStatWins","rankingStatYou"].forEach(id=>{const node=document.getElementById(id);if(node)node.textContent="—";});
   const meta=document.getElementById("rankingMeta"),table=document.getElementById("rankingTable"),podium=document.getElementById("rankingPodium");
   if(meta)meta.textContent="Ap mete done yo ajou...";
-  if(table)table.innerHTML='<div class="ranking-empty">⏳ Ap chaje klasman an...</div>';
-  if(podium)podium.innerHTML='<div class="ranking-empty" style="grid-column:1/-1">Ap chaje Top 3 la...</div>';
+  if(table)table.innerHTML='<div class="fla-empty">Ap chaje klasman an...</div>';
+  if(podium)podium.innerHTML='<div class="fla-empty">Ap chaje Top 3 la...</div>';
   if(!socket||socket.readyState!==WebSocket.OPEN){
     if(meta)meta.textContent="Koneksyon ak sèvè a pa disponib.";
-    if(table)table.innerHTML='<div class="ranking-empty">Rekonekte ak sèvè a epi peze Rafrechi.</div>';
+    if(table)table.innerHTML='<div class="fla-empty">Rekonekte ak sèvè a epi peze Rafrechi.</div>';
+    if(podium)podium.innerHTML='<div class="fla-empty">Koneksyon ak sèvè a pa disponib.</div>';
     return;
   }
   socket.send(JSON.stringify({type:"leaderboard",period:leaderboardPeriod}));
 }
 function renderPlayerLeaderboard(data){
+  if(["all","month","week"].includes(data.period)&&data.period!==leaderboardPeriod)return;
+  arenaRankingReady=Boolean(data.success);
   const meta=document.getElementById("rankingMeta"),table=document.getElementById("rankingTable"),podium=document.getElementById("rankingPodium");
   if(!data.success){
     if(meta)meta.textContent="Klasman pa disponib";
-    if(table)table.innerHTML='<div class="ranking-empty">'+rankingEscape(data.message||"Pa kapab chaje klasman an.")+'</div>';
-    if(podium)podium.innerHTML='<div class="ranking-empty" style="grid-column:1/-1">Eseye rafrechi paj la.</div>';
+    if(table)table.innerHTML='<div class="fla-empty">'+rankingEscape(data.message||"Pa kapab chaje klasman an.")+'</div>';
+    if(podium)podium.innerHTML='<div class="fla-empty">Eseye rafrechi paj la.</div>';
     ["rankingStatPlayers","rankingStatMatches","rankingStatWins","rankingStatYou"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent="—";});
     return;
   }
@@ -11476,24 +11466,32 @@ function renderPlayerLeaderboard(data){
   if(meta)meta.textContent=leaderboardPlayers.length+" jwè klase · "+periodLabel+" · Mizajou "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
   const top=leaderboardPlayers.slice(0,3);
   if(podium){
-    const order=top.length===3?[top[1],top[0],top[2]]:top;
-    const medals={"1":"🥇","2":"🥈","3":"🥉"};
-    podium.innerHTML=order.length?order.map(p=>{
-      const pos=leaderboardPlayers.indexOf(p)+1;
-      return '<div class="ranking-podium-card '+(pos===1?"first":"")+'"><div class="ranking-medal">'+medals[pos]+'</div><div class="ranking-avatar">'+rankingEscape(rankingInitials(p.username))+'</div><strong class="ranking-podium-name">'+rankingEscape(p.username)+'</strong>'+flashRankMarkup(p)+'<span class="ranking-podium-points">'+Number(p.points||0).toLocaleString()+'</span><small class="ranking-podium-label">Pwen · #'+pos+'</small></div>';
-    }).join(""):'<div class="ranking-empty" style="grid-column:1/-1">Pa gen jwè klase pou peryòd sa a ankò.</div>';
+    if(!top.length)podium.innerHTML='<div class="fla-empty">Pa gen jwè klase pou peryòd sa a ankò.</div>';
+    else {
+      const runner=top.slice(1).map((p,i)=>'<article class="fla-runner"><span>#'+(i+2)+'</span>'+arenaRankingPerson(p)+'<strong class="fla-run-score">'+arenaRankingNumber(p.points)+'<small>ELO</small></strong></article>').join("");
+      const leader='<article class="fla-winner"><span class="fla-place-label">Pi bon jwè <strong>#1</strong></span>'+arenaRankingPerson(top[0])+'<div class="fla-winner-score"><b>'+arenaRankingNumber(top[0].points)+'</b><small>PWEN ELO</small></div></article>';
+      podium.innerHTML=leader+(runner?'<div class="fla-runner-group'+(top.length===2?' one-runner':'')+'">'+runner+'</div>':'');
+    }
   }
   renderFilteredLeaderboard();
 }
+function arenaRankingNumber(value){
+  const number=Number(value??0);return (Number.isFinite(number)?number:0).toLocaleString();
+}
+function arenaRankingPerson(player,showCurrent=false){
+  const current=showCurrent&&String(player.player_id)===String(currentPlayerId);
+  return '<div class="fla-person"><span class="fla-avatar" aria-hidden="true">'+rankingEscape(rankingInitials(player.username))+'</span><div><strong class="fla-player-name">'+rankingEscape(player.username||"Jwè")+(current?' <span class="fla-you">OU</span>':'')+'</strong><div class="fla-grade">'+flashRankMarkup(player,{label:true})+'</div></div></div>';
+}
 function renderFilteredLeaderboard(){
   const table=document.getElementById("rankingTable");
-  if(!table)return;
+  if(!table||!arenaRankingReady)return;
   const search=(document.getElementById("rankingSearch")?.value||"").trim().toLocaleLowerCase();
   const filtered=leaderboardPlayers.map((p,i)=>({p,i})).filter(({p})=>String(p.username||"").toLocaleLowerCase().includes(search));
-  table.innerHTML=filtered.length?'<table class="ranking-table"><thead><tr><th>Rang</th><th>Jwè</th><th>Pwen</th><th>Match</th><th>Viktwa</th><th>Defèt</th><th>Nil</th><th>Viktwa %</th></tr></thead><tbody>'+filtered.map(({p,i})=>{
-    const current=String(p.player_id)===String(currentPlayerId);
-    return '<tr class="'+(current?"current-player":"")+'"><td class="ranking-position">#'+(i+1)+'</td><td><div class="ranking-player-cell"><span class="ranking-mini-avatar">'+rankingEscape(rankingInitials(p.username))+'</span><span><span class="ranking-player-name">'+rankingEscape(p.username)+(current?" · Ou":"")+'</span><small class="ranking-player-sub">'+flashRankMarkup(p,{label:true})+'</small></span></div></td><td class="ranking-points-cell">'+Number(p.points||0).toLocaleString()+'</td><td>'+Number(p.matches_played||0)+'</td><td>'+Number(p.wins||0)+'</td><td>'+Number(p.losses||0)+'</td><td>'+Number(p.draws||0)+'</td><td>'+Number(p.win_rate||0).toFixed(1)+'%</td></tr>';
-  }).join("")+'</tbody></table>':'<div class="ranking-empty">'+(search?"Pa jwenn jwè sa a.":"Pa gen rezilta pou peryòd sa a ankò. Jwe kèk match pou antre nan klasman an.")+'</div>';
+  const stat=(label,value,cls="")=>'<td class="'+cls+'"><span class="fla-mobile-label">'+label+'</span>'+arenaRankingNumber(value)+'</td>';
+  table.innerHTML=filtered.length?'<table class="fla-table" aria-label="Klasman jwè yo"><thead><tr><th scope="col">Rang</th><th scope="col">Jwè</th><th scope="col">Pwen ELO</th><th scope="col">Match</th><th scope="col">Viktwa</th><th scope="col">Defèt</th><th scope="col">Nil</th><th scope="col">Viktwa %</th></tr></thead><tbody>'+filtered.map(({p,i})=>{
+    const current=String(p.player_id)===String(currentPlayerId),rate=Number(p.win_rate||0),safeRate=Number.isFinite(rate)?rate:0,track=Math.max(0,Math.min(100,safeRate));
+    return '<tr class="'+(current?"is-you":"")+'"><td class="fla-row-rank '+(i<3?"top":"")+'">#'+(i+1)+'</td><td>'+arenaRankingPerson(p,true)+'</td>'+stat("ELO",p.points,"fla-row-points")+stat("Match",p.matches_played)+stat("Viktwa",p.wins,"fla-wins")+stat("Defèt",p.losses,"fla-losses")+stat("Nil",p.draws)+'<td class="fla-rate"><span class="fla-mobile-label">Viktwa %</span>'+safeRate.toFixed(1)+'%<span class="fla-rate-track" aria-hidden="true"><i style="width:'+track+'%"></i></span></td></tr>';
+  }).join("")+'</tbody></table>':'<div class="fla-empty">'+(search?"Pa jwenn jwè sa a.":"Pa gen rezilta pou peryòd sa a ankò. Jwe kèk match pou antre nan klasman an.")+'</div>';
 }
 document.getElementById("rankingBack")?.addEventListener("click",showAccountMenu);
 document.getElementById("rankingRefresh")?.addEventListener("click",()=>loadPlayerLeaderboard(leaderboardPeriod));
@@ -12785,6 +12783,56 @@ el("fcFooterAbout2")?.addEventListener("click",()=>{if(typeof showScreen==="func
 .flash-guide-item svg{width:38px;height:38px}
 .flash-guide-item b{font-size:10px}
 .flash-guide-item small,.flash-rank-guide p{font-size:11px;color:#b3bed2}
+</style>
+<style id="flash-arena-pro-ranking">
+#rankingScreen .fla-variant{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;text-align:left;font-size:14px;line-height:1.45}
+#rankingScreen .fla-variant[hidden]{display:none!important}#rankingScreen .fla-variant *{box-sizing:border-box}#rankingScreen .fla-product{color:var(--fla-text);background:var(--fla-bg);border:1px solid var(--fla-border);border-radius:16px;overflow:hidden;padding:clamp(14px,2.7vw,28px);max-width:100%;min-width:0}
+#rankingScreen .fla-arena{--fla-bg:#090f17;--fla-panel:#101c28;--fla-panel2:#131f2c;--fla-text:#f2f7fa;--fla-muted:#a1b0bf;--fla-border:#263846;--fla-accent:#4fe2cb;--fla-accent-text:#7df2df;--fla-good:#76dfab;--fla-bad:#f99b9b;--fla-gold:#f5d486;--fla-ink:#09181a;color-scheme:dark}
+
+#rankingScreen .fla-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--fla-border);padding-bottom:16px}
+#rankingScreen .fla-back{display:inline-flex;align-items:center;gap:8px;color:var(--fla-muted);font-weight:650;font-size:12px;white-space:nowrap}#rankingScreen .fla-back:first-letter{font-size:23px}#rankingScreen .fla-brand{display:flex;gap:5px;align-items:center;font-weight:900;letter-spacing:1.4px;white-space:nowrap;font-size:17px}#rankingScreen .fla-brand>span:last-child{color:var(--fla-muted);font-size:11px;letter-spacing:1px}#rankingScreen .fla-bolt{display:grid;place-items:center;background:var(--fla-accent);color:var(--fla-ink);border-radius:5px;width:28px;height:28px;font-size:24px;line-height:1;transform:skew(-7deg)}
+#rankingScreen button,#rankingScreen input{font:inherit}#rankingScreen button{color:var(--fla-text)}#rankingScreen button:focus-visible,#rankingScreen input:focus-visible,#rankingScreen summary:focus-visible{outline:2px solid var(--fla-accent);outline-offset:3px}#rankingScreen .fla-reload{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--fla-panel);border:1px solid var(--fla-border);font-size:22px;color:var(--fla-accent-text)}
+#rankingScreen .fla-heading{display:flex;align-items:end;justify-content:space-between;gap:8px;margin:22px 0 17px}#rankingScreen h1,#rankingScreen h2,#rankingScreen p{margin:0}#rankingScreen .fla-heading p{font-size:11px;color:var(--fla-muted);font-weight:750;letter-spacing:1.3px;margin-bottom:5px}#rankingScreen h1{font-size:clamp(29px,5vw,46px);font-weight:850;line-height:1;letter-spacing:-1.7px}#rankingScreen h1 span{color:var(--fla-accent-text)}#rankingScreen .fla-elo{text-align:right;display:grid;padding:6px 12px 7px;border-right:3px solid var(--fla-accent);background:var(--fla-panel);min-width:70px}#rankingScreen .fla-elo b{font-size:21px;line-height:1.05;letter-spacing:.2px}#rankingScreen .fla-elo small{color:var(--fla-muted);font-weight:750;font-size:10px}
+#rankingScreen .fla-filter{display:flex;align-items:center;gap:4px;padding:4px;background:var(--fla-panel);border:1px solid var(--fla-border);border-radius:9px;width:max-content;max-width:100%;margin-bottom:14px}#rankingScreen .fla-filter button{padding:10px 20px;font-size:12px;font-weight:750;white-space:nowrap;background:transparent;border:0;border-radius:6px;min-height:40px;color:var(--fla-muted)}#rankingScreen .fla-filter button[aria-pressed=true]{background:var(--fla-accent);color:var(--fla-ink)}
+#rankingScreen .fla-insights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0 18px;gap:8px}#rankingScreen .fla-stat{padding:11px 13px;background:var(--fla-panel);border:1px solid var(--fla-border);border-radius:9px;min-width:0}#rankingScreen .fla-stat small{font-size:11px;color:var(--fla-muted);font-weight:650;display:block;line-height:1.25}#rankingScreen .fla-stat strong{display:block;margin-top:4px;font-size:clamp(20px,3.1vw,27px);font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums}#rankingScreen .fla-stat.my{border-left:3px solid var(--fla-accent)}#rankingScreen .fla-stat.my strong{color:var(--fla-accent-text)}
+#rankingScreen .fla-section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}#rankingScreen h2{font-size:17px;font-weight:750;letter-spacing:-.25px}#rankingScreen .fla-section-head>span{font-size:10px;color:var(--fla-muted);font-weight:750;letter-spacing:1.3px}#rankingScreen .fla-champion-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-bottom:18px}#rankingScreen .fla-winner{position:relative;overflow:hidden;padding:17px 18px;min-height:196px;border:1px solid #3b746f;border-radius:12px;background:radial-gradient(ellipse at 85% 10%,#1e514e,transparent 65%),linear-gradient(145deg,#142d35,#0e1d29);display:flex;flex-direction:column;justify-content:space-between;gap:13px}#rankingScreen .fla-winner:after{content:"";position:absolute;pointer-events:none;right:-45px;top:-30px;width:200px;height:190px;transform:rotate(-20deg);background:repeating-linear-gradient(90deg,transparent 0 15px,#65dac110 16px 17px,transparent 18px 27px);mask-image:linear-gradient(#000,transparent)}#rankingScreen .fla-place-label{font-size:11px;font-weight:750;letter-spacing:1px;color:var(--fla-accent-text);display:flex;align-items:center;justify-content:space-between;gap:6px}#rankingScreen .fla-place-label strong{font-size:13px;color:var(--fla-gold);border:1px solid #a88f5c;border-radius:5px;padding:3px 7px}#rankingScreen .fla-person{display:flex;gap:10px;align-items:center;min-width:0;position:relative;z-index:1}#rankingScreen .fla-person>div:last-child{min-width:0}#rankingScreen .fla-avatar{display:grid;place-items:center;width:37px;height:37px;flex:0 0 37px;background:var(--fla-panel2);border:1px solid var(--fla-border);font-size:12px;font-weight:850;border-radius:7px;color:var(--fla-text)}#rankingScreen .fla-winner .fla-avatar{width:64px;height:64px;flex-basis:64px;border-radius:12px;color:#a1f7de;border:2px solid #73cfb5;background:linear-gradient(135deg,#25554e,#132c37);box-shadow:0 0 0 5px #67d4b812;font-size:23px;transform:skew(-3deg)}#rankingScreen .fla-player-name{display:block;font-weight:750;font-size:13px;overflow-wrap:anywhere;line-height:1.3}#rankingScreen .fla-winner .fla-player-name{font-size:clamp(20px,3.1vw,27px);font-weight:850;letter-spacing:-.6px}#rankingScreen .fla-badge{color:var(--grade);display:inline-flex;align-items:center;gap:4px;font-size:10px;letter-spacing:.15px;line-height:1.3;font-weight:800;margin-top:4px}#rankingScreen .fla-shield{display:inline-grid;place-items:center;flex:0 0 16px;width:16px;height:19px;background:color-mix(in srgb,var(--grade),var(--fla-panel) 82%);clip-path:polygon(50% 0%,94% 19%,90% 69%,50% 100%,10% 69%,6% 19%);font-size:13px;line-height:1;color:var(--grade);font-weight:950}
+#rankingScreen .fla-winner-score{position:relative;z-index:1;display:flex;align-items:baseline;gap:9px;border-top:1px solid #39625f;padding-top:12px}#rankingScreen .fla-winner-score b{font-size:38px;line-height:1;color:var(--fla-accent-text);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-1px}#rankingScreen .fla-winner-score small{color:#b7cec9;font-size:11px;font-weight:750;letter-spacing:1px}#rankingScreen .fla-runner-group{display:grid;grid-template-rows:1fr 1fr;gap:8px}#rankingScreen .fla-runner{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:8px;border:1px solid var(--fla-border);border-radius:10px;background:var(--fla-panel);padding:11px 10px 11px 12px}#rankingScreen .fla-runner>span:first-child{font-weight:850;font-size:19px;color:#b7c8d8}#rankingScreen .fla-runner:last-child>span:first-child{color:#d4a18b}#rankingScreen .fla-runner .fla-avatar{width:41px;height:41px;flex-basis:41px}#rankingScreen .fla-run-score{text-align:right;font-weight:850;font-size:23px;letter-spacing:-.6px;color:var(--fla-text)}#rankingScreen .fla-runner:first-child .fla-run-score{color:#c6d5e4}#rankingScreen .fla-runner:last-child .fla-run-score{color:#e3b39c}#rankingScreen .fla-run-score small{display:block;font-size:10px;color:var(--fla-muted);font-weight:650;letter-spacing:.5px}
+#rankingScreen .fla-board{background:var(--fla-panel);border:1px solid var(--fla-border);border-radius:12px;overflow:hidden}#rankingScreen .fla-board-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 15px}#rankingScreen .fla-board-head p{font-size:11px;color:var(--fla-muted);margin-top:3px}#rankingScreen .fla-search{display:flex;align-items:center;gap:8px;max-width:220px;min-width:0;width:100%;border:1px solid var(--fla-border);border-radius:8px;padding:9px 11px;background:var(--fla-bg);color:var(--fla-muted)}#rankingScreen .fla-search i{width:15px;height:15px;flex:none}#rankingScreen .fla-search input{background:transparent;border:0;min-width:0;width:100%;padding:0;color:var(--fla-text);font-size:13px;outline:none}#rankingScreen .fla-search input::placeholder{color:var(--fla-muted)}
+#rankingScreen table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;font-variant-numeric:tabular-nums}#rankingScreen th{font-size:10px;font-weight:750;color:var(--fla-muted);text-transform:uppercase;letter-spacing:.3px;background:var(--fla-panel2);padding:10px 5px;border-block:1px solid var(--fla-border)}#rankingScreen th:nth-child(1){width:8%}#rankingScreen th:nth-child(2){width:31%;text-align:left}#rankingScreen th:nth-child(3){width:13%}#rankingScreen th:nth-child(8){width:15%}#rankingScreen td{font-size:13px;border-bottom:1px solid var(--fla-border);padding:10px 5px}#rankingScreen td:nth-child(2){text-align:left}#rankingScreen tr:last-child td{border-bottom:0}#rankingScreen .fla-row-rank{font-weight:850;color:var(--fla-muted);font-size:14px}#rankingScreen .fla-row-rank.top{color:var(--fla-accent-text)}#rankingScreen tr.mine{background:color-mix(in srgb,var(--fla-accent),var(--fla-panel) 94%)}#rankingScreen tr.mine td:first-child{box-shadow:inset 3px 0 var(--fla-accent)}#rankingScreen .fla-you{font-size:9px;font-weight:850;color:var(--fla-accent-text);border:1px solid var(--fla-border);border-radius:4px;padding:1px 4px;margin-left:4px}#rankingScreen .fla-points{font-size:17px;font-weight:850;color:var(--fla-text)}#rankingScreen .fla-win{color:var(--fla-good);font-weight:700}#rankingScreen .fla-loss{color:var(--fla-bad);font-weight:700}#rankingScreen .fla-rate{font-size:12px;font-weight:700}#rankingScreen .fla-rate-track{display:block;width:min(60px,100%);height:4px;margin:5px auto 0;background:var(--fla-border);border-radius:3px;overflow:hidden}#rankingScreen .fla-rate-track i{display:block;height:100%;background:var(--fla-accent);border-radius:3px}#rankingScreen .fla-mobile-label{display:none}#rankingScreen .fla-empty{text-align:center;padding:30px 8px;color:var(--fla-muted)}
+#rankingScreen .fla-guide{background:var(--fla-panel);border:1px solid var(--fla-border);border-radius:9px;margin-top:14px;padding:11px 14px;color:var(--fla-text);font-size:13px;font-weight:650}#rankingScreen .fla-guide summary{color:var(--fla-accent-text)}#rankingScreen [data-guide]{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:12px}#rankingScreen [data-guide]>div{background:var(--fla-bg);padding:8px 5px;border-radius:5px;display:grid;justify-items:center;text-align:center}#rankingScreen [data-guide] small{font-size:11px;color:var(--fla-muted);font-weight:500}
+#rankingScreen .fla-hero-numbers strong{font-size:33px;line-height:1;color:#e9cc91;font-weight:850;letter-spacing:-.8px;font-variant-numeric:tabular-nums}#rankingScreen .fla-hero-numbers small{color:#c6d0d0;font-size:11px;font-weight:700}
+@media(max-width:760px){#rankingScreen .fla-champion-layout{grid-template-columns:1.05fr 1fr}#rankingScreen .fla-runner{grid-template-columns:22px minmax(0,1fr) auto;gap:5px;padding:8px}#rankingScreen .fla-runner .fla-avatar{display:none}#rankingScreen .fla-run-score{font-size:20px}#rankingScreen .fla-winner{padding:14px}#rankingScreen .fla-winner .fla-avatar{width:49px;height:49px;flex-basis:49px;font-size:17px}#rankingScreen table,#rankingScreen tbody{display:block}#rankingScreen thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}#rankingScreen tbody{padding:0 8px 8px}#rankingScreen tr{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));padding:8px 9px;margin-bottom:7px;border:1px solid var(--fla-border);border-radius:9px;align-items:center;background:var(--fla-panel);gap:0}#rankingScreen tr:last-child{margin-bottom:0}#rankingScreen tr.mine{border-color:var(--fla-accent)}#rankingScreen tr.mine td:first-child{box-shadow:none}#rankingScreen td{display:block;border:0;padding:4px 2px;min-width:0}#rankingScreen td:nth-child(1){grid-column:span 1}#rankingScreen td:nth-child(2){grid-column:span 6}#rankingScreen td:nth-child(3){grid-column:span 3;text-align:right;padding-right:4px;font-size:20px}#rankingScreen td:nth-child(n+4){grid-column:span 2;border-top:1px solid var(--fla-border);margin-top:5px;padding-top:7px;font-size:12px}#rankingScreen .fla-mobile-label{display:block;color:var(--fla-muted);font-size:10px;font-weight:650;line-height:1.3;margin-bottom:2px}#rankingScreen .fla-rate-track{display:none}}
+@media(max-width:520px){#rankingScreen .fla-product{padding:12px;border-radius:11px}#rankingScreen .fla-nav{padding-bottom:12px;gap:6px}#rankingScreen .fla-brand{font-size:14px;letter-spacing:.7px}#rankingScreen .fla-brand>span:last-child{font-size:10px;letter-spacing:.5px}#rankingScreen .fla-bolt{width:23px;height:23px;font-size:19px}#rankingScreen .fla-heading{margin:18px 0 15px}#rankingScreen .fla-heading p{font-size:10px;letter-spacing:.5px}#rankingScreen .fla-filter{width:100%}#rankingScreen .fla-filter button{flex:1;padding:8px 5px;font-size:11px}#rankingScreen .fla-insights{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#rankingScreen .fla-stat{padding:10px}#rankingScreen .fla-champion-layout{grid-template-columns:1fr;gap:7px}#rankingScreen .fla-winner{min-height:0;display:grid;grid-template-columns:1fr auto;gap:12px}#rankingScreen .fla-place-label{grid-column:1/-1}#rankingScreen .fla-winner .fla-player-name{font-size:19px}#rankingScreen .fla-winner-score{display:grid;text-align:right;border-top:0;border-left:1px solid #39625f;padding:0 0 0 11px;align-content:center;gap:3px}#rankingScreen .fla-winner-score b{font-size:29px}#rankingScreen .fla-winner-score small{font-size:10px;letter-spacing:0}#rankingScreen .fla-runner-group{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr;gap:7px}#rankingScreen .fla-runner{grid-template-columns:1fr auto;gap:7px;padding:9px}#rankingScreen .fla-runner>span:first-child{grid-column:1/-1;font-size:13px}#rankingScreen .fla-runner .fla-player-name{font-size:12px}#rankingScreen .fla-runner .fla-badge{font-size:9px}#rankingScreen .fla-run-score{font-size:18px}#rankingScreen .fla-run-score small{font-size:9px}#rankingScreen .fla-board-head{flex-direction:column;align-items:stretch;padding:13px 11px}#rankingScreen .fla-search{max-width:100%}#rankingScreen .fla-search input{font-size:16px}#rankingScreen .fla-person{gap:6px}#rankingScreen .fla-avatar{width:29px;height:29px;flex-basis:29px;font-size:11px}#rankingScreen .fla-player-name{font-size:12px}#rankingScreen .fla-table td:nth-child(n+4){font-size:11px}}
+
+/* Arena Pro production integration: real rank insignia, native navigation, responsive empty states. */
+#rankingScreen .fla-variant{width:min(1240px,calc(100% - 28px));max-width:1240px;margin:22px auto 30px}
+#rankingScreen .fla-variant button{cursor:pointer}
+#rankingScreen button.fla-back{border:0;background:transparent;padding:6px 0;min-height:40px;color:var(--fla-muted);font-size:12px;min-width:0;box-shadow:none;text-transform:none}
+#rankingScreen button.fla-back span:first-child{font-size:23px;line-height:1}
+#rankingScreen .fla-product .fla-brand>span:last-child{color:var(--fla-muted)}
+#rankingScreen .fla-search-icon{width:13px;height:13px;border:1.6px solid var(--fla-muted);border-radius:50%;position:relative;flex:none;margin-right:3px}
+#rankingScreen .fla-search-icon:after{content:"";position:absolute;right:-5px;bottom:-3px;width:6px;height:1.6px;background:var(--fla-muted);transform:rotate(45deg)}
+#rankingScreen .fla-grade .flash-rank-insignia{display:inline-flex;flex-wrap:wrap;gap:4px;white-space:normal;line-height:1.2}
+#rankingScreen .fla-grade .flash-rank-shield{width:17px;height:20px;flex:none}
+#rankingScreen .fla-grade .flash-grade-name{font-size:10px;letter-spacing:.15px;overflow-wrap:anywhere}
+#rankingScreen .fla-grade .flash-provisional{font-size:12px}
+#rankingScreen .fla-champion-layout:has(> :only-child){grid-template-columns:minmax(0,1fr)}
+#rankingScreen .fla-runner-group.one-runner{grid-template-rows:1fr}
+#rankingScreen .fla-champion-layout>.fla-empty{grid-column:1/-1;border:1px solid var(--fla-border);border-radius:10px;background:var(--fla-panel);width:100%}
+#rankingScreen .fla-winner-score b,#rankingScreen .fla-run-score{overflow-wrap:anywhere;min-width:0}
+#rankingScreen .fla-note{font-size:11px;color:var(--fla-muted);margin:10px 2px 0;line-height:1.5}
+#rankingScreen .fla-guide h3{font-size:13px;color:var(--fla-text);margin:12px 0 6px}
+#rankingScreen .fla-guide p{color:var(--fla-muted);font-size:11px;margin:9px 0 0}
+#rankingScreen .fla-guide .flash-guide-grid{grid-template-columns:repeat(auto-fit,minmax(91px,1fr));gap:8px;margin-top:8px}
+#rankingScreen .fla-guide .flash-guide-item{background:var(--fla-bg);border:1px solid var(--fla-border);color:var(--fla-text)}
+#rankingScreen .fla-guide .flash-guide-item small{color:var(--fla-muted)}
+#rankingScreen .fla-guide summary{cursor:pointer}
+#rankingScreen .fla-table{min-width:0}
+#rankingScreen .fla-table td,#rankingScreen .fla-table th{overflow-wrap:anywhere}
+#rankingScreen .fla-table .fla-player-name{color:var(--fla-text)}
+@media(max-width:760px){#rankingScreen .fla-variant{width:calc(100% - 16px);margin:8px auto 18px}}
+@media(max-width:520px){#rankingScreen .fla-variant{width:calc(100% - 10px)}#rankingScreen .fla-runner-group.one-runner{grid-template-columns:minmax(0,1fr)}#rankingScreen .fla-runner .fla-grade .flash-grade-name{font-size:9px}#rankingScreen .fla-variant .fla-reload{min-width:40px}}
+
 </style>
 </body>
 </html>
