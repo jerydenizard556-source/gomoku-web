@@ -2699,6 +2699,15 @@ td, th { overflow-wrap: anywhere; }
 #onlineGameScreen .spectator-mopyon-mark.mark-x{color:#167bdf}
 #onlineGameScreen .spectator-mopyon-mark.mark-o{color:#e93750}
 #onlineGameScreen .spectator-mopyon-board .spectator-winning-cell{background:rgba(46,204,113,.24)!important}
+/* Live viewing: the chat must not auto-place in an empty grid row above the board. */
+#onlineGameScreen.spectator-match-view #onlineBoard{grid-column:1/-1!important;grid-row:9!important}
+#onlineGameScreen.spectator-match-view #onlineResult{grid-column:1/-1!important;grid-row:10!important}
+#onlineGameScreen.spectator-match-view #tournamentMatchComms{grid-column:1/-1!important;grid-row:11!important}
+#onlineGameScreen.spectator-match-view>.game-actions{grid-column:1/-1!important;grid-row:12!important}
+#onlineGameScreen.spectator-match-view #gameOnlineError{grid-column:1/-1!important;grid-row:13!important}
+#onlineGameScreen.spectator-match-view #onlineGameBack{grid-column:1/-1!important;grid-row:14!important}
+#onlineGameScreen.spectator-match-view #mrjChatBanner{display:none!important}
+
 
 /* The numbered player slots, not connection/track arrival order, determine layout. */
 #onlineMatchCameraPanel[data-local-player="1"]:not(.spectator-camera-layout) #onlineTournamentLocalCamera,
@@ -4296,6 +4305,11 @@ function showScreen(id) {
         document.getElementById(id);
 
     if (target) {
+        if(id==="onlineGameScreen"){
+            const watching=onlineConnectionMode==="spectator";
+            target.classList.toggle("spectator-match-view",watching);
+            if(watching)dismissMrjChatBanner();
+        }
         target.classList.add("active");
     }
 
@@ -8846,7 +8860,7 @@ function leaveCurrentOnlineMatch() {
         closeTournamentVoice();closeTournamentCamera();
     }
     document.getElementById('onlineBoard')?.classList.remove('spectator-mopyon-board');
-    document.getElementById('onlineGameScreen')?.classList.remove('spectator-mopyon-view');
+    document.getElementById('onlineGameScreen')?.classList.remove('spectator-mopyon-view','spectator-match-view');
     activeTournamentMatchRoom=null;
     tournamentVoiceApproved=false;
     showTournamentMatchComms(false);
@@ -8870,6 +8884,7 @@ function leaveCurrentOnlineMatch() {
 function closeOnlineConnection() {
 
     clearSpectatorWatchRequest();stopSpectatorRefresh();spectatorRejoinPending=false;
+    document.getElementById('onlineGameScreen')?.classList.remove('spectator-match-view');
     closeTournamentVoice();
     closeTournamentCamera();
     activeTournamentMatchRoom=null;
