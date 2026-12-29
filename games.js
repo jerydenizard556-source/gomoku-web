@@ -99,7 +99,7 @@
   }
   function renderPeople(list){
    const root=$('ticPeople');if(!root)return;
-   root.innerHTML=list.length?list.map(p=>'<div class="mrjg-status" style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin:6px 0"><strong>🟢 '+esc(p.username||'Jwè')+'</strong><button type="button" data-invite="'+Number(p.player_id)+'" '+(p.in_game?'disabled':'')+'>Envite</button></div>').join(''):'<p class="mrjg-muted">Pa gen lòt jwè konekte kounye a.</p>';
+   root.innerHTML=list.length?list.map(p=>'<div class="mrjg-status" style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin:6px 0"><strong>'+ (p.in_game?'🔴 ':'🟢 ') +esc(p.username||'Jwè')+(p.in_game?' · Ap jwe':'')+'</strong><button type="button" data-invite="'+Number(p.player_id)+'">Envite</button></div>').join(''):'<p class="mrjg-muted">Pa gen lòt jwè konekte kounye a.</p>';
    root.querySelectorAll('[data-invite]').forEach(b=>b.onclick=()=>send({type:'invite_player',target_player_id:Number(b.dataset.invite),duration_minutes:matchDuration,board_size:3,series_limit:2,game_type:'mopyon'}));
   }
   function loadLive(){say('N ap chèche match k ap dewoule…');bridge.connect(()=>send({type:'mopyon_live_matches'}));}

@@ -3014,9 +3014,19 @@ td, th { overflow-wrap: anywhere; }
 #arenaViewersDialog #arenaViewersEmpty{color:#adbdd4;text-align:center;font-size:12px;padding:18px 3px;margin:0}
 #arenaViewersDialog [hidden]{display:none!important}
 </style>
+<style id="flash-invite-busy-style">
+#flashInviteBusyNotice[hidden]{display:none!important}
+#flashInviteBusyNotice{position:fixed;z-index:100005;top:max(14px,env(safe-area-inset-top));right:14px;width:min(380px,calc(100vw - 28px));box-sizing:border-box;display:flex;align-items:flex-start;gap:11px;padding:14px;background:#142238;border:1px solid #e0b76c;border-left:4px solid #f0bc60;border-radius:12px;box-shadow:0 12px 34px #0009;color:#f4f6fb;text-align:left}
+#flashInviteBusyNotice .flash-invite-warning-icon{flex:0 0 30px;display:grid;place-items:center;height:30px;border-radius:8px;background:#443725;color:#ffda91;font-size:17px;font-weight:900}
+#flashInviteBusyNotice .flash-invite-warning-copy{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px;line-height:1.45}
+#flashInviteBusyNotice strong{display:block;color:#ffda91;font-size:14px;margin-bottom:4px}
+#flashInviteBusyNotice button{flex:none;min-width:32px;width:32px;height:32px;display:grid;place-items:center;padding:0;background:#26354c;color:#e7edf9;border:1px solid #4c5b72;border-radius:7px;font-size:20px;cursor:pointer}
+</style>
 </head>
 
 <body>
+
+<div id="flashInviteBusyNotice" hidden role="status" aria-live="polite" aria-atomic="true"><span class="flash-invite-warning-icon" aria-hidden="true">!</span><div class="flash-invite-warning-copy"><strong>Demann match pa voye</strong><span id="flashInviteBusyMessage"></span></div><button id="flashInviteBusyClose" type="button" aria-label="Fèmen notifikasyon">×</button></div>
 
     <div id="gameInviteBox" class="game-invite-box">
         <div id="gameInviteMessage" class="game-invite-message"></div>
@@ -4462,7 +4472,7 @@ td, th { overflow-wrap: anywhere; }
 
 </div>
 
-<script src="/games.js"></script>
+<script src="/games.js?v=invite-busy-1"></script>
 <script>
 
 /* ==================================================
@@ -6720,6 +6730,21 @@ function isFlashMatchDuration(value){return value===0.5||(Number.isInteger(value
 function flashMatchDurationLabel(value){return Number(value)===0.5?'30 secondes':(Number(value)||5)+' min';}
 function showGameInvite(id,from,duration,size,seriesLimit){closeFlashSearchSettings();if(document.getElementById('flashDirectInviteDialog')?.open)closeDirectInviteDialog();pendingGameInviteId=id||null;const b=document.getElementById("gameInviteBox"),m=document.getElementById("gameInviteMessage");if(b&&m){m.textContent="🎮 "+(from||"Un joueur")+" vous invite à jouer — "+flashMatchDurationLabel(duration)+" · "+(seriesLimit||10)+" matchs · tableau "+(size||15)+"×"+(size||15)+".";b.style.display="block";}}
 function hideGameInvite(){pendingGameInviteId=null;const b=document.getElementById("gameInviteBox"),m=document.getElementById("gameInviteMessage");if(b)b.style.display="none";if(m)m.textContent="";}
+let flashInviteBusyTimer=null;
+function hideFlashInviteBusyNotice(){
+    clearTimeout(flashInviteBusyTimer);
+    const notice=document.getElementById("flashInviteBusyNotice");
+    if(notice)notice.hidden=true;
+}
+function showFlashInviteBusyNotice(message){
+    const notice=document.getElementById("flashInviteBusyNotice"),copy=document.getElementById("flashInviteBusyMessage");
+    if(!notice||!copy)return;
+    clearTimeout(flashInviteBusyTimer);
+    copy.textContent=message||"Jwè sa a deja ap jwe yon match. Li pa ka resevwa demann match kounye a.";
+    notice.hidden=false;
+    flashInviteBusyTimer=setTimeout(hideFlashInviteBusyNotice,9000);
+}
+document.getElementById("flashInviteBusyClose").addEventListener("click",hideFlashInviteBusyNotice);
 let flashDirectInviteTarget=null;
 function openDirectInviteDialog(id,name){
     if(!accountConnected||!Number.isFinite(Number(id))||Number(id)<=0)return;
@@ -7384,6 +7409,10 @@ function connectServer(callback) {
                     JSON.parse(
                         event.data
                     );
+                if((data.type==='invite_result'||data.type==='mopyon_invite_result')&&data.success===false&&['player_busy','sender_busy'].includes(data.code)){
+                    showFlashInviteBusyNotice(data.message);
+                    if(data.code==='player_busy')requestOnlinePlayers();
+                }
                 if(data.type==='watching'||data.type==='mopyon_watching'){enterSpectatorWatch(data);return;}
                 if(data.type==='mopyon_match_found'||data.type==='mopyon_direct_match'){enterArenaMopyonPlayer(data);return;}
                 if(data.type==='watch_error'&&(spectatorRequestedRoom||spectatorRejoinPending||onlineConnectionMode==='spectator')){spectatorWatchFailed(data);return;}
