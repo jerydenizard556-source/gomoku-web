@@ -3340,25 +3340,85 @@ td, th { overflow-wrap: anywhere; }
 
 
 
-<!-- FLASH PARYAJ · MATCH TRACKER (simulation locale uniquement) -->
+<!-- FLASH PARYAJ · public interface; no money movement until service authorization -->
 <section id="flashParyajScreen" class="screen">
   <div class="window tracker">
-    <header class="top"><div class="top-left"><button type="button" id="flashParyajBack" class="return" aria-label="Retour à l'accueil"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6M9 12h12"/></svg></button><div class="brand"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 11-12h-8z"/></svg> Flash <strong>Gomoku</strong></div></div><div class="top-end"><span class="demo">DÉMO · 18+</span><span class="profile" id="flashParyajInitial" aria-label="Profil">J</span></div></header>
+    <header class="top">
+      <div class="top-left"><button type="button" id="flashParyajBack" class="return" aria-label="Retour à l’accueil">←</button><div class="brand">Flash <strong>Gomoku</strong></div></div>
+      <div class="top-end"><span class="demo">18+</span><span class="profile" id="flashParyajInitial" aria-label="Profil">J</span></div>
+    </header>
     <main class="main">
-      <div class="heading"><div><h1>Centre des paris</h1><p class="sub">Suis tes défis de la création au résultat.</p></div><button class="action" type="button" data-paryaj-action="create"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Créer un pari</button></div>
-      <section class="track-wallet"><div class="wallet-mini"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M15 13h3"/></svg><div><span class="muted">Portefeuille de démonstration</span><div class="amount"><span id="flashParyajCredits">1 000</span> <span class="muted">crédits fictifs</span></div></div></div><button class="action mild" data-paryaj-action="wallet" type="button">Consulter</button></section>
-      <div class="section-title"><h2>Suivi des défis</h2><span class="muted">États de démonstration</span></div>
-      <div class="track-grid">
-        <section class="lane"><div class="lane-title"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 7 3 8 14m3-17-7 3L6 20M4 16l4 4m8 0 4-4"/></svg> Disponibles</div><article class="ticket"><div class="person"><span class="avatar">N</span><div><h3 class="name">NovaFlash</h3><span class="muted">Gomoku · 10 manches</span></div></div><div class="ticket-line"><div><div class="amount">100</div><span class="muted">crédits / joueur</span></div><button class="action mild" data-paryaj-action="nova" type="button">Détails</button></div></article><article class="ticket"><div class="person"><span class="avatar">A</span><div><h3 class="name">Atlas</h3><span class="muted">Mopyon · 6 manches</span></div></div><div class="ticket-line"><div><div class="amount">50</div><span class="muted">crédits / joueur</span></div><button class="action mild" data-paryaj-action="atlas" type="button">Détails</button></div></article></section>
-        <section class="lane wait"><div class="lane-title"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Mes paris en attente</div><div id="flashParyajPendingCards" class="lane-items"></div><article id="flashParyajPendingExample" class="ticket"><div class="person"><span class="avatar">K</span><div><h3 class="name">Kairo</h3><span class="muted">Gomoku · 8 manches · Exemple</span></div></div><div class="state-label">Exemple : accord de l’adversaire attendu</div><div class="ticket-line" style="margin-top:9px"><div><div class="amount">75</div><span class="muted">crédits / joueur</span></div><button class="action mild" data-paryaj-action="kairo" type="button">Suivre</button></div></article></section>
-        <section class="lane done"><div class="lane-title"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Terminés</div><div id="flashParyajFinishedCards" class="lane-items"></div><div id="flashParyajHistoryEmpty" class="empty">Aucun match terminé dans la démo.</div><button class="action mild" data-paryaj-action="history" type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-7M3 4v6h6M12 7v5l4 2"/></svg> Historique</button></section>
+      <div class="heading"><div><h1>Centre des paris</h1><p class="sub">Gomoku et Mopyon 3×3</p></div><button id="flashParyajCreate" class="action" type="button">+ Préparer un pari</button></div>
+      <div class="paryaj-launch" role="status"><span class="paryaj-launch-dot"></span><div><strong>Activation en préparation</strong><p>Les paris et les retraits seront disponibles après validation du service financier. Aucune mise n’est débitée.</p></div></div>
+      <section class="paryaj-wallet" aria-label="Solde Paryaj">
+        <div class="paryaj-wallet-head"><div><span class="muted">Flash Wallet</span><h2>Solde disponible pour les paris</h2></div><button id="flashParyajWallet" class="action mild" type="button">Mon portefeuille</button></div>
+        <div class="paryaj-balances">
+          <div><span class="paryaj-currency">USD</span><div class="amount" id="flashParyajUSD">— USD</div></div>
+          <div><span class="paryaj-currency">HTG</span><div class="amount" id="flashParyajHTG">— HTG</div></div>
+          <button id="flashParyajWithdraw" class="action mild" type="button" disabled>Retirer</button>
+        </div>
+        <p class="paryaj-wallet-note">Solde Paryaj non disponible avant activation. Ton portefeuille Flash habituel reste accessible; aucun solde n’est engagé dans les paris.</p>
+      </section>
+      <div class="paryaj-rules-summary">
+        <div><span class="muted">Commission · victoire</span><strong>10 %</strong><span class="muted">du total des mises</span></div>
+        <div><span class="muted">Commission · égalité</span><strong>5 %</strong><span class="muted">de chaque mise</span></div>
+        <button id="flashParyajRules" class="action mild" type="button">Voir les règles</button>
       </div>
-      <p id="flashParyajNotice" class="notice" role="status" aria-live="polite"></p>
+      <div class="section-title"><h2>Suivi des défis</h2><span class="muted">Gomoku · Mopyon</span></div>
+      <div class="track-grid">
+        <section class="lane"><div class="lane-title"><span class="paryaj-status-icon">↗</span> Adversaires disponibles</div><div id="flashParyajAvailable" class="lane-items"><div class="empty">Les invitations ne sont pas encore ouvertes.</div></div></section>
+        <section class="lane wait"><div class="lane-title"><span class="paryaj-status-icon">◷</span> En cours / en attente</div><div id="flashParyajPendingCards" class="lane-items"><div class="empty">Aucun pari en cours.</div></div></section>
+        <section class="lane done"><div class="lane-title"><span class="paryaj-status-icon">✓</span> Terminés</div><div id="flashParyajFinishedCards" class="lane-items"><div class="empty">L’historique sera disponible à l’ouverture des paris.</div></div></section>
+      </div>
     </main>
-    <footer class="foot"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> Chaque montant est fictif. Défis simulés sur cet appareil, sans argent réel ni retrait.</footer>
+    <footer class="foot">Réservé aux personnes de 18 ans et plus. Ne joue jamais de l’argent que tu ne peux pas te permettre de perdre.</footer>
     <dialog id="flashParyajDialog" class="dialog" aria-labelledby="flashParyajDialogTitle"><div class="dialog-header"><h2 id="flashParyajDialogTitle">Paryaj</h2><button type="button" id="flashParyajClose" aria-label="Fermer">×</button></div><div id="flashParyajDialogBody"></div></dialog>
   </div>
 </section>
+<style id="flash-paryaj-launch-style">
+#flashParyajScreen .tracker{--bg:#f5f4ef;--surface:#fffefa;--soft:#e9eee6;--line:#d9e0d6;--text:#20362f;--muted:#596b62;--accent:#29664c;--button:#244d3d;--buttontext:#fff}
+#flashParyajScreen .paryaj-launch{display:flex;align-items:flex-start;gap:10px;border:1px solid #e2d2a8;background:#fffbeb;border-radius:9px;padding:12px 14px;color:#6e521e;margin-bottom:16px}
+#flashParyajScreen .paryaj-launch-dot{width:9px;height:9px;background:#c09135;border-radius:50%;margin-top:5px;flex:none}
+#flashParyajScreen .paryaj-launch p{font-size:12px!important;margin:3px 0 0!important;color:#725c32}
+#flashParyajScreen .paryaj-wallet{border:1px solid #d3ddd0;background:#e8eee6;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+#flashParyajScreen .paryaj-wallet-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+#flashParyajScreen .paryaj-wallet-head h2{font-size:16px;margin-top:2px!important}
+#flashParyajScreen .paryaj-balances{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:center}
+#flashParyajScreen .paryaj-balances>div{background:#fffefa;border:1px solid #d5ded2;border-radius:8px;padding:13px 12px;min-width:0}
+#flashParyajScreen .paryaj-currency{color:var(--muted);font-size:11px;font-weight:720}
+#flashParyajScreen .paryaj-balances .amount{font-size:23px;color:#315b46;margin-top:3px;white-space:nowrap}
+#flashParyajScreen .paryaj-wallet-note{color:var(--muted);font-size:11px!important;line-height:1.5;margin-top:10px!important}
+#flashParyajScreen .paryaj-rules-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:22px}
+#flashParyajScreen .paryaj-rules-summary>div{display:flex;flex-direction:column;gap:1px;min-width:0}
+#flashParyajScreen .paryaj-rules-summary>div>strong{font-size:25px;font-weight:750;line-height:1.25;color:var(--accent);letter-spacing:-1px}
+#flashParyajScreen .paryaj-rules-summary>div+div{border-left:1px solid var(--line);padding-left:14px}
+#flashParyajScreen .lane{min-height:120px}
+#flashParyajScreen .paryaj-status-icon{font-size:17px;line-height:1;color:var(--accent);width:18px;text-align:center}
+#flashParyajScreen .lane.wait .paryaj-status-icon{color:#966822}
+#flashParyajScreen .paryaj-form{display:grid;gap:12px}
+#flashParyajScreen .paryaj-form label{display:grid;gap:5px;color:var(--text)}
+#flashParyajScreen .paryaj-form select,#flashParyajScreen .paryaj-form input{font-size:16px}
+#flashParyajScreen .paryaj-form .form-rows{gap:10px}
+#flashParyajScreen .paryaj-form .paryaj-launch{margin:0}
+#flashParyajScreen .paryaj-form .paryaj-launch p{margin:0!important}
+#flashParyajScreen .paryaj-rules-list{margin:12px 0 0;padding-left:20px;color:var(--text);display:grid;gap:10px;font-size:13px}
+#flashParyajScreen .paryaj-rules-list li{padding-left:3px}
+#flashParyajScreen .paryaj-form .action:disabled{color:#fff;opacity:.6}
+@media(max-width:620px){
+#flashParyajScreen .heading{align-items:flex-start}
+#flashParyajScreen .heading .action{min-width:112px;line-height:1.25}
+#flashParyajScreen .paryaj-wallet{padding:13px}
+#flashParyajScreen .paryaj-wallet-head h2{font-size:14px}
+#flashParyajScreen .paryaj-wallet-head .action{font-size:11px;padding:8px 10px;min-height:37px}
+#flashParyajScreen .paryaj-balances{grid-template-columns:repeat(2,minmax(0,1fr))}
+#flashParyajScreen .paryaj-balances .action{grid-column:1/-1;min-height:38px}
+#flashParyajScreen .paryaj-balances .amount{font-size:20px}
+#flashParyajScreen .paryaj-rules-summary{grid-template-columns:repeat(2,minmax(0,1fr));padding:13px;gap:8px}
+#flashParyajScreen .paryaj-rules-summary .action{grid-column:1/-1;min-height:38px}
+#flashParyajScreen .lane{min-height:auto}
+#flashParyajScreen .lane .empty{grid-column:1/-1}
+}
+</style>
 
 <!-- PORTEFEUILLE / DEFIS -->
 <section id="walletScreen" class="screen">
@@ -11863,221 +11923,51 @@ el("fcFooterAbout2")?.addEventListener("click",()=>{if(typeof showScreen==="func
     window.addEventListener("pageshow", resumeFlashConnection);
 })();
 </script>
-<script id="flash-paryaj-demo-script">
-/* Match Tracker sandbox: no calls to payments, wallet APIs, WebSocket, or game settlement. */
+<script id="flash-paryaj-public-script">
+/* Public Paryaj interface. Intentionally no payment, balance or wager requests until launch. */
 (() => {
-    const root=document.getElementById("flashParyajScreen");
-    if(!root)return;
-    const dialog=document.getElementById("flashParyajDialog");
-    const title=document.getElementById("flashParyajDialogTitle");
-    const body=document.getElementById("flashParyajDialogBody");
-    const notice=document.getElementById("flashParyajNotice");
-    const samples=Object.freeze({
-        nova:{opponent:"NovaFlash (exemple)",game:"gomoku",duration:5,rounds:10,board:15,credits:100},
-        atlas:{opponent:"Atlas (exemple)",game:"mopyon",duration:3,rounds:6,board:3,credits:50},
-        kairo:{opponent:"Kairo (exemple)",game:"gomoku",duration:7,rounds:8,board:15,credits:75}
-    });
-    const limit=1000;
-    const storagePrefix="flash_paryaj_demo_v1:";
-    const games={gomoku:"Gomoku",mopyon:"Mopyon 3×3"};
-    let owner=null, records=[], serial=0;
-    function getOwner(){
-        if(!accountConnected||currentPlayerId===null||currentPlayerId===undefined)return null;
-        return String(currentPlayerId);
-    }
-    function validSettings(item){
-        return item&&Object.prototype.hasOwnProperty.call(games,item.game)&&Number.isInteger(item.duration)&&item.duration>=1&&item.duration<=30&&[2,4,6,8,10].includes(item.rounds)&&Number.isInteger(item.credits)&&item.credits>=1&&item.credits<=limit&&Number.isInteger(item.board)&&(item.game==="mopyon"?item.board===3:item.board>=13&&item.board<=20);
-    }
-    function validRecord(item){
-        return validSettings(item)&&typeof item.id==="string"&&/^[a-z0-9-]{1,100}$/i.test(item.id)&&typeof item.opponent==="string"&&item.opponent.length<=100&&["pending","cancelled"].includes(item.status)&&Number.isFinite(item.createdAt);
-    }
-    function loadAccount(){
-        const nextOwner=getOwner();
-        if(!nextOwner){owner=null;records=[];return false;}
-        if(owner===nextOwner)return true;
-        owner=nextOwner;
-        records=[];
-        try{
-            const saved=JSON.parse(localStorage.getItem(storagePrefix+owner)||"[]");
-            if(Array.isArray(saved)){
-                const seen=new Set();
-                let reserved=0;
-                for(const item of saved){
-                    if(!validRecord(item)||seen.has(item.id))continue;
-                    if(item.status==="pending"){
-                        if(reserved+item.credits>limit)continue;
-                        reserved+=item.credits;
-                    }
-                    records.push(item);
-                    seen.add(item.id);
-                    if(records.length>=200)break;
-                }
-            }
-        }catch(error){}
-        return true;
-    }
-    function ready(){
-        return getOwner()!==null&&getOwner()===owner&&root.classList.contains("active");
-    }
-    function save(){
-        if(getOwner()!==owner||!owner)return;
-        try{localStorage.setItem(storagePrefix+owner,JSON.stringify(records));}
-        catch(error){notice.textContent="Le navigateur ne permet pas de conserver les défis démo après l’actualisation.";}
-    }
-    function reserved(){return records.reduce((n,r)=>n+(r.status==="pending"?r.credits:0),0);}
-    function available(){return Math.max(0,limit-reserved());}
-    function format(n){return new Intl.NumberFormat("fr-FR").format(n);}
-    function node(tag,cls,value){
-        const el=document.createElement(tag);
-        if(cls)el.className=cls;
-        if(value!==undefined)el.textContent=String(value);
-        return el;
-    }
-    function control(text,action,id){
-        const el=node("button","action mild",text);el.type="button";
-        el.dataset.paryajAction=action;if(id)el.dataset.recordId=id;
-        return el;
-    }
-    function summary(item){
-        return games[item.game]+" · "+item.rounds+" manches · "+item.duration+" min · "+item.board+" × "+item.board;
-    }
-    function recordCard(item){
-        const article=node("article","ticket"),person=node("div","person"),info=node("div"),initial=node("span","avatar",item.opponent.charAt(0).toUpperCase());
-        info.append(node("h3","name",item.opponent),node("span","muted",games[item.game]+" · "+item.rounds+" manches"));
-        person.append(initial,info);article.append(person);
-        article.append(node("div",item.status==="pending"?"state-label":"state-label done-label",item.status==="pending"?"Démo · En attente":"Annulé · crédits fictifs libérés"));
-        const line=node("div","ticket-line"),amt=node("div");amt.append(node("div","amount",format(item.credits)),node("span","muted","crédits / joueur"));
-        line.append(amt,control(item.status==="pending"?"Suivre":"Détails","record",item.id));article.append(line);
-        return article;
-    }
-    function render(){
-        const pending=records.filter(r=>r.status==="pending"),finished=records.filter(r=>r.status==="cancelled");
-        document.getElementById("flashParyajCredits").textContent=format(available());
-        document.getElementById("flashParyajInitial").textContent=(String(currentUsername||"Joueur").trim().charAt(0)||"J").toUpperCase();
-        const pendingBox=document.getElementById("flashParyajPendingCards"),finishedBox=document.getElementById("flashParyajFinishedCards");
-        pendingBox.replaceChildren(...pending.map(recordCard));
-        finishedBox.replaceChildren(...finished.slice(0,3).map(recordCard));
-        document.getElementById("flashParyajPendingExample").hidden=pending.length!==0;
-        document.getElementById("flashParyajHistoryEmpty").hidden=finished.length!==0;
-    }
-    function open(label){
-        if(!ready())return false;
-        title.textContent=label;
-        body.replaceChildren();
-        if(!dialog.open)dialog.showModal();
-        return true;
-    }
-    function paragraph(value){body.append(node("p",null,value));}
-    function result(value){body.append(node("div","result",value));}
-    function newDemo(item){
-        if(!ready()||!validSettings(item)||item.credits>available())return false;
-        if(records.filter(r=>r.status==="pending").length>=30)return false;
-        const row={...item,id:"demo-"+Date.now().toString(36)+"-"+(++serial).toString(36),createdAt:Date.now(),status:"pending"};
-        // Avoid overwriting an older local demo even following a rapid reload.
-        while(records.some(r=>r.id===row.id))row.id+="-"+(++serial).toString(36);
-        records.unshift(row);
-        const pending=records.filter(r=>r.status==="pending"),closed=records.filter(r=>r.status!=="pending");
-        records=[...pending,...closed.slice(0,170)];
-        notice.textContent="Défi démo créé. Aucun joueur réel ni argent réel engagé.";
-        save();render();dialog.close();return true;
-    }
-    function cancelDemo(id){
-        if(!ready())return false;
-        const item=records.find(r=>r.id===id&&r.status==="pending");
-        if(!item)return false;
-        records=records.filter(r=>r!==item);
-        records.unshift({...item,status:"cancelled",cancelledAt:Date.now()});
-        notice.textContent="Défi démo annulé. Les crédits fictifs sont de nouveau disponibles.";
-        save();render();dialog.close();return true;
-    }
-    function openWallet(){
-        if(!open("Portefeuille de démonstration"))return;
-        result(format(available())+" crédits fictifs disponibles");
-        paragraph(format(reserved())+" crédits fictifs réservés aux défis démo.");
-        paragraph("Ce solde est simulé, il n’a aucune valeur monétaire. Il est totalement séparé du portefeuille Flash Wallet. Aucun dépôt, retrait ou transfert d’argent.");
-    }
-    function openHistory(){
-        if(!open("Historique des paris démo"))return;
-        if(!records.length){paragraph("Aucun défi de démonstration créé sur cet appareil.");return;}
-        records.forEach(item=>{
-            const card=node("div","result");
-            card.append(node("div",null,item.opponent+" · "+(item.status==="pending"?"En attente":"Annulé")),node("div","muted",summary(item)+" · "+format(item.credits)+" crédits fictifs"));
-            body.append(card);
-        });
-    }
-    function openRecord(id){
-        const item=records.find(r=>r.id===id);
-        if(!item||!open(item.status==="pending"?"Suivre le pari démo":"Détails du pari démo"))return;
-        result(item.opponent);paragraph(summary(item));
-        result(format(item.credits)+" crédits fictifs par joueur");
-        paragraph(item.status==="pending"?"En attente (simulation locale). Aucune invitation réelle n’a été envoyée.":"Annulé (simulation). Aucun argent réel engagé.");
-        if(item.status==="pending"){
-            const cancel=control("Annuler le défi démo","cancel",item.id);cancel.classList.add("danger");body.append(cancel);
-        }
-    }
-    function openSample(key){
-        const sample=samples[key];if(!sample||!open("Défi de "+sample.opponent))return;
-        paragraph(summary(sample));result(format(sample.credits)+" crédits fictifs par joueur");
-        paragraph("Joueur et défi fictifs. Tu peux simuler un pari sans contacter de joueur réel.");
-        const btn=control("Tester ce défi","simulate",key);btn.className="action";btn.disabled=sample.credits>available();body.append(btn);
-        if(btn.disabled)paragraph("Crédits fictifs disponibles insuffisants.");
-    }
-    function selectField(label,name,options,value){
-        const wrapper=node("label",null,label),select=node("select");
-        select.name=name;
-        for(const [id,display] of options){
-            const option=node("option",null,display);option.value=String(id);select.append(option);
-        }
-        select.value=String(value);wrapper.append(select);return {wrapper,select};
-    }
-    function openCreate(){
-        if(!open("Créer un pari"))return;
-        paragraph("Mise fictive. Aucune invitation réelle et aucun paiement.");
-        if(available()<1){result("Il n’y a plus de crédits fictifs disponibles.");paragraph("Annule un défi démo pour libérer des crédits.");return;}
-        const form=node("form"),grid=node("div","form-rows");
-        const game=selectField("Jeu","game",[["gomoku","Gomoku"],["mopyon","Mopyon 3×3"]],"gomoku");
-        const rounds=selectField("Nombre de manches","rounds",[2,4,6,8,10].map(n=>[n,n+" manches"]),10);
-        const duration=selectField("Durée","duration",Array.from({length:30},(_,i)=>[i+1,(i+1)+" min"]),5);
-        const board=selectField("Taille du tableau","board",Array.from({length:8},(_,i)=>[i+13,(i+13)+" × "+(i+13)]),15);
-        const amountLabel=node("label",null,"Mise fictive par joueur"),amount=node("input");
-        amount.type="number";amount.name="credits";amount.min="1";amount.max=String(available());amount.step="1";amount.value=String(Math.min(50,available()));amount.required=true;
-        amountLabel.append(amount);
-        grid.append(game.wrapper,amountLabel,rounds.wrapper,duration.wrapper,board.wrapper);
-        form.append(grid);
-        const error=node("p","error");error.setAttribute("role","alert");
-        const submit=node("button","action","Créer une démo");submit.type="submit";
-        form.append(error,submit);body.append(form);
-        game.select.addEventListener("change",()=>{board.wrapper.hidden=game.select.value==="mopyon";});
-        form.addEventListener("submit",event=>{
-            event.preventDefault();
-            if(!dialog.open||!ready()||submit.disabled||!form.reportValidity())return;
-            const item={opponent:"Adversaire à choisir (démo)",game:game.select.value,duration:Number(duration.select.value),rounds:Number(rounds.select.value),board:game.select.value==="mopyon"?3:Number(board.select.value),credits:Number(amount.value)};
-            submit.disabled=true;
-            if(!newDemo(item)){error.textContent="Paramètres invalides, crédits fictifs insuffisants ou limite de défis démo atteinte.";submit.disabled=false;}
-        });
-    }
-    root.addEventListener("click",event=>{
-        const button=event.target.closest("[data-paryaj-action]");
-        if(!button||!root.contains(button)||!ready()||button.disabled)return;
-        const action=button.dataset.paryajAction,id=button.dataset.recordId;
-        if(action==="create")openCreate();
-        else if(action==="wallet")openWallet();
-        else if(action==="history")openHistory();
-        else if(action==="record")openRecord(id);
-        else if(action==="cancel")cancelDemo(id);
-        else if(action==="simulate"){
-            if(!samples[id])return;
-            button.disabled=true;
-            if(!newDemo(samples[id])){button.disabled=false;paragraph("Impossible de créer ce défi démo. Vérifie les crédits fictifs disponibles.");}
-        }else if(Object.prototype.hasOwnProperty.call(samples,action))openSample(action);
-    });
-    document.getElementById("flashParyajClose").addEventListener("click",()=>dialog.close());
-    document.getElementById("flashParyajBack").addEventListener("click",()=>showAccountMenu());
-    window.openFlashParyajScreen=function(){
-        if(!loadAccount()){showScreen("accountScreen");return;}
-        notice.textContent="";
-        showScreen("flashParyajScreen");render();
-    };
+ const get=id=>document.getElementById(id);
+ const root=get('flashParyajScreen'), dialog=get('flashParyajDialog'), title=get('flashParyajDialogTitle'), body=get('flashParyajDialogBody');
+ if(!root||!dialog)return;
+ function element(tag, cls, text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
+ function open(label){if(!accountConnected||!root.classList.contains('active'))return false;title.textContent=label;body.replaceChildren();if(!dialog.open)dialog.showModal();return true;}
+ function control(caption, values, defaultValue){const label=element('label','',caption),select=element('select');
+  for(const [value,display] of values){const option=element('option','',display);option.value=String(value);select.append(option);}
+  select.value=String(defaultValue);label.append(select);return {label,select};
+ }
+ function rules(){
+  if(!open('Règles des paris'))return;
+  const list=element('ul','paryaj-rules-list');
+  ['Réservé aux joueurs âgés de 18 ans ou plus.','Les deux joueurs doivent accepter les mêmes conditions et la même devise (HTG ou USD).','Victoire : Flash prélève 10 % sur le total des deux mises. Le gagnant reçoit le reste.','Égalité : 5 % sont prélevés sur chaque mise. Chaque joueur récupère 95 % de sa mise.','Abandon : une victoire peut être attribuée à l’adversaire si le résultat est vérifié.','En cas de panne sans résultat vérifié, le match est placé en révision.','Les frais de retrait seront présentés avant confirmation.'].forEach(t=>list.append(element('li','',t)));
+  body.append(list,element('p','muted','Les transactions ne sont pas encore ouvertes.'));
+ }
+ function prepare(){
+  if(!open('Préparer un pari'))return;
+  const form=element('form','paryaj-form');
+  const game=control('Jeu',[['gomoku','Gomoku'],['mopyon','Mopyon 3×3']],'gomoku');
+  const currency=control('Devise',[['HTG','HTG'],['USD','USD']],'HTG');
+  const rounds=control('Nombre de manches',[2,4,6,8,10].map(n=>[n,n]),10);
+  const duration=control('Temps par joueur',[3,5,10,15,30].map(n=>[n,n+' min']),5);
+  const board=control('Plateau',[13,15,19,20].map(n=>[n,n+' × '+n]),15);
+  const row1=element('div','form-rows'),row2=element('div','form-rows');
+  row1.append(game.label,currency.label);row2.append(rounds.label,duration.label);
+  const stakeLabel=element('label','','Mise par joueur'),stake=element('input');stake.type='number';stake.min='0.01';stake.step='0.01';stake.placeholder='Montant';stakeLabel.append(stake);
+  form.append(row1,stakeLabel,row2,board.label);
+  game.select.onchange=()=>{board.label.hidden=game.select.value==='mopyon';};
+  const status=element('div','paryaj-launch');status.append(element('p','','Ces paramètres sont consultatifs. Le défi ne peut pas encore être envoyé et aucune mise ne sera débitée.'));
+  const btn=element('button','action','Envoyer le défi · indisponible');btn.type='button';btn.disabled=true;
+  form.append(status,btn);form.onsubmit=e=>e.preventDefault();body.append(form);
+ }
+ get('flashParyajCreate').onclick=prepare;
+ get('flashParyajRules').onclick=rules;
+ get('flashParyajClose').onclick=()=>dialog.close();
+ get('flashParyajBack').onclick=()=>showAccountMenu();
+ get('flashParyajWallet').onclick=()=>{if(accountConnected)showScreen('walletScreen');};
+ window.openFlashParyajScreen=()=>{
+  if(!accountConnected){showScreen('accountScreen');return;}
+  get('flashParyajInitial').textContent=(String(currentUsername||'Joueur').trim()[0]||'J').toUpperCase();
+  showScreen('flashParyajScreen');
+ };
 })();
 </script>
 </body>
