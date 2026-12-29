@@ -3000,6 +3000,25 @@ td, th { overflow-wrap: anywhere; }
 #arenaBoardThemeDialog .arena-theme-swatch::before,#arenaBoardThemeDialog .arena-theme-swatch::after{content:"";position:absolute;top:33%;width:15px;height:15px;border-radius:50%;box-shadow:0 1px 2px #0005;box-sizing:border-box}
 #arenaBoardThemeDialog .arena-theme-swatch::before{left:27%;top:26%;border:1px solid var(--arena-black-edge);background:radial-gradient(circle at 33% 27%,#4f5360,#151820 69%,#08090e)}
 #arenaBoardThemeDialog .arena-theme-swatch::after{left:51%;top:48%;border:1px solid var(--arena-red-edge);background:radial-gradient(circle at 35% 25%,#ff9d8c,#df4051 63%,#a62235)}
+
+/* Arena live audience: shared player and spectator controls. */
+#arenaSpectatorMatchline #arenaViewersOpen{display:inline-flex;flex:0 0 auto;align-items:center;gap:6px;min-height:35px;padding:6px 10px;margin:0;background:#233149;border:1px solid #526687;border-radius:8px;color:#e4edfa;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}
+#arenaViewersOpen svg{width:17px;height:17px;color:#f4cf83;flex:none}
+#arenaViewersDialog:not([open]){display:none!important}
+#arenaViewersDialog[open]{display:block;position:fixed;inset:auto 0 0;width:min(424px,100%);max-width:100%;box-sizing:border-box;max-height:calc(100dvh - 16px);overflow:auto;margin:0 auto;padding:14px 14px max(14px,env(safe-area-inset-bottom));border:1px solid #526687;border-radius:18px 18px 0 0;background:#172338;color:#f1f4fa;box-shadow:0 -10px 30px #0009;text-align:left}
+#arenaViewersDialog::backdrop{background:#03091488}
+#arenaViewersDialog .audience-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #3e4a60}
+#arenaViewersDialog .audience-head h2{font-size:18px;color:#f4ce7b;margin:0;text-align:left}
+#arenaViewersDialog .audience-head p{font-size:12px;color:#b9c7de;margin:4px 0 0}
+#arenaViewersDialog #arenaViewersClose{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;padding:0;border:1px solid #52627d;border-radius:8px;background:#22324c;color:#e1ebfb;font-size:22px}
+#arenaViewersDialog #arenaViewersList{display:grid;gap:0;max-height:min(46vh,340px);overflow:auto;margin:0;padding:0;list-style:none}
+#arenaViewersDialog .audience-row{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 2px;border-bottom:1px solid #ffffff10}
+#arenaViewersDialog .audience-avatar{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#344763;color:#c8dfff;font-weight:750;font-size:14px}
+#arenaViewersDialog .audience-name{flex:1;min-width:0;color:#e4edfa;font-size:13px;font-weight:650;overflow-wrap:anywhere}
+#arenaViewersDialog .audience-self{color:#f4cf83;font-size:11px}
+#arenaViewersDialog .audience-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#60d6a1}
+#arenaViewersDialog #arenaViewersEmpty{color:#adbdd4;text-align:center;font-size:12px;padding:18px 3px;margin:0}
+#arenaViewersDialog [hidden]{display:none!important}
 </style>
 </head>
 
@@ -4266,8 +4285,9 @@ td, th { overflow-wrap: anywhere; }
         <div id="arenaLiveStatus" class="arena-live-status" data-state="waiting"><i aria-hidden="true"></i><span id="arenaLiveLabel">KONEKSYON</span></div>
     </header>
     <div id="arenaSpectatorMatchline" class="arena-spectator-only">
-        <strong id="arenaMatchKind">Match an dirèk</strong><span>👁 <span id="arenaSpectatorViewers">— ap gade</span></span>
+        <strong id="arenaMatchKind">Match an dirèk</strong><button id="arenaViewersOpen" type="button" aria-label="Gade espektatè yo" aria-haspopup="dialog" aria-controls="arenaViewersDialog" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span id="arenaSpectatorViewers">— ap gade</span></button>
     </div>
+    <dialog id="arenaViewersDialog" aria-labelledby="arenaViewersTitle"><div class="audience-head"><div><h2 id="arenaViewersTitle">Espektatè an dirèk</h2><p id="arenaViewersTotal" aria-live="polite">Koneksyon…</p></div><button id="arenaViewersClose" type="button" aria-label="Fèmen">×</button></div><p id="arenaViewersEmpty">Ap chaje lis la…</p><ul id="arenaViewersList" aria-label="Moun k ap gade match la"></ul></dialog>
     <div id="arenaDuelMedia" class="arena-duel-only"><button id="arenaDuelCamera" type="button" aria-pressed="false">📹 Kamera OFF</button><button id="arenaDuelMic" type="button" aria-pressed="false">🎙 Mikwo OFF</button></div>
     <div id="arenaDuelActions" class="arena-duel-only"><button id="arenaDuelUndo" type="button" disabled>↩ Rejwe dènye pion</button><button id="arenaBoardThemeOpen" type="button" aria-label="Chwazi koulè tablo" aria-haspopup="dialog" aria-controls="arenaBoardThemeDialog" aria-expanded="false" title="Chwazi koulè tablo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18h1.5a1.8 1.8 0 0 0 1.2-3.2 1.8 1.8 0 0 1 1.2-3.2H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="10" cy="6.8" r=".8"/><circle cx="14" cy="6.8" r=".8"/><circle cx="17" cy="10" r=".8"/></svg></button><button id="arenaDuelLeave" type="button">↪ Kite match</button></div>
     <dialog id="arenaBoardThemeDialog" aria-labelledby="arenaBoardThemeTitle"><div class="arena-theme-head"><div><h2 id="arenaBoardThemeTitle">Chwazi koulè tablo ou</h2><p>Sèlman pou ou</p></div><button id="arenaBoardThemeClose" type="button" aria-label="Fèmen">×</button></div><div class="arena-theme-choices"><button class="arena-theme-choice" type="button" data-board-theme="gold" aria-pressed="true"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Bwa lò</span></button><button class="arena-theme-choice" type="button" data-board-theme="silver" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Gris ajan</span></button><button class="arena-theme-choice" type="button" data-board-theme="sky" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Ble syèl</span></button><button class="arena-theme-choice" type="button" data-board-theme="jade" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Vèt jad</span></button><button class="arena-theme-choice" type="button" data-board-theme="violet" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Vyolèt</span></button><button class="arena-theme-choice" type="button" data-board-theme="night" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Nwa Premium</span></button><button class="arena-theme-choice" type="button" data-board-theme="white" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Blan</span></button></div></dialog>
@@ -4590,6 +4610,7 @@ function showScreen(id) {
     }
     if(id!=="onlineScreen"){const inviteDialog=document.getElementById("flashDirectInviteDialog");if(inviteDialog?.open)inviteDialog.close();closeFlashSearchSettings();}
     if(id!=="flashParyajScreen"){const paryajDialog=document.getElementById("flashParyajDialog");if(paryajDialog?.open)paryajDialog.close();}
+    if(id!=="onlineGameScreen"){const viewerDialog=document.getElementById("arenaViewersDialog");if(viewerDialog?.open)viewerDialog.close();}
     if(id!=="onlineGameScreen"||onlineConnectionMode==="spectator"||!Number(onlinePlayer)){const themeDialog=document.getElementById("arenaBoardThemeDialog");if(themeDialog?.open)themeDialog.close();}
     screens.forEach(function(screen) {
         screen.classList.remove("active");
@@ -4605,7 +4626,7 @@ function showScreen(id) {
             target.classList.toggle("arena-duel-view",!watching&&Number(onlinePlayer)>0);
             if(!watching&&Number(onlinePlayer)>0){
                 loadArenaBoardTheme();
-                if(arenaDuelRoom!==onlineRoom){arenaDuelRoom=onlineRoom;arenaSpectatorHasState=false;arenaSpectatorStats={};arenaSpectatorCount=0;}
+                if(arenaDuelRoom!==onlineRoom){arenaDuelRoom=onlineRoom;arenaSpectatorHasState=false;arenaSpectatorStats={};arenaSpectatorCount=0;resetArenaViewerRoster(onlineRoom);}
                 const camera=document.getElementById('onlineMatchCameraPanel'),result=document.getElementById('onlineResult'),comms=document.getElementById('tournamentMatchComms');
                 if(camera&&result&&camera.parentElement!==result.parentElement)result.parentElement.insertBefore(camera,result);
                 if(comms&&comms.parentElement!==target)target.appendChild(comms);
@@ -6570,6 +6591,7 @@ let spectatorWatchTimer=null;
 let spectatorRefreshTimer=null;
 let spectatorRejoinPending=false;
 let arenaSpectatorCount=0,arenaSpectatorStats={},arenaSpectatorHasState=false;
+let arenaViewerNames=null,arenaViewerRoom=null,arenaViewerRenderKey=null;
 let arenaDuelRoom=null,arenaMopyonRoom=null;
 function arenaPlayerActive(){return onlineConnectionMode!=='spectator'&&Number(onlinePlayer)>0&&document.getElementById('onlineGameScreen')?.classList.contains('arena-duel-view');}
 function arenaPresentationActive(){return onlineConnectionMode==='spectator'||arenaPlayerActive();}
@@ -6900,7 +6922,7 @@ function enterSpectatorWatch(data){
     closeTournamentVoice();closeTournamentCamera();spectatorCameraPlayers.clear();
     onlineConnectionMode='spectator';onlinePlayer=0;onlineRoom=data.room;activeTournamentMatchRoom=data.room;onlineSessionToken=null;
     spectatorGameType=data.game_type==='mopyon'||data.type==='mopyon_watching'?'mopyon':'gomoku';
-    arenaSpectatorCount=0;arenaSpectatorStats={};arenaSpectatorHasState=false;
+    arenaSpectatorCount=0;arenaSpectatorStats={};arenaSpectatorHasState=false;resetArenaViewerRoster(onlineRoom);
     renderTournamentMatchChat([]);renderRoomReactions([]);
     const arenaNotice=document.getElementById('onlineMatchNotice');if(arenaNotice)arenaNotice.textContent='';
     onlineBoardState={};onlinePlayersState={};onlineGameOver=false;onlineDraw=false;onlineAbandonment=false;onlineWinner=null;onlineLastMove=null;onlineRematchRequest=null;onlineUndoRequest=null;onlineWinningLine=null;onlineBlackScore=0;onlineRedScore=0;
@@ -7251,6 +7273,7 @@ function connectServer(callback) {
                 showAccountMessage("❌ Koneksyon ak sèvè a koupe. Tanpri eseye ankò.", false);
             }
             closeTournamentVoice();
+            if(onlineRoom&&arenaPresentationActive())resetArenaViewerRoster(onlineRoom);
             if(onlineConnectionMode==='spectator'&&onlineRoom){
                 closeTournamentCamera();spectatorCameraPlayers.clear();clearSpectatorWatchRequest();spectatorRejoinPending=true;
                 const status=document.getElementById('onlineStatus');if(status)status.textContent='Connexion perdue… reconnexion au match.';
@@ -7928,10 +7951,11 @@ function connectServer(callback) {
                         onlinePlayersState=normalizedPlayers;
                     }
 
-                    if(arenaPresentationActive()){
+                    if(arenaPresentationActive()&&(!data.room||String(data.room)===String(onlineRoom))){
                         arenaSpectatorHasState=true;
                         arenaSpectatorCount=Math.max(0,Number(data.spectator_count ?? data.spectators_count ?? 0)||0);
                         arenaSpectatorStats=data.stats||{};
+                        updateArenaViewerRoster(data);
                     }
                     const spectatorCount = document.getElementById("onlineSpectatorCount");
                     if (spectatorCount) {
@@ -8098,6 +8122,58 @@ function connectServer(callback) {
    SCORE
 ================================================== */
 
+function resetArenaViewerRoster(room){
+    const dialog=document.getElementById('arenaViewersDialog');
+    if(arenaViewerRoom!==room&&dialog?.open)dialog.close();
+    arenaViewerRoom=room;arenaViewerNames=null;arenaViewerRenderKey=null;
+    arenaSpectatorCount=0;arenaSpectatorHasState=false;
+    arenaSetText('arenaSpectatorViewers','— ap gade');
+    renderArenaViewerRoster();
+}
+function updateArenaViewerRoster(data){
+    arenaViewerRoom=onlineRoom;
+    arenaViewerNames=Array.isArray(data.spectator_names)?data.spectator_names.filter(name=>typeof name==='string'&&name.trim()).map(name=>name.trim()):null;
+    if(arenaViewerNames!==null)arenaSpectatorCount=arenaViewerNames.length;
+    renderArenaViewerRoster();
+}
+function renderArenaViewerRoster(){
+    const dialog=document.getElementById('arenaViewersDialog');
+    if(!dialog?.open)return;
+    const known=arenaSpectatorHasState&&arenaViewerRoom===onlineRoom;
+    const names=known?arenaViewerNames:null;
+    const count=known?arenaSpectatorCount:null;
+    const key=JSON.stringify([known,count,names,currentUsername,onlineConnectionMode]);
+    if(arenaViewerRenderKey===key)return;
+    arenaViewerRenderKey=key;
+    const list=document.getElementById('arenaViewersList'),empty=document.getElementById('arenaViewersEmpty');
+    arenaSetText('arenaViewersTotal',count===null?'Koneksyon…':count+' moun ap gade');
+    list.replaceChildren();empty.hidden=Boolean(names?.length);
+    if(!known){empty.textContent='Ap chaje lis la…';return;}
+    if(names===null){empty.textContent=count===0?'Poko gen espektatè.':'Lis non yo poko disponib.';return;}
+    if(!names.length){empty.textContent='Poko gen espektatè.';return;}
+    for(const name of names){
+        const row=document.createElement('li');row.className='audience-row';
+        const initial=document.createElement('span');initial.className='audience-avatar';initial.textContent=Array.from(name)[0].toLocaleUpperCase();initial.setAttribute('aria-hidden','true');
+        const label=document.createElement('span');label.className='audience-name';label.textContent=name;
+        row.append(initial,label);
+        if(onlineConnectionMode==='spectator'&&name===currentUsername){const self=document.createElement('span');self.className='audience-self';self.textContent='Ou';row.append(self);}
+        const dot=document.createElement('span');dot.className='audience-dot';dot.setAttribute('aria-hidden','true');row.append(dot);
+        list.append(row);
+    }
+}
+document.getElementById('arenaViewersOpen')?.addEventListener('click',()=>{
+    const dialog=document.getElementById('arenaViewersDialog');
+    if(!arenaPresentationActive()||!onlineRoom||!document.getElementById('onlineGameScreen')?.classList.contains('active')||!dialog||dialog.open)return;
+    if(arenaViewerRoom!==onlineRoom){arenaViewerRoom=onlineRoom;arenaViewerNames=null;}
+    arenaViewerRenderKey=null;dialog.showModal();
+    document.getElementById('arenaViewersOpen').setAttribute('aria-expanded','true');renderArenaViewerRoster();
+});
+document.getElementById('arenaViewersClose')?.addEventListener('click',()=>document.getElementById('arenaViewersDialog')?.close());
+document.getElementById('arenaViewersDialog')?.addEventListener('click',event=>{
+    const dialog=event.currentTarget;
+    if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}
+});
+document.getElementById('arenaViewersDialog')?.addEventListener('close',()=>document.getElementById('arenaViewersOpen')?.setAttribute('aria-expanded','false'));
 function arenaSetText(id,text){
     const el=document.getElementById(id);if(el&&el.textContent!==String(text))el.textContent=String(text);
 }
@@ -9307,6 +9383,8 @@ function leaveCurrentOnlineMatch() {
     document.getElementById('onlineBoard')?.classList.remove('spectator-mopyon-board');
     document.getElementById('onlineGameScreen')?.classList.remove('spectator-mopyon-view','spectator-match-view','arena-duel-view');
     arenaDuelRoom=null;arenaMopyonRoom=null;
+    const viewersDialog=document.getElementById('arenaViewersDialog');if(viewersDialog?.open)viewersDialog.close();
+    resetArenaViewerRoster(null);
     activeTournamentMatchRoom=null;
     tournamentVoiceApproved=false;
     showTournamentMatchComms(false);
