@@ -31,7 +31,7 @@
   window.MRJIsMopyonActive=true;
   showPanel('⭕ MOPYON 3×3','<p class="mrjg-muted">Chwazi kijan ou vle jwe.</p><div class="mrjg-controls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px"><button type="button" id="ticVsBot" class="mrjg-primary">🤖 Jwe kont Robo</button><button type="button" id="ticVsHuman">👥 Jwe ak yon moun</button></div><div id="ticArea" style="margin-top:14px"></div>');
   const bridge=window.MRJTTTBridge,area=$('ticArea');
-  let room=null,player=0,gameType='local',board=Array(9).fill(0),turn=1,finished=false,searching=false,unsubscribe=null,inviteId=null,chatFingerprint='',mediaMoved=false;
+  let room=null,player=0,gameType='local',board=Array(9).fill(0),turn=1,finished=false,searching=false,unsubscribe=null,inviteId=null,chatFingerprint='',mediaMoved=false,matchDuration=5;
   const send=o=>bridge&&bridge.send(o);
   const say=t=>{const n=$('ticNotice');if(n)n.textContent=t;};
   function renderBoard(){
@@ -62,14 +62,15 @@
    area.innerHTML='<p class="mrjg-muted">Ou se X. Robo a ap jwe O.</p><div id="ticStatus" class="mrjg-status"></div><div id="ticBoard" class="mrjg-board mrjg-tic" style="max-width:360px;margin:14px auto;display:grid;grid-template-columns:repeat(3,1fr)"></div><div class="mrjg-controls"><button type="button" id="ticAgain">↻ Rekòmanse</button><button type="button" id="ticChoose">← Retounen</button></div>';
    renderBoard();$('ticAgain').onclick=showLocal;$('ticChoose').onclick=showChoices;
   }
-  function showChoices(){if(room)leaveOnline();area.innerHTML='<div class="mrjg-controls" style="display:grid;gap:10px"><button type="button" id="ticSearch">🔎 Chèche yon jwè otomatikman</button><button type="button" id="ticPlayers">🟢 Defi yon jwè ki sou entènèt</button><button type="button" id="ticWatch">👁️ Gade match Mopyon an dirèk</button><div id="ticNotice" class="mrjg-status" aria-live="polite"></div><div id="ticPeople"></div><div id="ticLive"></div></div><button type="button" id="ticBackChoice" style="margin-top:12px">← Retounen</button>';
+  function showChoices(){if(room)leaveOnline();area.innerHTML='<div class="mrjg-controls" style="display:grid;gap:10px"><label for="ticDuration" style="display:grid;gap:6px;text-align:left">Durée du match<select id="ticDuration" style="min-height:44px;border:1px solid #526687;border-radius:8px;background:#172338;color:#fff;padding:8px"><option value="0.5">30 secondes</option><option value="5" selected>5 minutes</option></select></label><button type="button" id="ticSearch">🔎 Chèche yon jwè otomatikman</button><button type="button" id="ticPlayers">🟢 Defi yon jwè ki sou entènèt</button><button type="button" id="ticWatch">👁️ Gade match Mopyon an dirèk</button><div id="ticNotice" class="mrjg-status" aria-live="polite"></div><div id="ticPeople"></div><div id="ticLive"></div></div><button type="button" id="ticBackChoice" style="margin-top:12px">← Retounen</button>';
+   $('ticDuration').value=String(matchDuration);$('ticDuration').onchange=()=>{matchDuration=Number($('ticDuration').value)===0.5?0.5:5;};
    $('ticSearch').onclick=startSearch;$('ticPlayers').onclick=loadPlayers;$('ticWatch').onclick=loadLive;$('ticBackChoice').onclick=()=>{area.innerHTML='<div class="mrjg-controls"><button id="ticVsBot">🤖 Jwe kont Robo</button><button id="ticVsHuman">👥 Jwe ak yon moun</button></div>';$('ticVsBot').onclick=showLocal;$('ticVsHuman').onclick=showChoices;};
   }
   function ensureListener(){
    if(unsubscribe)return;
    unsubscribe=bridge.onMessage(async d=>{
     if(d.type==='online_players'){renderPeople(d.players||[]);return;}
-    if(d.type==='mopyon_game_invite'){inviteId=d.invitation_id;showInvite(d.from_username);return;}
+    if(d.type==='mopyon_game_invite'){inviteId=d.invitation_id;showInvite(d.from_username,d.duration_minutes);return;}
     if(d.type==='mopyon_invite_result'){say(d.message||'');return;}
     if(d.type==='mopyon_searching'){searching=true;say('N ap chèche yon advèsè Mopyon 3×3…');return;}
     if(d.type==='mopyon_match_found'||d.type==='mopyon_direct_match'){searching=false;enterOnline(d);return;}
@@ -79,9 +80,9 @@
     if((d.type==='error'||d.type==='watch_error')&&gameType==='online')say(d.message||'Erè koneksyon.');
    });
   }
-  function showInvite(from){
+  function showInvite(from,duration){
    const old=$('ticInvite');if(old)old.remove();
-   const box=document.createElement('div');box.id='ticInvite';box.className='mrjg-status';box.innerHTML='<strong>🎮 '+String(from||'Yon jwè')+' envite w nan Mopyon 3×3.</strong><div class="mrjg-controls"><button id="ticAccept">Aksepte</button><button id="ticDecline">Refize</button></div>';
+   const box=document.createElement('div');box.id='ticInvite';box.className='mrjg-status';box.innerHTML='<strong>🎮 '+esc(from||'Yon jwè')+' envite w nan Mopyon 3×3 · '+(Number(duration)===0.5?'30 secondes':(Number(duration)||5)+' min')+'.</strong><div class="mrjg-controls"><button id="ticAccept">Aksepte</button><button id="ticDecline">Refize</button></div>';
    area.prepend(box);
    $('ticAccept').onclick=()=>{send({type:'invite_response',invitation_id:inviteId,accepted:true});box.remove();};
    $('ticDecline').onclick=()=>{send({type:'invite_response',invitation_id:inviteId,accepted:false});box.remove();};
@@ -89,7 +90,7 @@
   function startSearch(){
    if(!accountReady())return;
    searching=true;say('N ap chèche yon advèsè…');
-   bridge.connect(()=>send({type:'find_match',duration_minutes:5,board_size:3,series_limit:2,game_type:'mopyon'}));
+   const selectedDuration=matchDuration;bridge.connect(()=>send({type:'find_match',duration_minutes:selectedDuration,board_size:3,series_limit:2,game_type:'mopyon'}));
   }
   function accountReady(){if(window.accountConnected===false){say('Konekte sou kont ou anvan ou jwe sou entènèt.');return false;}return true;}
   function loadPlayers(){
@@ -99,7 +100,7 @@
   function renderPeople(list){
    const root=$('ticPeople');if(!root)return;
    root.innerHTML=list.length?list.map(p=>'<div class="mrjg-status" style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin:6px 0"><strong>🟢 '+esc(p.username||'Jwè')+'</strong><button type="button" data-invite="'+Number(p.player_id)+'" '+(p.in_game?'disabled':'')+'>Envite</button></div>').join(''):'<p class="mrjg-muted">Pa gen lòt jwè konekte kounye a.</p>';
-   root.querySelectorAll('[data-invite]').forEach(b=>b.onclick=()=>send({type:'invite_player',target_player_id:Number(b.dataset.invite),duration_minutes:5,board_size:3,series_limit:2,game_type:'mopyon'}));
+   root.querySelectorAll('[data-invite]').forEach(b=>b.onclick=()=>send({type:'invite_player',target_player_id:Number(b.dataset.invite),duration_minutes:matchDuration,board_size:3,series_limit:2,game_type:'mopyon'}));
   }
   function loadLive(){say('N ap chèche match k ap dewoule…');bridge.connect(()=>send({type:'mopyon_live_matches'}));}
   function renderLive(list){
