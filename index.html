@@ -2961,6 +2961,45 @@ td, th { overflow-wrap: anywhere; }
 #onlineGameScreen.arena-duel-view #tournamentMatchComms{order:12}
 #onlineGameScreen.arena-duel-view #gameOnlineError{order:13}
 #onlineGameScreen.arena-duel-view #onlineGameBack{display:none!important}
+
+/* Arena Duel: local board theme (player only). */
+#onlineGameScreen.arena-duel-view[data-arena-board-theme="gold"],#arenaBoardThemeDialog [data-board-theme="gold"]{--arena-board:#d0a36a;--arena-board-light:#e9c790;--arena-board-dark:#bd8846;--arena-board-grid:#654a31;--arena-board-edge:#f0ca72;--arena-black-edge:#0e0d0e;--arena-red-edge:#a22536;}
+#onlineGameScreen.arena-duel-view[data-arena-board-theme="silver"],#arenaBoardThemeDialog [data-board-theme="silver"]{--arena-board:#dbe3ed;--arena-board-light:#edf2f7;--arena-board-dark:#b9c4d3;--arena-board-grid:#596c7d;--arena-board-edge:#dfc573;--arena-black-edge:#111821;--arena-red-edge:#a22536;}
+#onlineGameScreen.arena-duel-view[data-arena-board-theme="sky"],#arenaBoardThemeDialog [data-board-theme="sky"]{--arena-board:#b4d8f4;--arena-board-light:#cce7fa;--arena-board-dark:#85b9e5;--arena-board-grid:#3c648c;--arena-board-edge:#87c9ff;--arena-black-edge:#111821;--arena-red-edge:#a22536;}
+#onlineGameScreen.arena-duel-view[data-arena-board-theme="jade"],#arenaBoardThemeDialog [data-board-theme="jade"]{--arena-board:#a8d2bd;--arena-board-light:#c9e7d3;--arena-board-dark:#7fb7a2;--arena-board-grid:#416f5e;--arena-board-edge:#aad8b4;--arena-black-edge:#111821;--arena-red-edge:#a22536;}
+#onlineGameScreen.arena-duel-view[data-arena-board-theme="violet"],#arenaBoardThemeDialog [data-board-theme="violet"]{--arena-board:#ccbce2;--arena-board-light:#e6d8f3;--arena-board-dark:#b4a0cf;--arena-board-grid:#695784;--arena-board-edge:#d8b8f2;--arena-black-edge:#111821;--arena-red-edge:#a22536;}
+#onlineGameScreen.arena-duel-view[data-arena-board-theme="night"],#arenaBoardThemeDialog [data-board-theme="night"]{--arena-board:#344860;--arena-board-light:#4b5e7d;--arena-board-dark:#26374e;--arena-board-grid:#91a6c6;--arena-board-edge:#e4bf70;--arena-black-edge:#99aabe;--arena-red-edge:#ff9fae;}
+#onlineGameScreen.arena-duel-view[data-arena-board-theme="white"],#arenaBoardThemeDialog [data-board-theme="white"]{--arena-board:#ffffff;--arena-board-light:#ffffff;--arena-board-dark:#f3f5f7;--arena-board-grid:#8b929c;--arena-board-edge:#d7dde5;--arena-black-edge:#10151d;--arena-red-edge:#a22536;}
+
+#onlineGameScreen.arena-duel-view[data-arena-board-theme] #onlineBoard{
+ background:linear-gradient(115deg,var(--arena-board-dark),var(--arena-board-light) 36%,var(--arena-board) 86%)!important;
+ border-color:var(--arena-board-edge)!important;box-shadow:inset 0 0 0 4px #0002,0 5px 13px #0005!important
+}
+#onlineGameScreen.arena-duel-view[data-arena-board-theme] #onlineBoard .cell::before,
+#onlineGameScreen.arena-duel-view[data-arena-board-theme] #onlineBoard .cell::after{background:var(--arena-board-grid)}
+#onlineGameScreen.arena-duel-view[data-arena-board-theme] #onlineBoard .stone.black{border-color:var(--arena-black-edge)}
+#onlineGameScreen.arena-duel-view[data-arena-board-theme] #onlineBoard .stone.red{border-color:var(--arena-red-edge)}
+#onlineGameScreen.arena-duel-view #onlineBoard .stone.last-move{outline:none}
+#onlineGameScreen.arena-duel-view[data-arena-board-theme] #onlineBoard.spectator-mopyon-board .cell{border-color:var(--arena-board-grid)!important}
+#onlineGameScreen.arena-duel-view[data-arena-board-theme="night"] .spectator-mopyon-mark.mark-x{color:#a0d6ff}
+#onlineGameScreen.arena-duel-view[data-arena-board-theme="night"] .spectator-mopyon-mark.mark-o{color:#ffb5bf}
+#onlineGameScreen.arena-duel-view #arenaDuelActions #arenaBoardThemeOpen{flex:0 0 46px;min-width:46px;color:#f4cf83;background:#26344c;border-color:#526487;display:grid;place-items:center}
+#arenaBoardThemeOpen svg{width:20px;height:20px;pointer-events:none}
+#arenaBoardThemeDialog:not([open]){display:none!important}
+#arenaBoardThemeDialog[open]{display:block;position:fixed;inset:auto 0 0;width:min(424px,100%);max-width:100%;max-height:calc(100dvh - 16px);overflow:auto;box-sizing:border-box;margin:0 auto;padding:14px 12px max(14px,env(safe-area-inset-bottom));border:1px solid #6b6048;border-radius:16px 16px 0 0;background:#18263c;color:#f1f4fa;box-shadow:0 -10px 30px #0009}
+#arenaBoardThemeDialog::backdrop{background:#03091488}
+#arenaBoardThemeDialog .arena-theme-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px}
+#arenaBoardThemeDialog .arena-theme-head h2{margin:0;font-size:16px;color:#f4ce7b;line-height:1.3;text-align:left}
+#arenaBoardThemeDialog .arena-theme-head p{margin:3px 0 0;font-size:11px;color:#afbed4;text-align:left}
+#arenaBoardThemeDialog #arenaBoardThemeClose{background:#22324c;border:1px solid #52627d;color:#d9e5fa;border-radius:7px;width:36px;height:36px;padding:0;font-size:22px;display:grid;place-items:center}
+#arenaBoardThemeDialog .arena-theme-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#arenaBoardThemeDialog .arena-theme-choice{display:grid;gap:5px;min-width:0;margin:0;padding:6px;background:#101a2d;border:1px solid #3c4c68;border-radius:9px;color:#dbe7fa;text-align:left;font-size:11px;font-weight:650;line-height:1.3}
+#arenaBoardThemeDialog .arena-theme-choice[aria-pressed="true"]{border-color:#f0ca72;box-shadow:inset 0 0 0 1px #f0ca72;color:#ffdc8d;background:#302b24}
+#arenaBoardThemeDialog .arena-theme-choice:last-child{grid-column:2}
+#arenaBoardThemeDialog .arena-theme-swatch{display:block;position:relative;width:100%;aspect-ratio:1.75;border-radius:5px;border:1px solid #ffffff3b;overflow:hidden;background-image:linear-gradient(to right,var(--arena-board-grid) 1px,transparent 1px),linear-gradient(to bottom,var(--arena-board-grid) 1px,transparent 1px),linear-gradient(115deg,var(--arena-board-dark),var(--arena-board-light) 36%,var(--arena-board) 86%);background-size:12px 12px,12px 12px,100% 100%;background-position:center}
+#arenaBoardThemeDialog .arena-theme-swatch::before,#arenaBoardThemeDialog .arena-theme-swatch::after{content:"";position:absolute;top:33%;width:15px;height:15px;border-radius:50%;box-shadow:0 1px 2px #0005;box-sizing:border-box}
+#arenaBoardThemeDialog .arena-theme-swatch::before{left:27%;top:26%;border:1px solid var(--arena-black-edge);background:radial-gradient(circle at 33% 27%,#4f5360,#151820 69%,#08090e)}
+#arenaBoardThemeDialog .arena-theme-swatch::after{left:51%;top:48%;border:1px solid var(--arena-red-edge);background:radial-gradient(circle at 35% 25%,#ff9d8c,#df4051 63%,#a62235)}
 </style>
 </head>
 
@@ -4230,7 +4269,8 @@ td, th { overflow-wrap: anywhere; }
         <strong id="arenaMatchKind">Match an dirèk</strong><span>👁 <span id="arenaSpectatorViewers">— ap gade</span></span>
     </div>
     <div id="arenaDuelMedia" class="arena-duel-only"><button id="arenaDuelCamera" type="button" aria-pressed="false">📹 Kamera OFF</button><button id="arenaDuelMic" type="button" aria-pressed="false">🎙 Mikwo OFF</button></div>
-    <div id="arenaDuelActions" class="arena-duel-only"><button id="arenaDuelUndo" type="button" disabled>↩ Rejwe dènye pion</button><button id="arenaDuelLeave" type="button">↪ Kite match</button></div>
+    <div id="arenaDuelActions" class="arena-duel-only"><button id="arenaDuelUndo" type="button" disabled>↩ Rejwe dènye pion</button><button id="arenaBoardThemeOpen" type="button" aria-label="Chwazi koulè tablo" aria-haspopup="dialog" aria-controls="arenaBoardThemeDialog" aria-expanded="false" title="Chwazi koulè tablo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18h1.5a1.8 1.8 0 0 0 1.2-3.2 1.8 1.8 0 0 1 1.2-3.2H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="10" cy="6.8" r=".8"/><circle cx="14" cy="6.8" r=".8"/><circle cx="17" cy="10" r=".8"/></svg></button><button id="arenaDuelLeave" type="button">↪ Kite match</button></div>
+    <dialog id="arenaBoardThemeDialog" aria-labelledby="arenaBoardThemeTitle"><div class="arena-theme-head"><div><h2 id="arenaBoardThemeTitle">Chwazi koulè tablo ou</h2><p>Sèlman pou ou</p></div><button id="arenaBoardThemeClose" type="button" aria-label="Fèmen">×</button></div><div class="arena-theme-choices"><button class="arena-theme-choice" type="button" data-board-theme="gold" aria-pressed="true"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Bwa lò</span></button><button class="arena-theme-choice" type="button" data-board-theme="silver" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Gris ajan</span></button><button class="arena-theme-choice" type="button" data-board-theme="sky" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Ble syèl</span></button><button class="arena-theme-choice" type="button" data-board-theme="jade" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Vèt jad</span></button><button class="arena-theme-choice" type="button" data-board-theme="violet" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Vyolèt</span></button><button class="arena-theme-choice" type="button" data-board-theme="night" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Nwa Premium</span></button><button class="arena-theme-choice" type="button" data-board-theme="white" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Blan</span></button></div></dialog>
     <div id="arenaSpectatorScore" class="arena-spectator-only" aria-label="Score ak tan match la">
         <div class="arena-seat"><div class="arena-player-name"><span id="arenaPlayer1Name">Jwè 1</span> <span id="arenaPlayer1Grade" class="arena-grade"></span></div><div class="arena-clock"><span id="arenaPlayer1Mark">⚫</span> <b id="arenaPlayer1Clock">--:--</b></div></div>
         <div class="arena-total"><span id="arenaPlayer1Score">0</span><i>:</i><span id="arenaPlayer2Score">0</span></div>
@@ -4550,6 +4590,7 @@ function showScreen(id) {
     }
     if(id!=="onlineScreen"){const inviteDialog=document.getElementById("flashDirectInviteDialog");if(inviteDialog?.open)inviteDialog.close();closeFlashSearchSettings();}
     if(id!=="flashParyajScreen"){const paryajDialog=document.getElementById("flashParyajDialog");if(paryajDialog?.open)paryajDialog.close();}
+    if(id!=="onlineGameScreen"||onlineConnectionMode==="spectator"||!Number(onlinePlayer)){const themeDialog=document.getElementById("arenaBoardThemeDialog");if(themeDialog?.open)themeDialog.close();}
     screens.forEach(function(screen) {
         screen.classList.remove("active");
     });
@@ -4563,6 +4604,7 @@ function showScreen(id) {
             target.classList.toggle("spectator-match-view",watching);
             target.classList.toggle("arena-duel-view",!watching&&Number(onlinePlayer)>0);
             if(!watching&&Number(onlinePlayer)>0){
+                loadArenaBoardTheme();
                 if(arenaDuelRoom!==onlineRoom){arenaDuelRoom=onlineRoom;arenaSpectatorHasState=false;arenaSpectatorStats={};arenaSpectatorCount=0;}
                 const camera=document.getElementById('onlineMatchCameraPanel'),result=document.getElementById('onlineResult'),comms=document.getElementById('tournamentMatchComms');
                 if(camera&&result&&camera.parentElement!==result.parentElement)result.parentElement.insertBefore(camera,result);
@@ -8730,6 +8772,36 @@ function updateUndoUI() {
     actions.appendChild(request);
 }
 
+function arenaBoardThemeKey(){
+    return 'flash_arena_board_theme_v1:'+String(currentPlayerId||currentUsername||'local');
+}
+function applyArenaBoardTheme(theme,save=false){
+    const allowed=['gold','silver','sky','jade','violet','night','white'];
+    const chosen=allowed.includes(theme)?theme:'gold';
+    const screen=document.getElementById('onlineGameScreen');
+    if(screen)screen.dataset.arenaBoardTheme=chosen;
+    document.querySelectorAll('#arenaBoardThemeDialog [data-board-theme]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.boardTheme===chosen)));
+    if(save){try{localStorage.setItem(arenaBoardThemeKey(),chosen);}catch(e){}}
+    return chosen;
+}
+function loadArenaBoardTheme(){
+    let theme='gold';try{theme=localStorage.getItem(arenaBoardThemeKey())||'gold';}catch(e){}
+    applyArenaBoardTheme(theme);
+}
+document.getElementById('arenaBoardThemeOpen')?.addEventListener('click',()=>{
+    const dialog=document.getElementById('arenaBoardThemeDialog');
+    if(!arenaPlayerActive()||!document.getElementById('onlineGameScreen')?.classList.contains('active')||!dialog||dialog.open)return;
+    dialog.showModal();
+    document.getElementById('arenaBoardThemeOpen').setAttribute('aria-expanded','true');
+});
+document.getElementById('arenaBoardThemeClose')?.addEventListener('click',()=>document.getElementById('arenaBoardThemeDialog')?.close());
+document.getElementById('arenaBoardThemeDialog')?.addEventListener('click',event=>{
+    const dialog=event.currentTarget;
+    if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();return;}
+    const choice=event.target.closest('[data-board-theme]');
+    if(choice&&arenaPlayerActive()){applyArenaBoardTheme(choice.dataset.boardTheme,true);dialog.close();}
+});
+document.getElementById('arenaBoardThemeDialog')?.addEventListener('close',()=>document.getElementById('arenaBoardThemeOpen')?.setAttribute('aria-expanded','false'));
 function updateArenaDuelControls(){
     if(!arenaPlayerActive())return;
     const camera=document.getElementById('arenaDuelCamera'),mic=document.getElementById('arenaDuelMic'),undo=document.getElementById('arenaDuelUndo');
