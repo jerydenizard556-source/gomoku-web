@@ -105,7 +105,7 @@
   function renderLive(list){
    const root=$('ticLive');if(!root)return;
    root.innerHTML=list.length?list.map(m=>'<div class="mrjg-status" style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin:6px 0"><span>'+esc(m.player1)+' vs '+esc(m.player2)+'</span><button type="button" data-watch="'+esc(m.room)+'">Gade</button></div>').join(''):'<p class="mrjg-muted">Pa gen match Mopyon an dirèk kounye a.</p>';
-   root.querySelectorAll('[data-watch]').forEach(b=>b.onclick=()=>send({type:'mopyon_watch',room:b.dataset.watch}));
+   root.querySelectorAll('[data-watch]').forEach(b=>b.onclick=()=>{if(typeof window.flashWatchMatch==='function')window.flashWatchMatch(b.dataset.watch,'mrjGamesScreen');else send({type:'mopyon_watch',room:b.dataset.watch});});
   }
   function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   function enterOnline(d,spectator=false){
