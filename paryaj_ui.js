@@ -1,17 +1,18 @@
 /* Isolated Paryaj test screen. No fake records, no local balance, no real payments. */
 (() => {
  const root=document.getElementById('flashParyajScreen'),dialog=document.getElementById('flashParyajDialog'),body=document.getElementById('flashParyajDialogBody'),title=document.getElementById('flashParyajDialogTitle'),notice=document.getElementById('flashParyajNotice');
- let owner=null,sessionOwner=null,enabled=false,records=[],players=[],invite=null;
+ let owner=null,sessionOwner=null,enabled=false,records=[],players=[],invite=null,withdrawQuote=null;
  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
  const me=()=>accountConnected&&accountToken?String(currentPlayerId):null;
  const sid=()=>accountConnected&&accountToken?accountToken:null;
- function sync(){if(me()!==owner||sid()!==sessionOwner){owner=me();sessionOwner=sid();enabled=false;records=[];players=[];invite=null;clearBalances();if(dialog.open)dialog.close();if(incoming.open)incoming.close();render();}return !!owner;}
+ function sync(){if(me()!==owner||sid()!==sessionOwner){owner=me();sessionOwner=sid();enabled=false;records=[];players=[];invite=null;withdrawQuote=null;clearBalances();if(dialog.open)dialog.close();if(incoming.open)incoming.close();render();}return !!owner;}
  function clearBalances(){document.getElementById('flashParyajHTG').textContent='— HTG';document.getElementById('flashParyajUSD').textContent='— USD';}
  function send(data){if(!sync())return false;const token=sessionOwner;connectServer(()=>{if(token===sid()&&socket?.readyState===WebSocket.OPEN)socket.send(JSON.stringify(data));});return true;}
  function refresh(){if(!sync())return;send({type:'paryaj_status'});}
  function button(text,fn){const b=el('button','action mild',text);b.type='button';b.addEventListener('click',fn);return b;}
  function render(){
   document.getElementById('flashParyajCreate').disabled=!enabled;
+  document.getElementById('flashParyajWithdraw').disabled=!enabled;
   document.getElementById('flashParyajInitial').textContent=(String(currentUsername||'J').trim()[0]||'J').toUpperCase();
   const available=document.getElementById('flashParyajAvailable'),pending=document.getElementById('flashParyajPendingCards'),finished=document.getElementById('flashParyajFinishedCards');
   available.replaceChildren();pending.replaceChildren();finished.replaceChildren();
@@ -36,15 +37,42 @@
   form.onsubmit=e=>{e.preventDefault();if(!opponent.value||!box.checked||!enabled)return;submit.disabled=true;send({type:'paryaj_invite',terms_accepted:true,target_player_id:Number(opponent.value),currency:currency.value,stake:stake.value,game_type:game.value,series_limit:Number(series.value),duration_minutes:Number(duration.value),board_size:game.value==='mopyon'?3:Number(board.value)});dialog.close();};
  }
  const incoming=el('dialog','flash-paryaj-incoming');document.body.append(incoming);incoming.addEventListener('cancel',()=>{if(invite){send({type:'paryaj_response',invitation_id:invite.invitation_id,accepted:false});invite=null;}});
+ function withdraw(){
+  if(!sync()||!enabled)return;
+  withdrawQuote=null;title.textContent='Retrait HTG · test';body.replaceChildren();
+  const form=el('form','paryaj-test-form');
+  const network=field(form,'Réseau',select([['moncash','MonCash'],['natcash','NatCash']]));
+  const amount=el('input');amount.type='number';amount.min='25';amount.max='1000';amount.step='1';amount.required=true;
+  field(form,'Montant que tu reçois (HTG)',amount);
+  form.append(el('p','muted','Numéro de démonstration uniquement. Aucun transfert réel. Les frais seront affichés avant confirmation. Les USD doivent être convertis en HTG avant un retrait.'));
+  const submit=el('button','action','Voir les frais');submit.type='submit';form.append(submit);body.append(form);
+  form.onsubmit=e=>{e.preventDefault();submit.disabled=true;send({type:'paryaj_withdraw_quote',network:network.value,amount:amount.value});};
+  if(!dialog.open)dialog.showModal();
+ }
+ function showWithdrawalQuote(q){
+  if(q.test_only!==true||!dialog.open)return;
+  withdrawQuote=q;title.textContent='Vérifier le retrait';body.replaceChildren(
+   el('p','',q.network+' · numéro de simulation '+q.receiver),
+   el('p','','Montant reçu : '+q.amount+' HTG'),
+   el('p','','Frais : '+q.fee+' HTG'),
+   el('div','amount','Total débité : '+q.total+' HTG'),
+   el('p','muted','Aucun transfert réel. Le devis expire après 5 minutes.')
+  );
+  const yes=button('Confirmer le retrait test',()=>{if(withdrawQuote!==q)return;yes.disabled=true;send({type:'paryaj_withdraw_confirm',withdrawal_id:q.withdrawal_id,accepted:true});});
+  body.append(yes,button('Annuler',()=>{withdrawQuote=null;dialog.close();}));
+ }
  function receive(d){if(!sync())return;invite=d;incoming.replaceChildren(el('h2','','Invitation Paryaj · test'),el('p','',String(d.opponent||'Adversaire')),el('p','',summarize(d.terms)),el('p','','Le jeu ne commence qu’après réservation confirmée des deux mises.'));
   const yes=button('Accepter les conditions',()=>{if(invite!==d)return;invite=null;incoming.close();send({type:'paryaj_response',invitation_id:d.invitation_id,accepted:true,terms_accepted:true});});const no=button('Refuser',()=>{if(invite!==d)return;invite=null;incoming.close();send({type:'paryaj_response',invitation_id:d.invitation_id,accepted:false});});incoming.append(yes,no);if(!incoming.open)incoming.showModal();}
  window.flashParyajSocket=function(d){if(!sync())return;if(d.type==='server_config'){enabled=false;clearBalances();render();if(root.classList.contains('active'))refresh();return;}if(d.type==='online_players'){players=d.players||[];render();return;}if(d.type==='paryaj_status_result'){enabled=d.enabled===true&&d.test_only===true;render();notice.textContent=enabled?'Portefeuille test synchronisé avec le serveur.':'Service non activé pour ce compte.';if(enabled){requestOnlinePlayers();send({type:'paryaj_history'});send({type:'paryaj_balance'});}return;}
   if(d.type==='paryaj_balance_result'&&enabled){const b=d.balances||{};for(const c of ['HTG','USD']){const v=String(b[c]??'');document.getElementById('flashParyaj'+c).textContent=/^\d+(\.\d{1,2})?$/.test(v)?v+' '+c:'— '+c;}return;}
   if(d.type==='paryaj_history_result'&&enabled){records=d.records||[];render();return;}
+  if(d.type==='paryaj_withdraw_quote_result'&&enabled){showWithdrawalQuote(d.quote);return;}
+  if(d.type==='paryaj_withdraw_confirm_result'&&enabled){if(d.withdrawal?.test_only===true){withdrawQuote=null;if(dialog.open){title.textContent='Retrait test';body.replaceChildren(el('p','',d.withdrawal.status==='completed'?'Retrait simulé terminé. Aucun transfert réel.':'Statut : '+d.withdrawal.status));}send({type:'paryaj_balance'});}return;}
   if(d.type==='paryaj_invitation'){receive(d);return;}
   if(d.type==='paryaj_error'||d.type==='paryaj_notice'){notice.textContent=String(d.message||'');if(!root.classList.contains('active')&&d.type==='paryaj_error')alert(notice.textContent);if(enabled&&d.type==='paryaj_notice'){send({type:'paryaj_history'});send({type:'paryaj_balance'});}}
  };
  document.getElementById('flashParyajCreate').onclick=()=>create();document.getElementById('flashParyajRefresh').onclick=refresh;
+ document.getElementById('flashParyajWithdraw').onclick=withdraw;
  document.getElementById('flashParyajClose').onclick=()=>dialog.close();document.getElementById('flashParyajBack').onclick=()=>showAccountMenu();
  window.openFlashParyajScreen=()=>{if(!sync()){showScreen('accountScreen');return;}showScreen('flashParyajScreen');notice.textContent='Connexion au service…';refresh();};
  render();
