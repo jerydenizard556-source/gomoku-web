@@ -2682,6 +2682,24 @@ td, th { overflow-wrap: anywhere; }
 @media(max-width:620px){#flashParyajScreen .window{min-height:0}#flashParyajScreen .top{padding:13px 14px}#flashParyajScreen .brand{font-size:17px}#flashParyajScreen .top-end{gap:7px}#flashParyajScreen .main{padding:17px 14px}#flashParyajScreen .window h1{font-size:25px}#flashParyajScreen .heading{gap:7px}#flashParyajScreen .heading .action{padding:10px;font-size:11px}#flashParyajScreen .track-grid{grid-template-columns:1fr}#flashParyajScreen .lane{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px}#flashParyajScreen .lane-title,#flashParyajScreen .lane .empty{grid-column:1/-1}#flashParyajScreen .lane.done,#flashParyajScreen .lane.wait{grid-template-columns:1fr}#flashParyajScreen .track-wallet{padding:12px}#flashParyajScreen .foot{padding:12px 14px}#flashParyajScreen .dialog select,#flashParyajScreen .dialog input{font-size:16px}}
 @media(max-width:390px){#flashParyajScreen .profile{display:none}#flashParyajScreen .brand{font-size:16px}#flashParyajScreen .demo{font-size:10px;padding:4px 6px}#flashParyajScreen .heading .action{padding:9px}#flashParyajScreen .window h1{font-size:22px}#flashParyajScreen .track-wallet .amount{font-size:19px}#flashParyajScreen .lane{grid-template-columns:1fr}#flashParyajScreen .ticket .avatar{display:grid}#flashParyajScreen .top-left{gap:6px}#flashParyajScreen .top{padding:10px}}
 </style>
+<style id="spectator-viewer-fix">
+#spectatorScreen .live-match-button{display:flex!important;flex-direction:column;align-items:flex-start;gap:7px;text-align:left!important;white-space:normal}
+#spectatorScreen .live-match-button .spectator-match-game{color:#e7c66b;font-weight:800;font-size:12px}
+#spectatorScreen .live-match-button strong{font-size:15px;overflow-wrap:anywhere}
+#spectatorScreen .live-match-button span{font-size:12px;color:#b8c7e4}
+#spectatorScreen .live-match-button:disabled{opacity:.65;cursor:wait}
+#onlineGameScreen .spectator-camera-layout #onlineTournamentRemoteCameras{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#onlineGameScreen .spectator-camera-placeholder{min-width:0;width:100%;min-height:112px;box-sizing:border-box;border:2px solid #31517e;border-radius:10px;background:#08162d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px;color:#e7edff;text-align:center;overflow-wrap:anywhere}
+#onlineGameScreen .spectator-camera-placeholder span{font-size:11px;color:#9eabc0}
+#onlineGameScreen #spectatorEnableAudio{grid-column:1/-1;justify-self:center;padding:8px 12px}
+#onlineGameScreen #spectatorEnableAudio[hidden]{display:none!important}
+#onlineGameScreen #onlineBoard.spectator-mopyon-board{width:min(100%,380px)!important;max-width:380px!important}
+#onlineGameScreen .spectator-mopyon-board .cell{display:grid;place-items:center;cursor:default}
+#onlineGameScreen .spectator-mopyon-mark{font-weight:900;font-size:clamp(30px,12vw,74px);line-height:1;text-shadow:none}
+#onlineGameScreen .spectator-mopyon-mark.mark-x{color:#167bdf}
+#onlineGameScreen .spectator-mopyon-mark.mark-o{color:#e93750}
+#onlineGameScreen .spectator-mopyon-board .spectator-winning-cell{background:rgba(46,204,113,.24)!important}
+</style>
 </head>
 
 <body>
@@ -3955,6 +3973,7 @@ td, th { overflow-wrap: anywhere; }
         <div id="onlineSpectatorCount" class="spectator-count">
             👁️ Spectateurs : 0
         </div>
+        <button id="spectatorEnableAudio" type="button" class="tournament-secondary" hidden>🔊 Activer le son</button>
 
         <div class="room">
 
@@ -4213,7 +4232,7 @@ document.getElementById('dashboardChallengeCard')?.addEventListener('click',open
 document.getElementById('dashboardOnlineCard')?.addEventListener('click',()=>document.getElementById('accountOnlineBtn')?.click());
 document.getElementById('dashboardFriendCard')?.addEventListener('click',()=>document.getElementById('accountOnlineBtn')?.click());
 document.getElementById('dashboardRobotCard')?.addEventListener('click',()=>showScreen('localScreen'));
-document.getElementById('dashboardSpectatorCard')?.addEventListener('click',()=>document.getElementById('accountOnlineBtn')?.click());
+document.getElementById('dashboardSpectatorCard')?.addEventListener('click',()=>openSpectatorList('accountMenuScreen'));
 document.getElementById('dashboardRankingBtn')?.addEventListener('click',openRankingScreen);
 document.getElementById('dashboardRankingCard')?.addEventListener('click',openRankingScreen);
 document.getElementById('dashboardDepositUsd')?.addEventListener('click',openWalletFromDashboard);
@@ -4268,9 +4287,23 @@ function showScreen(id) {
    TABLEAU
 ================================================== */
 
-function createBoard(container, clickFunction) {
+function preserveOnlineBoardControls(container){
+    if(container?.id!=='onlineBoard')return;
+    const home=document.querySelector('#onlineGameScreen .game-info');
+    for(const id of ['rematchBox','undoBox']){
+        const control=document.getElementById(id);
+        if(home&&control&&container.contains(control))home.appendChild(control);
+    }
+}
+function createBoard(container, clickFunction, boardSize=BOARD_SIZE) {
 
+    preserveOnlineBoardControls(container);
     container.innerHTML = "";
+    if(container.id==='onlineBoard'){
+        const mopyon=boardSize===3;
+        container.classList.toggle('spectator-mopyon-board',mopyon);
+        document.getElementById('onlineGameScreen')?.classList.toggle('spectator-mopyon-view',mopyon);
+    }
 
     const empty =
         document.createElement("div");
@@ -4281,9 +4314,9 @@ function createBoard(container, clickFunction) {
         document.createElement("div");
 
     letters.className = "letters";
-    letters.style.gridTemplateColumns = `repeat(${BOARD_SIZE}, minmax(0, 1fr))`;
+    letters.style.gridTemplateColumns = `repeat(${boardSize}, minmax(0, 1fr))`;
 
-    for (let i = 0; i < BOARD_SIZE; i++) {
+    for (let i = 0; i < boardSize; i++) {
 
         const letter =
             document.createElement("span");
@@ -4300,9 +4333,9 @@ function createBoard(container, clickFunction) {
         document.createElement("div");
 
     numbers.className = "numbers";
-    numbers.style.gridTemplateRows = `repeat(${BOARD_SIZE}, minmax(0, 1fr))`;
+    numbers.style.gridTemplateRows = `repeat(${boardSize}, minmax(0, 1fr))`;
 
-    for (let i = 1; i <= BOARD_SIZE; i++) {
+    for (let i = 1; i <= boardSize; i++) {
 
         const number =
             document.createElement("span");
@@ -4318,29 +4351,29 @@ function createBoard(container, clickFunction) {
         document.createElement("div");
 
     board.className = "board";
-    board.style.gridTemplateColumns = `repeat(${BOARD_SIZE}, minmax(0, 1fr))`;
-    board.style.gridTemplateRows = `repeat(${BOARD_SIZE}, minmax(0, 1fr))`;
+    board.style.gridTemplateColumns = `repeat(${boardSize}, minmax(0, 1fr))`;
+    board.style.gridTemplateRows = `repeat(${boardSize}, minmax(0, 1fr))`;
     board.tabIndex = 0;
     board.setAttribute("role", "grid");
-    board.setAttribute("aria-label", "Tablo Gomoku. Flèch yo deplase; Enter oswa Espas pou jwe.");
+    board.setAttribute("aria-label", boardSize===3?"Tablo Mopyon 3×3 · Spectateur":"Tablo Gomoku. Flèch yo deplase; Enter oswa Espas pou jwe.");
     board.title = "Peze Tab pou chwazi tablo a. Flèch yo deplase; Enter/Espas mete pyès la.";
-    let selectedRow = Math.floor(BOARD_SIZE / 2);
-    let selectedCol = Math.floor(BOARD_SIZE / 2);
+    let selectedRow = Math.floor(boardSize / 2);
+    let selectedCol = Math.floor(boardSize / 2);
     const updateKeyboardSelection = () => {
         board.querySelectorAll(".cell.keyboard-selected").forEach(el => el.classList.remove("keyboard-selected"));
-        const selected = board.children[selectedRow * BOARD_SIZE + selectedCol];
+        const selected = board.children[selectedRow * boardSize + selectedCol];
         if (selected && selected.classList.contains("cell")) selected.classList.add("keyboard-selected");
     };
     board.addEventListener("keydown", event => {
         const moves = {ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1]};
         if (moves[event.key]) {
             event.preventDefault();
-            selectedRow = Math.max(0, Math.min(BOARD_SIZE - 1, selectedRow + moves[event.key][0]));
-            selectedCol = Math.max(0, Math.min(BOARD_SIZE - 1, selectedCol + moves[event.key][1]));
+            selectedRow = Math.max(0, Math.min(boardSize - 1, selectedRow + moves[event.key][0]));
+            selectedCol = Math.max(0, Math.min(boardSize - 1, selectedCol + moves[event.key][1]));
             updateKeyboardSelection();
         } else if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
-            const selected = board.children[selectedRow * BOARD_SIZE + selectedCol];
+            const selected = board.children[selectedRow * boardSize + selectedCol];
             if (selected && selected.classList.contains("cell")) selected.click();
         }
     });
@@ -4353,9 +4386,9 @@ function createBoard(container, clickFunction) {
         updateKeyboardSelection();
     });
 
-    for (let row = 0; row < BOARD_SIZE; row++) {
+    for (let row = 0; row < boardSize; row++) {
 
-        for (let col = 0; col < BOARD_SIZE; col++) {
+        for (let col = 0; col < boardSize; col++) {
 
             const cell =
                 document.createElement("div");
@@ -6186,6 +6219,15 @@ let onlineUndoRequest = null;
 let onlineSessionToken = null;
 
 let onlineConnectionMode = null;
+let spectatorListReturnScreen='accountMenuScreen';
+let spectatorOrigin='spectatorScreen';
+let spectatorGameType='gomoku';
+let spectatorRequestedRoom=null;
+let spectatorRequestSocket=null;
+let spectatorWatchTimer=null;
+let spectatorRefreshTimer=null;
+let spectatorRejoinPending=false;
+const spectatorCameraPlayers=new Map();
 
 let reconnectTimer = null;
 let reconnectAttempts = 0;
@@ -6436,54 +6478,121 @@ document
    REGARDER UN MATCH
 ================================================== */
 
-document
-    .getElementById("spectatorModeBtn")
-    .addEventListener(
-        "click",
-        function() {
-
-            onlineConnectionMode = "spectator-list";
-            onlinePlayer = 0;
-            onlineRoom = null;
-            onlineSessionToken = null;
-            onlineBoardState = {};
-            onlinePlayersState = {};
-            onlineRematchRequest = null;
-            onlineLastMove = null;
-
-            const list = document.getElementById("liveMatchList");
-            const error = document.getElementById("spectatorError");
-
-            if (list) {
-                list.innerHTML = '<div class="live-empty">🔎 Recherche des matchs en direct...</div>';
-            }
-
-            if (error) {
-                error.textContent = "";
-            }
-
-            showScreen("spectatorScreen");
-
-            connectServer(function() {
-
-                if (socket && socket.readyState === WebSocket.OPEN) {
-                    socket.send(JSON.stringify({
-                        type: "live_matches"
-                    }));
-                }
-            });
-        }
-    );
-
-document
-    .getElementById("spectatorBack")
-    .addEventListener(
-        "click",
-        function() {
-            closeOnlineConnection();
-            showScreen("onlineScreen");
-        }
-    );
+function spectatorNotice(message){
+    const id=spectatorOrigin==='mrjGamesScreen'?'ticNotice':spectatorOrigin==='tournamentScreen'?'tournamentMessage':spectatorOrigin==='championshipScreen'?'championshipNotice':'spectatorError';
+    const note=document.getElementById(id)||document.getElementById('spectatorError');
+    if(note)note.textContent=message||'';
+}
+function clearSpectatorWatchRequest(){
+    spectatorRequestedRoom=null;spectatorRequestSocket=null;
+    if(spectatorWatchTimer){clearTimeout(spectatorWatchTimer);spectatorWatchTimer=null;}
+    document.querySelectorAll('#liveMatchList .live-match-button').forEach(b=>b.disabled=false);
+}
+function stopSpectatorRefresh(){
+    if(spectatorRefreshTimer){clearInterval(spectatorRefreshTimer);spectatorRefreshTimer=null;}
+}
+function refreshSpectatorMatches(){
+    if(!accountConnected||!document.getElementById('spectatorScreen')?.classList.contains('active'))return;
+    connectServer(()=>{
+        if(accountConnected&&socket?.readyState===WebSocket.OPEN&&!restoringAccountSession&&document.getElementById('spectatorScreen')?.classList.contains('active'))socket.send(JSON.stringify({type:'live_matches'}));
+    });
+}
+function openSpectatorList(from='accountMenuScreen'){
+    if(!accountConnected){openAuth('login');return;}
+    // Don't discard an existing active player session merely to open the list.
+    if(onlinePlayer&&onlineRoom&&!onlineGameOver){showScreen('onlineGameScreen');return;}
+    if(onlineConnectionMode==='spectator')leaveCurrentOnlineMatch();
+    spectatorListReturnScreen=from;spectatorOrigin='spectatorScreen';
+    clearSpectatorWatchRequest();stopSpectatorRefresh();
+    onlineConnectionMode='spectator-list';onlinePlayer=0;onlineRoom=null;onlineSessionToken=null;
+    spectatorRejoinPending=false;
+    const list=document.getElementById('liveMatchList');
+    if(list)list.innerHTML='<div class="live-empty">Recherche des matchs en direct…</div>';
+    spectatorNotice('');showScreen('spectatorScreen');refreshSpectatorMatches();
+    spectatorRefreshTimer=setInterval(()=>{
+        if(!document.getElementById('spectatorScreen')?.classList.contains('active')){stopSpectatorRefresh();return;}
+        if(!spectatorRequestedRoom)refreshSpectatorMatches();
+    },10000);
+}
+function sendSpectatorWatchRequest(){
+    if(!spectatorRequestedRoom||!accountConnected||restoringAccountSession||socket?.readyState!==WebSocket.OPEN)return;
+    if(spectatorRequestSocket===socket)return;
+    spectatorRequestSocket=socket;socket.send(JSON.stringify({type:'watch',room:spectatorRequestedRoom}));
+}
+function requestSpectatorWatch(room,origin='spectatorScreen'){
+    if(!accountConnected){openAuth('login');return;}
+    if(typeof room!=='string'||!room.trim()||spectatorRequestedRoom)return;
+    spectatorOrigin=origin;
+    spectatorRequestedRoom=room.trim().toUpperCase();
+    document.querySelectorAll('#liveMatchList .live-match-button').forEach(b=>b.disabled=true);
+    spectatorNotice('Connexion au match…');
+    spectatorWatchTimer=setTimeout(()=>{
+        clearSpectatorWatchRequest();
+        spectatorNotice('Le serveur ne répond pas encore. Actualise la liste et réessaie.');
+    },90000);
+    connectServer(sendSpectatorWatchRequest);
+}
+window.flashWatchMatch=requestSpectatorWatch;
+function enterSpectatorWatch(data){
+    if(!accountConnected||!data.room)return;
+    // An unsolicited/late acknowledgement must not switch the player to a match.
+    if(spectatorRequestedRoom!==data.room&&!(spectatorRejoinPending&&onlineRoom===data.room)){
+        if(onlineRoom!==data.room&&socket?.readyState===WebSocket.OPEN)socket.send(JSON.stringify({type:'stop_watching',room:data.room}));
+        return;
+    }
+    const originActive=document.getElementById(spectatorOrigin)?.classList.contains('active');
+    const rejoining=spectatorRejoinPending&&onlineRoom===data.room&&document.getElementById('onlineGameScreen')?.classList.contains('active');
+    if(!originActive&&!rejoining){
+        clearSpectatorWatchRequest();spectatorRejoinPending=false;
+        if(socket?.readyState===WebSocket.OPEN)socket.send(JSON.stringify({type:'stop_watching',room:data.room}));
+        return;
+    }
+    clearSpectatorWatchRequest();stopSpectatorRefresh();spectatorRejoinPending=false;spectatorNotice('');
+    closeTournamentVoice();closeTournamentCamera();spectatorCameraPlayers.clear();
+    onlineConnectionMode='spectator';onlinePlayer=0;onlineRoom=data.room;activeTournamentMatchRoom=data.room;onlineSessionToken=null;
+    spectatorGameType=data.game_type==='mopyon'||data.type==='mopyon_watching'?'mopyon':'gomoku';
+    onlineBoardState={};onlinePlayersState={};onlineGameOver=false;onlineDraw=false;onlineAbandonment=false;onlineWinner=null;onlineLastMove=null;onlineRematchRequest=null;onlineUndoRequest=null;onlineWinningLine=null;onlineBlackScore=0;onlineRedScore=0;
+    if(spectatorGameType==='gomoku'&&Number(data.board_size)>=13&&Number(data.board_size)<=20)BOARD_SIZE=Number(data.board_size);
+    const roomLabel=document.getElementById('gameRoomCode');if(roomLabel){roomLabel.textContent=data.room;if(roomLabel.parentElement)roomLabel.parentElement.style.display='none';}
+    const notice=document.getElementById('gameOnlineError');if(notice)notice.textContent='';
+    const camera=document.getElementById('onlineMatchCameraPanel'),result=document.getElementById('onlineResult');
+    if(camera&&result&&camera.parentElement!==result.parentElement)result.parentElement.insertBefore(camera,result);
+    const comms=document.getElementById('tournamentMatchComms'),gameScreen=document.getElementById('onlineGameScreen');
+    if(comms&&gameScreen&&comms.parentElement!==gameScreen)gameScreen.appendChild(comms);
+    const enableAudio=document.getElementById('spectatorEnableAudio');if(enableAudio)enableAudio.hidden=true;
+    showScreen('onlineGameScreen');
+    createBoard(document.getElementById('onlineBoard'),onlineClick,spectatorGameType==='mopyon'?3:BOARD_SIZE);
+    updateOnlineScoreDisplay();updateOnlineStatus();updateOnlineResult();updateRematchUI();updateUndoUI();updateOnlineNewGameButton();
+    startOnlineDisplayTimer();joinTournamentCameraRoom(onlineRoom);showTournamentMatchComms(true);renderSpectatorCameraSlots();
+}
+function spectatorWatchFailed(data){
+    const origin=spectatorOrigin;
+    clearSpectatorWatchRequest();spectatorRejoinPending=false;
+    if(onlineConnectionMode==='spectator'){
+        leaveCurrentOnlineMatch();
+        if(origin==='spectatorScreen')openSpectatorList(spectatorListReturnScreen);
+        else showScreen(origin);
+    }
+    spectatorNotice(data.message||'Match indisponible. Actualise la liste.');
+}
+function resumeSpectatorAfterLogin(){
+    if(!accountConnected)return;
+    if(spectatorRejoinPending&&onlineConnectionMode==='spectator'&&onlineRoom&&document.getElementById('onlineGameScreen')?.classList.contains('active')){
+        const room=onlineRoom;
+        clearSpectatorWatchRequest();
+        requestSpectatorWatch(room,spectatorOrigin);
+    }else if(spectatorRequestedRoom){
+        sendSpectatorWatchRequest();
+    }else if(document.getElementById('spectatorScreen')?.classList.contains('active')){
+        refreshSpectatorMatches();
+    }
+}
+document.getElementById('spectatorModeBtn').addEventListener('click',()=>openSpectatorList('onlineScreen'));
+document.getElementById('spectatorBack').addEventListener('click',()=>{
+    stopSpectatorRefresh();clearSpectatorWatchRequest();spectatorRejoinPending=false;
+    onlineConnectionMode=null;onlinePlayer=null;onlineRoom=null;
+    showScreen(spectatorListReturnScreen);
+});
 
 /* ==================================================
    SALLE D'ATTENTE
@@ -6508,19 +6617,8 @@ document.getElementById("waitingBack").addEventListener("click", function() {
     showScreen("onlineScreen");
 });
 
-document.getElementById("refreshSpectatorBtn").addEventListener("click", function() {
-    if (onlineConnectionMode !== "spectator") {
-        onlineConnectionMode = "spectator-list";
-    }
-    if (socket && socket.readyState === WebSocket.OPEN) {
-        socket.send(JSON.stringify({type:"live_matches"}));
-    } else {
-        connectServer(function() {
-            if (socket && socket.readyState === WebSocket.OPEN) {
-                socket.send(JSON.stringify({type:"live_matches"}));
-            }
-        });
-    }
+document.getElementById('refreshSpectatorBtn').addEventListener('click',()=>{
+    spectatorNotice('');refreshSpectatorMatches();
 });
 
 /* ==================================================
@@ -6787,6 +6885,10 @@ function connectServer(callback) {
                 showAccountMessage("❌ Koneksyon ak sèvè a koupe. Tanpri eseye ankò.", false);
             }
             closeTournamentVoice();
+            if(onlineConnectionMode==='spectator'&&onlineRoom){
+                closeTournamentCamera();spectatorCameraPlayers.clear();clearSpectatorWatchRequest();spectatorRejoinPending=true;
+                const status=document.getElementById('onlineStatus');if(status)status.textContent='Connexion perdue… reconnexion au match.';
+            }
             stopOnlineDisplayTimer();
 
             let savedAccountToken = null;
@@ -6823,7 +6925,11 @@ function connectServer(callback) {
                     JSON.parse(
                         event.data
                     );
-                if (window.MRJTTTBridge && (String(data.type||'').startsWith('ttt_') || String(data.type||'').startsWith('mopyon_') || data.type==='online_players' || data.type==='game_invite' || data.type==='invite_result' || data.type==='error' || data.type==='watch_error' || data.type==='match_cancelled' || (data.type==='state' && data.game_type==='mopyon') || ['camera_peer_list','camera_peer_join','camera_peer_leave','camera_signal','voice_peer_list','voice_peer_join','voice_peer_leave','voice_signal','voice_mute_state'].includes(data.type))) {
+                if(data.type==='watching'||data.type==='mopyon_watching'){enterSpectatorWatch(data);return;}
+                if(data.type==='watch_error'&&(spectatorRequestedRoom||spectatorRejoinPending||onlineConnectionMode==='spectator')){spectatorWatchFailed(data);return;}
+                if((data.type==='state'||data.type==='timer_update')&&onlineConnectionMode==='spectator'&&data.room&&data.room!==onlineRoom)return;
+                if((data.type==='state'||data.type==='timer_update')&&onlineConnectionMode==='spectator-list')return;
+                if (window.MRJTTTBridge && !(onlineConnectionMode==='spectator'&&data.type==='state') && (String(data.type||'').startsWith('ttt_') || String(data.type||'').startsWith('mopyon_') || data.type==='online_players' || data.type==='game_invite' || data.type==='invite_result' || data.type==='error' || data.type==='watch_error' || data.type==='match_cancelled' || (data.type==='state' && data.game_type==='mopyon') || ['camera_peer_list','camera_peer_join','camera_peer_leave','camera_signal','voice_peer_list','voice_peer_join','voice_peer_leave','voice_signal','voice_mute_state'].includes(data.type))) {
                     mrjTttMessageListeners.slice().forEach(function(listener){try{listener(data);}catch(error){console.warn('[MRJ-TTT] listener error',error);}});
                 }
 
@@ -6884,8 +6990,8 @@ function connectServer(callback) {
                     renderTournamentChat(data.messages || []); return;
                 }
                 if (data.type === "tournament_voice_pending") { addTournamentVoicePending(data); return; }
-                if (data.type === "camera_peer_list" && data.room===activeTournamentMatchRoom) { updateTournamentIceServers(data.ice_servers); (data.peers||[]).forEach(peer=>ensureTournamentCameraPeer(peer.peer_id,!!peer.make_offer).catch(e=>console.warn(e))); return; }
-                if (data.type === "camera_peer_join" && data.room===activeTournamentMatchRoom) { updateTournamentIceServers(data.ice_servers); ensureTournamentCameraPeer(data.peer_id,!!data.make_offer).catch(e=>console.warn("Camera peer join:",e)); return; }
+                if (data.type === "camera_peer_list" && data.room===activeTournamentMatchRoom) { updateTournamentIceServers(data.ice_servers); (data.peers||[]).forEach(peer=>{registerSpectatorCameraPlayer(peer);ensureTournamentCameraPeer(peer.peer_id,!!peer.make_offer).catch(e=>console.warn(e));}); return; }
+                if (data.type === "camera_peer_join" && data.room===activeTournamentMatchRoom) { updateTournamentIceServers(data.ice_servers); registerSpectatorCameraPlayer(data); ensureTournamentCameraPeer(data.peer_id,!!data.make_offer).catch(e=>console.warn("Camera peer join:",e)); return; }
                 if (data.type === "camera_peer_leave" && data.room===activeTournamentMatchRoom) { closeTournamentCameraPeer(data.peer_id); return; }
                 if (data.type === "camera_signal" && data.room===activeTournamentMatchRoom) { handleTournamentCameraSignal(data).catch(e=>console.warn("Camera signal:",e)); return; }
                 if (data.type === "voice_peer_list" && data.room===activeTournamentMatchRoom) { updateTournamentIceServers(data.ice_servers); (data.peers||[]).forEach(peer=>{if(peer.muted!==undefined)updateRemoteMicState(peer.peer_id,peer.muted);ensureTournamentVoicePeer(peer.peer_id,!!peer.make_offer).catch(e=>console.warn(e));}); return; }
@@ -7031,6 +7137,8 @@ function connectServer(callback) {
                     const cb = pendingRestoreCallback;
                     pendingRestoreCallback = null;
                     if (typeof cb === "function") cb();
+                    if(data.success)resumeSpectatorAfterLogin();
+                    else {clearSpectatorWatchRequest();spectatorRejoinPending=false;}
                     let resumeTournamentCheckout=false;
                     try { resumeTournamentCheckout=sessionStorage.getItem("mrjery_return_to_tournament")==="1"; if(resumeTournamentCheckout)sessionStorage.removeItem("mrjery_return_to_tournament"); } catch(e) {}
                     if (data.success && resumeTournamentCheckout) openTournamentScreen();
@@ -7094,7 +7202,7 @@ function connectServer(callback) {
 
                     const list = document.getElementById("liveMatchList");
 
-                    if (!list) {
+                    if (!list || !document.getElementById('spectatorScreen')?.classList.contains('active')) {
                         return;
                     }
 
@@ -7115,28 +7223,11 @@ function connectServer(callback) {
                         const button = document.createElement("button");
                         button.type = "button";
                         button.className = "live-match-button";
-                        button.textContent =
-                            "👁️ " +
-                            (match.player1 || "Joueur 1") +
-                            " ⚫ VS 🔴 " +
-                            (match.player2 || "Joueur 2") +
-                            "   •   Spectateurs : " +
-                            Number(match.spectator_count || 0);
-
-                        button.addEventListener("click", function() {
-
-                            onlineConnectionMode = "spectator";
-                            onlinePlayer = 0;
-                            onlineRoom = match.room;
-                            onlineSessionToken = null;
-
-                            if (socket && socket.readyState === WebSocket.OPEN) {
-                                socket.send(JSON.stringify({
-                                    type: "watch",
-                                    room: match.room
-                                }));
-                            }
-                        });
+                        const game=document.createElement('small');game.className='spectator-match-game';game.textContent=match.game_type==='mopyon'?'Mopyon 3×3':'Gomoku';
+                        const names=document.createElement('strong');names.textContent=(match.player1||'Joueur 1')+' VS '+(match.player2||'Joueur 2');
+                        const count=document.createElement('span');count.textContent='👁️ '+Number(match.spectator_count||0)+' spectateur(s)';
+                        button.append(game,names,count);button.disabled=!!spectatorRequestedRoom;
+                        button.addEventListener('click',()=>requestSpectatorWatch(match.room,'spectatorScreen'));
 
                         list.appendChild(button);
                     });
@@ -7392,35 +7483,6 @@ function connectServer(callback) {
                 }
 
                 /* ==================================
-                   SPECTATEUR CONNECTÉ
-                ================================== */
-
-                if (data.type === "watching") {
-
-                    onlineConnectionMode = "spectator";
-                    onlinePlayer = 0;
-                    onlineRoom = data.room;
-                    activeTournamentMatchRoom = data.room;
-                    onlineSessionToken = null;
-
-                    document.getElementById("gameRoomCode").textContent = data.room;
-                    const spectatorRoom = document.getElementById("gameRoomCode");
-                    if (spectatorRoom && spectatorRoom.parentElement) spectatorRoom.parentElement.style.display = "none";
-                    document.getElementById("gameOnlineError").textContent = "";
-
-                    showScreen("onlineGameScreen");
-
-                    createBoard(
-                        document.getElementById("onlineBoard"),
-                        onlineClick
-                    );
-
-                    startOnlineDisplayTimer(); joinTournamentCameraRoom(onlineRoom); showTournamentMatchComms(true);
-                    showTournamentMatchComms(!!activeTournamentMatchRoom);
-                    return;
-                }
-
-                /* ==================================
                    RECONNECT
                 ================================== */
 
@@ -7481,10 +7543,13 @@ function connectServer(callback) {
                     "state"
                 ) {
 
-                    onlineBoardState =
-                        convertServerBoard(
-                            data.board
-                        );
+                    const isMopyonViewer=onlineConnectionMode==='spectator'&&data.game_type==='mopyon';
+                    if(onlineConnectionMode==='spectator')spectatorGameType=isMopyonViewer?'mopyon':'gomoku';
+                    const incomingSize=Array.isArray(data.board)&&data.board.length?data.board.length:BOARD_SIZE;
+                    if(!isMopyonViewer&&incomingSize>=13&&incomingSize<=20&&incomingSize!==BOARD_SIZE){
+                        BOARD_SIZE=incomingSize;createBoard(document.getElementById('onlineBoard'),onlineClick);
+                    }
+                    onlineBoardState=convertServerBoard(data.board);
 
                     renderRoomReactions(data.reactions||[]);
                     onlinePlayersState =
@@ -7562,12 +7627,8 @@ function connectServer(callback) {
                         null;
                     if(activeTournamentMatchRoom)renderTournamentMatchChat(data.chat||[]);
                     observeMrjChatMessages(data.chat||[]);
-                    const incomingSize = Array.isArray(data.board) && data.board.length ? data.board.length : BOARD_SIZE;
-                    if (incomingSize >= 13 && incomingSize <= 20 && incomingSize !== BOARD_SIZE) {
-                        BOARD_SIZE = incomingSize;
-                        const liveBoard = document.getElementById("onlineBoard");
-                        if (liveBoard) createBoard(liveBoard, onlineClick);
-                    }
+                    if(isMopyonViewer&&!document.getElementById('onlineBoard').classList.contains('spectator-mopyon-board'))createBoard(document.getElementById('onlineBoard'),onlineClick,3);
+                    if(onlineConnectionMode==='spectator')renderSpectatorCameraSlots();
 
                     /*
                        IMPORTANT:
@@ -7678,8 +7739,9 @@ function updateOnlineScoreDisplay() {
 
     const blackTimerLabel = document.querySelector("#onlineBlackTimer .timer-label");
     const redTimerLabel = document.querySelector("#onlineRedTimer .timer-label");
-    if (blackTimerLabel) blackTimerLabel.textContent = "⚫ " + (p1.name || p1.username || "Joueur 1");
-    if (redTimerLabel) redTimerLabel.textContent = "🔴 " + (p2.name || p2.username || "Joueur 2");
+    const mopyonViewer=onlineConnectionMode==='spectator'&&spectatorGameType==='mopyon';
+    if (blackTimerLabel) blackTimerLabel.textContent = (mopyonViewer?"X ":"⚫ ") + (p1.name || p1.username || "Joueur 1");
+    if (redTimerLabel) redTimerLabel.textContent = (mopyonViewer?"O ":"🔴 ") + (p2.name || p2.username || "Joueur 2");
 
     document
         .getElementById(
@@ -8004,6 +8066,8 @@ function renderOnlineState() {
         return;
     }
 
+    const mopyonViewer=onlineConnectionMode==='spectator'&&spectatorGameType==='mopyon';
+    const boardSize=mopyonViewer?3:BOARD_SIZE;
     let boardElement =
         container.querySelector(
             ".board"
@@ -8013,7 +8077,7 @@ function renderOnlineState() {
 
         createBoard(
             container,
-            onlineClick
+            onlineClick, boardSize
         );
 
         boardElement =
@@ -8034,18 +8098,18 @@ function renderOnlineState() {
 
     for (
         let row = 0;
-        row < BOARD_SIZE;
+        row < boardSize;
         row++
     ) {
 
         for (
             let col = 0;
-            col < BOARD_SIZE;
+            col < boardSize;
             col++
         ) {
 
             const index =
-                row * BOARD_SIZE + col;
+                row * boardSize + col;
 
             const cell =
                 boardElement.children[index];
@@ -8074,15 +8138,19 @@ function renderOnlineState() {
 
             cell.innerHTML = "";
             if (stone) {
-                drawStone(cell, stone, shouldHighlight);
+                if(mopyonViewer){const mark=document.createElement('span');mark.className='spectator-mopyon-mark '+(stone==='black'?'mark-x':'mark-o');mark.textContent=stone==='black'?'X':'O';cell.appendChild(mark);}
+                else drawStone(cell, stone, shouldHighlight);
             }
             lastRenderedOnlineBoard[key] = stone;
         }
     }
 
-    clearWinningLine(
-        "onlineBoard"
-    );
+    clearWinningLine("onlineBoard");
+    if(mopyonViewer){
+        boardElement.querySelectorAll('.cell.spectator-winning-cell').forEach(c=>c.classList.remove('spectator-winning-cell'));
+        if(onlineGameOver&&Array.isArray(onlineWinningLine))onlineWinningLine.forEach(p=>boardElement.children[Number(p.row)*3+Number(p.col)]?.classList.add('spectator-winning-cell'));
+        return;
+    }
 
     if (
         onlineGameOver &&
@@ -8737,18 +8805,27 @@ document
 document
     .getElementById("onlineGameBack")
     .addEventListener("click", function() {
+        const watching=onlineConnectionMode==='spectator',origin=spectatorOrigin;
         leaveCurrentOnlineMatch();
-        showScreen(accountConnected ? "accountMenuScreen" : "localScreen");
+        if(watching&&accountConnected){
+            if(origin==='spectatorScreen')openSpectatorList(spectatorListReturnScreen);
+            else showScreen(origin);
+        }else showScreen(accountConnected?"accountMenuScreen":"localScreen");
     });
 
 function leaveCurrentOnlineMatch() {
     const room=activeTournamentMatchRoom||onlineRoom;
-    if(socket&&socket.readyState===WebSocket.OPEN&&room){
-        if(onlineConnectionMode==="spectator") socket.send(JSON.stringify({type:"stop_watching",room}));
-        else socket.send(JSON.stringify({type:"leave_match",room}));
+    const wasSpectator=onlineConnectionMode==='spectator';
+    if(wasSpectator){
+        clearSpectatorWatchRequest();spectatorRejoinPending=false;stopSpectatorRefresh();
+        closeTournamentVoice();closeTournamentCamera();spectatorCameraPlayers.clear();
+        if(socket?.readyState===WebSocket.OPEN&&room)socket.send(JSON.stringify({type:'stop_watching',room}));
+    }else{
+        if(socket?.readyState===WebSocket.OPEN&&room)socket.send(JSON.stringify({type:'leave_match',room}));
+        closeTournamentVoice();closeTournamentCamera();
     }
-    closeTournamentVoice();
-    closeTournamentCamera();
+    document.getElementById('onlineBoard')?.classList.remove('spectator-mopyon-board');
+    document.getElementById('onlineGameScreen')?.classList.remove('spectator-mopyon-view');
     activeTournamentMatchRoom=null;
     tournamentVoiceApproved=false;
     showTournamentMatchComms(false);
@@ -8756,7 +8833,7 @@ function leaveCurrentOnlineMatch() {
     onlinePlayer=null;onlineRoom=null;onlineSessionToken=null;onlineConnectionMode=null;
     onlineBoardState={};onlinePlayersState={};onlineWinner=null;onlineGameOver=false;
     onlineDraw=false;onlineAbandonment=false;onlineRematchRequest=null;onlineUndoRequest=null;
-    const board=document.getElementById("onlineBoard");if(board)board.replaceChildren();
+    const board=document.getElementById("onlineBoard");if(board){preserveOnlineBoardControls(board);board.replaceChildren();}
     const roomCode=document.getElementById("gameRoomCode");if(roomCode)roomCode.textContent="---";
     hideGameInvite();
     if(accountConnected&&socket&&socket.readyState===WebSocket.OPEN){
@@ -8771,6 +8848,7 @@ function leaveCurrentOnlineMatch() {
 
 function closeOnlineConnection() {
 
+    clearSpectatorWatchRequest();stopSpectatorRefresh();spectatorRejoinPending=false;
     closeTournamentVoice();
     closeTournamentCamera();
     activeTournamentMatchRoom=null;
@@ -9771,7 +9849,7 @@ document.getElementById("championshipScreen")?.addEventListener("click",e=>{
   const match=e.target.closest("[data-champ-match]");
   if(match){championshipSend("championship_match_start",{championship_id:match.dataset.champId,match_id:match.dataset.champMatch});return;}
   const watch=e.target.closest("[data-champ-watch]");
-  if(watch){activeTournamentMatchRoom=watch.dataset.champWatch;onlineConnectionMode="spectator";onlinePlayer=0;onlineRoom=activeTournamentMatchRoom;championshipSend("watch",{room:activeTournamentMatchRoom});}
+  if(watch){requestSpectatorWatch(watch.dataset.champWatch,'championshipScreen');}
 });
 document.getElementById("championshipDetailBack")?.addEventListener("click",()=>{setChampionshipStage("list");});
 document.getElementById("championshipCreateForm")?.addEventListener("submit",ev=>{
@@ -10002,6 +10080,7 @@ function showTournamentMatchComms(show){
   updateMrjChatBannerToggle();
   if(show&&activeTournamentMatchRoom)joinTournamentVoiceRoom();
   const spectator=onlineConnectionMode==="spectator";
+  const audioButton=document.getElementById('spectatorEnableAudio');if(audioButton&&(!show||!spectator))audioButton.hidden=true;
   const cameraControls=document.querySelector("#onlineMatchCameraPanel .tournament-camera-controls");
   if(cameraControls)cameraControls.style.display=spectator?"none":"flex";
   const voiceControls=document.querySelector("#tournamentMatchComms .tournament-voice-controls");
@@ -10016,7 +10095,7 @@ function showTournamentMatchComms(show){
   const request=document.getElementById("onlineTournamentVoiceRequest");
   const start=document.getElementById("onlineTournamentVoiceStart");
   if(request)request.style.display="none";
-  if(start)start.disabled=!show||Boolean(tournamentLocalAudioStream);
+  if(start)start.disabled=spectator||!show||Boolean(tournamentLocalAudioStream);
   const cameraStart=document.getElementById("onlineTournamentCameraStart");
   if(cameraStart)cameraStart.disabled=onlineConnectionMode==="spectator"||Boolean(tournamentCameraStream);
 }
@@ -10097,12 +10176,45 @@ function sendTournamentMatchChat(){
   input.value="";
 }
 
+function registerSpectatorCameraPlayer(peer){
+  if(onlineConnectionMode!=='spectator'||!peer||!peer.peer_id)return;
+  const number=Number(peer.player_number);
+  if(number!==1&&number!==2)return;
+  spectatorCameraPlayers.set(String(peer.peer_id),{number,username:peer.username||''});
+  renderSpectatorCameraSlots();
+}
+function renderSpectatorCameraSlots(){
+  if(onlineConnectionMode!=='spectator')return;
+  const root=document.getElementById('onlineTournamentRemoteCameras');if(!root)return;
+  root.querySelectorAll('.spectator-camera-placeholder').forEach(el=>el.remove());
+  const seen=new Set();
+  for(const tile of root.querySelectorAll('.tournament-camera-tile')){
+    const peer=tile.id.replace('tournament-camera-',''),info=spectatorCameraPlayers.get(peer);
+    if(!info)continue;
+    tile.style.order=String(info.number);
+    tile.dataset.playerNumber=String(info.number);
+    const name=onlinePlayersState[String(info.number)]?.username||info.username||('Joueur '+info.number);
+    const label=tile.querySelector('small');if(label)label.textContent=name;
+    seen.add(info.number);
+  }
+  // On older servers, the metadata is absent. Keep actual received videos and
+  // don't create extra slots on top of unknown tiles.
+  if(root.querySelector('.tournament-camera-tile:not([data-player-number])'))return;
+  for(const number of [1,2]){
+    if(seen.has(number))continue;
+    const placeholder=document.createElement('div');placeholder.className='spectator-camera-placeholder';placeholder.style.order=String(number);
+    const name=document.createElement('strong');name.textContent=onlinePlayersState[String(number)]?.username||Array.from(spectatorCameraPlayers.values()).find(v=>v.number===number)?.username||('Joueur '+number);
+    const state=document.createElement('span');state.textContent='Kamera poko disponib';
+    placeholder.append(name,state);root.appendChild(placeholder);
+  }
+}
 function tournamentCameraStatus(message){const el=document.getElementById("onlineTournamentCameraStatus");if(el)el.textContent=message;}
 function tournamentCameraSend(to,signalType,payload){if(!socket||socket.readyState!==WebSocket.OPEN||!activeTournamentMatchRoom){console.warn("[MRJ-CAMERA] signal not sent",signalType,"socket/room unavailable");return;}console.info("[MRJ-CAMERA] signal sent",signalType,"to",to);socket.send(JSON.stringify({type:"camera_signal",room:activeTournamentMatchRoom,to,signal_type:signalType,payload}));}
-function closeTournamentCameraPeer(peerId){const pc=tournamentCameraPeers.get(String(peerId));if(!pc)return;try{pc.close();}catch(e){}tournamentCameraPeers.delete(String(peerId));document.getElementById("tournament-camera-"+String(peerId))?.remove();}
+function closeTournamentCameraPeer(peerId){const id=String(peerId),pc=tournamentCameraPeers.get(id);if(pc){tournamentCameraPeers.delete(id);try{pc.close();}catch(e){}}document.getElementById('tournament-camera-'+id)?.remove();spectatorCameraPlayers.delete(id);renderSpectatorCameraSlots();}
 function closeTournamentCamera(){
   if(activeTournamentMatchRoom&&socket&&socket.readyState===WebSocket.OPEN&&tournamentCameraJoined)socket.send(JSON.stringify({type:"camera_leave",room:activeTournamentMatchRoom}));
   tournamentCameraPeers.forEach((pc,id)=>{try{pc.close();}catch(e){}document.getElementById("tournament-camera-"+id)?.remove();});tournamentCameraPeers.clear();
+  spectatorCameraPlayers.clear();document.querySelectorAll('#onlineTournamentRemoteCameras .spectator-camera-placeholder').forEach(el=>el.remove());
   if(tournamentCameraStream)tournamentCameraStream.getTracks().forEach(track=>track.stop());tournamentCameraStream=null;tournamentCameraJoined=false;
   const start=document.getElementById("onlineTournamentCameraStart"),stop=document.getElementById("onlineTournamentCameraStop"),local=document.getElementById("onlineTournamentLocalCamera");
   if(local)local.replaceChildren();const panel=document.getElementById("onlineMatchCameraPanel");if(panel)panel.classList.remove("spectator-camera-layout");if(start){start.disabled=onlineConnectionMode==="spectator";start.textContent="📹 Aktive kamera mwen";}if(stop)stop.disabled=true;tournamentCameraStatus("Kamera etenn.");
@@ -10119,8 +10231,8 @@ async function ensureTournamentCameraPeer(peerId,makeOffer){
   // Register the peer and install every event handler before awaiting anything.
   // A remote offer/track can arrive while replaceTrack is pending on iOS Safari.
   tournamentCameraPeers.set(peerId,pc);
-  pc.onicecandidate=e=>{if(e.candidate){const c=e.candidate;console.info("[MRJ-CAMERA] local ICE candidate",peerId,c.type||"unknown",c.protocol||"");tournamentCameraSend(peerId,"ice",c.toJSON());}else console.info("[MRJ-CAMERA] ICE gathering complete",peerId);};
-  pc.ontrack=e=>{
+  pc.onicecandidate=e=>{if(tournamentCameraPeers.get(peerId)!==pc)return;if(e.candidate){const c=e.candidate;console.info("[MRJ-CAMERA] local ICE candidate",peerId,c.type||"unknown",c.protocol||"");tournamentCameraSend(peerId,"ice",c.toJSON());}else console.info("[MRJ-CAMERA] ICE gathering complete",peerId);};
+  pc.ontrack=e=>{if(tournamentCameraPeers.get(peerId)!==pc)return;
     console.info("[MRJ-CAMERA] remote track received",peerId,e.track?.kind,e.track?.readyState,"streams",e.streams?.length||0);
     e.track?.addEventListener("mute",()=>console.warn("[MRJ-CAMERA] remote track muted",peerId));
     e.track?.addEventListener("unmute",()=>console.info("[MRJ-CAMERA] remote track unmuted",peerId));
@@ -10143,6 +10255,7 @@ async function ensureTournamentCameraPeer(peerId,makeOffer){
     // Keep the remote tile attached even if the match UI rerendered after ontrack.
     const remoteRoot=document.getElementById("onlineTournamentRemoteCameras");
     if(remoteRoot && tile.parentElement!==remoteRoot)remoteRoot.appendChild(tile);
+    renderSpectatorCameraSlots();
     const video=tile.querySelector("video");
     if(!video)return;
     video.muted=true;video.playsInline=true;video.srcObject=pc.__remoteStream;
@@ -10152,24 +10265,24 @@ async function ensureTournamentCameraPeer(peerId,makeOffer){
     video.onloadedmetadata=playRemoteVideo;
     playRemoteVideo();
   };
-  pc.onsignalingstatechange=()=>{
+  pc.onsignalingstatechange=()=>{if(tournamentCameraPeers.get(peerId)!==pc)return;
     console.info("[MRJ-CAMERA] signaling state",peerId,pc.signalingState);
     if(pc.signalingState==="stable"&&pc.__cameraRenegotiatePending)renegotiateTournamentCameraPeer(peerId,pc);
   };
-  pc.oniceconnectionstatechange=()=>{
+  pc.oniceconnectionstatechange=()=>{if(tournamentCameraPeers.get(peerId)!==pc)return;
     console.info("[MRJ-CAMERA] ICE state",peerId,pc.iceConnectionState,"gathering",pc.iceGatheringState);
     if(pc.iceConnectionState==="failed"&&!pc.__iceRestartAttempted){
       pc.__iceRestartAttempted=true;
       try{pc.restartIce();renegotiateTournamentCameraPeer(peerId,pc);}catch(error){console.warn("Camera ICE restart:",error);}
     }
   };
-  pc.onconnectionstatechange=()=>{
+  pc.onconnectionstatechange=()=>{if(tournamentCameraPeers.get(peerId)!==pc)return;
     console.info("[MRJ-CAMERA] peer connection state",peerId,pc.connectionState);
     if(pc.connectionState==="closed")closeTournamentCameraPeer(peerId);
     else if(pc.connectionState==="connected"){pc.__iceRestartAttempted=false;tournamentCameraStatus("Kamera konekte. W ap resevwa videyo lòt patisipan yo.");}
   };
   // Attach our camera only after ontrack and signaling handlers are ready.
-  if(tournamentCameraStream){
+  if(tournamentCameraStream&&onlineConnectionMode!=='spectator'){
     const track=tournamentCameraStream.getVideoTracks()[0];
     if(track)await pc.__videoSender.replaceTrack(track);
   }
@@ -10177,7 +10290,7 @@ async function ensureTournamentCameraPeer(peerId,makeOffer){
   return pc;
 }
 async function renegotiateTournamentCameraPeer(peerId,pc){
-  if(!pc||!pc.__cameraOfferer)return;
+  if(!pc||tournamentCameraPeers.get(peerId)!==pc||!pc.__cameraOfferer)return;
   pc.__cameraRenegotiatePending=true;
   if(pc.signalingState!=="stable"||pc.__cameraOfferInProgress)return;
   pc.__cameraRenegotiatePending=false;
@@ -10185,7 +10298,7 @@ async function renegotiateTournamentCameraPeer(peerId,pc){
   try{
     const offer=await pc.createOffer({iceRestart:!!pc.__iceRestartAttempted});
     await pc.setLocalDescription(offer);
-    tournamentCameraSend(peerId,"description",pc.localDescription.toJSON());
+    if(tournamentCameraPeers.get(peerId)===pc)tournamentCameraSend(peerId,"description",pc.localDescription.toJSON());
   }catch(error){
     console.warn("Camera renegotiation:",error);
   }finally{
@@ -10207,6 +10320,7 @@ async function handleTournamentCameraSignal(data){
   return pc.__signalQueue;
 }
 async function processTournamentCameraSignal(data,peerId,pc){
+  if(tournamentCameraPeers.get(peerId)!==pc)return;
   console.info("[MRJ-CAMERA] signal received",data.signal_type,"from",peerId,"signaling",pc.signalingState,"ICE",pc.iceConnectionState);
   if(data.signal_type==="ready"){
     await renegotiateTournamentCameraPeer(peerId,pc);
@@ -10236,7 +10350,7 @@ async function processTournamentCameraSignal(data,peerId,pc){
         console.info("[MRJ-CAMERA] bound local camera to negotiated video m-line",peerId,"mid",negotiatedVideo.mid,"track",negotiatedVideo.sender.track?.readyState||"none");
       }
       const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
-      tournamentCameraSend(peerId,"description",pc.localDescription.toJSON());
+      if(tournamentCameraPeers.get(peerId)===pc)tournamentCameraSend(peerId,"description",pc.localDescription.toJSON());
     }
   }else if(data.signal_type==="ice"&&data.payload){
     try{
@@ -10249,7 +10363,9 @@ async function startTournamentCamera(){
   if(onlineConnectionMode==="spectator"){tournamentCameraStatus("Espektatè yo ka gade kamera jwè yo, men se jwè k ap jwe yo ki aktive pa yo.");return;}
   if(!activeTournamentMatchRoom||!socket||socket.readyState!==WebSocket.OPEN){tournamentCameraStatus("Koneksyon match la poko pare.");return;}
   try{
-    tournamentCameraStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30}}});
+    const room=activeTournamentMatchRoom,stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30}}});
+    if(onlineConnectionMode==='spectator'||activeTournamentMatchRoom!==room||socket?.readyState!==WebSocket.OPEN){stream.getTracks().forEach(track=>track.stop());return;}
+    tournamentCameraStream=stream;
     const track=tournamentCameraStream.getVideoTracks()[0];
     await Promise.all(Array.from(tournamentCameraPeers.entries()).map(async([peerId,pc])=>{
       if(pc.__videoSender&&track){
@@ -10272,6 +10388,11 @@ function stopTournamentCamera(){
 document.getElementById("onlineTournamentCameraStart")?.addEventListener("click",startTournamentCamera);
 document.getElementById("onlineTournamentCameraStop")?.addEventListener("click",stopTournamentCamera);
 
+document.getElementById('spectatorEnableAudio')?.addEventListener('click',()=>{
+  if(onlineConnectionMode!=='spectator')return;
+  const btn=document.getElementById('spectatorEnableAudio');if(btn)btn.hidden=true;
+  tournamentVoicePeers.forEach((_,id)=>playTournamentRemoteAudio(id));
+});
 function tournamentVoiceStatus(message){
   const el=document.getElementById("onlineTournamentVoiceStatus");if(el)el.textContent=message;
 }
@@ -10309,8 +10430,8 @@ async function ensureTournamentVoicePeer(peerId,makeOffer){
   pc.__audioSender=transceiver.sender;
   // Register handlers before awaiting track replacement or SDP operations.
   tournamentVoicePeers.set(peerId,pc);
-  pc.onicecandidate=e=>{if(e.candidate)tournamentVoiceSend(peerId,"ice",e.candidate.toJSON());};
-  pc.ontrack=e=>{
+  pc.onicecandidate=e=>{if(tournamentVoicePeers.get(peerId)!==pc)return;if(e.candidate)tournamentVoiceSend(peerId,"ice",e.candidate.toJSON());};
+  pc.ontrack=e=>{if(tournamentVoicePeers.get(peerId)!==pc)return;
     console.info("[MRJ-VOICE] remote audio track",peerId,e.track?.readyState);
     e.track?.addEventListener("mute",()=>console.warn("[MRJ-VOICE] remote audio muted",peerId));
     e.track?.addEventListener("unmute",()=>{console.info("[MRJ-VOICE] remote audio unmuted",peerId);playTournamentRemoteAudio(peerId);});
@@ -10326,17 +10447,17 @@ async function ensureTournamentVoicePeer(peerId,makeOffer){
     audio.oncanplay=()=>playTournamentRemoteAudio(peerId);
     playTournamentRemoteAudio(peerId);
   };
-  pc.onsignalingstatechange=()=>{
+  pc.onsignalingstatechange=()=>{if(tournamentVoicePeers.get(peerId)!==pc)return;
     if(pc.signalingState==="stable"&&pc.__voiceRenegotiatePending)renegotiateTournamentVoicePeer(peerId,pc);
   };
-  pc.oniceconnectionstatechange=()=>{
+  pc.oniceconnectionstatechange=()=>{if(tournamentVoicePeers.get(peerId)!==pc)return;
     console.info("[MRJ-VOICE] ICE state",peerId,pc.iceConnectionState);
     if(pc.iceConnectionState==="failed"&&!pc.__iceRestartAttempted){
       pc.__iceRestartAttempted=true;
       try{pc.restartIce();renegotiateTournamentVoicePeer(peerId,pc);}catch(error){console.warn("[MRJ-VOICE] ICE restart:",error);}
     }
   };
-  pc.onconnectionstatechange=()=>{
+  pc.onconnectionstatechange=()=>{if(tournamentVoicePeers.get(peerId)!==pc)return;
     console.info("[MRJ-VOICE] connection state",peerId,pc.connectionState);
     if(pc.connectionState==="closed")closeTournamentVoicePeer(peerId);
     else if(pc.connectionState==="connected"){pc.__iceRestartAttempted=false;tournamentVoiceStatus("🔊 Son konekte ak lòt jwè a.");}
@@ -10345,7 +10466,7 @@ async function ensureTournamentVoicePeer(peerId,makeOffer){
       try{pc.restartIce();renegotiateTournamentVoicePeer(peerId,pc);}catch(error){console.warn("[MRJ-VOICE] connection recovery:",error);}
     }
   };
-  if(tournamentLocalAudioStream){
+  if(tournamentLocalAudioStream&&onlineConnectionMode!=='spectator'){
     const track=tournamentLocalAudioStream.getAudioTracks()[0];
     if(track)await pc.__audioSender.replaceTrack(track);
   }
@@ -10353,14 +10474,14 @@ async function ensureTournamentVoicePeer(peerId,makeOffer){
   return pc;
 }
 async function renegotiateTournamentVoicePeer(peerId,pc){
-  if(!pc||!pc.__voiceOfferer)return;
+  if(!pc||tournamentVoicePeers.get(peerId)!==pc||!pc.__voiceOfferer)return;
   pc.__voiceRenegotiatePending=true;
   if(pc.signalingState!=="stable"||pc.__voiceOfferInProgress)return;
   pc.__voiceRenegotiatePending=false;pc.__voiceOfferInProgress=true;
   try{
     const offer=await pc.createOffer({iceRestart:!!pc.__iceRestartAttempted});
     await pc.setLocalDescription(offer);
-    tournamentVoiceSend(peerId,"description",pc.localDescription.toJSON());
+    if(tournamentVoicePeers.get(peerId)===pc)tournamentVoiceSend(peerId,"description",pc.localDescription.toJSON());
   }catch(error){console.warn("[MRJ-VOICE] renegotiation:",error);}
   finally{
     pc.__voiceOfferInProgress=false;
@@ -10370,7 +10491,10 @@ async function renegotiateTournamentVoicePeer(peerId,pc){
 function playTournamentRemoteAudio(peerId){
   const audio=document.getElementById("tournament-audio-"+String(peerId));
   if(!audio||!audio.srcObject)return;
-  audio.play().catch(()=>tournamentVoiceStatus("Peze ekran an yon fwa pou pèmèt navigatè a jwe son advèsè a."));
+  audio.play().catch(()=>{
+    tournamentVoiceStatus("Peze bouton son an pou pèmèt navigatè a jwe vwa jwè yo.");
+    if(onlineConnectionMode==='spectator'){const btn=document.getElementById('spectatorEnableAudio');if(btn)btn.hidden=false;}
+  });
 }
 async function handleTournamentVoiceSignal(data){
   const peerId=String(data.from_id||"");if(!peerId)return;
@@ -10380,6 +10504,7 @@ async function handleTournamentVoiceSignal(data){
   return pc.__signalQueue;
 }
 async function processTournamentVoiceSignal(data,peerId,pc){
+  if(tournamentVoicePeers.get(peerId)!==pc)return;
   if(data.signal_type==="ready"){await renegotiateTournamentVoicePeer(peerId,pc);return;}
   if(data.signal_type==="description"){
     const description=data.payload;if(!description||!description.type)return;
@@ -10397,7 +10522,7 @@ async function processTournamentVoiceSignal(data,peerId,pc){
         if(localTrack&&onlineConnectionMode!=="spectator")await negotiatedAudio.sender.replaceTrack(localTrack);
       }
       const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
-      tournamentVoiceSend(peerId,"description",pc.localDescription.toJSON());
+      if(tournamentVoicePeers.get(peerId)===pc)tournamentVoiceSend(peerId,"description",pc.localDescription.toJSON());
     }
   }else if(data.signal_type==="ice"&&data.payload){
     try{if(pc.remoteDescription)await pc.addIceCandidate(data.payload);else pc.__pendingIce.push(data.payload);}catch(e){console.warn("[MRJ-VOICE] ICE candidate:",peerId,e);}
@@ -10411,7 +10536,7 @@ async function startTournamentVoice(){
   tournamentVoiceStarting=true;
   try{
     const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
-    if(!activeTournamentMatchRoom||!socket||socket.readyState!==WebSocket.OPEN){stream.getTracks().forEach(track=>track.stop());return;}
+    if(onlineConnectionMode==='spectator'||!activeTournamentMatchRoom||!socket||socket.readyState!==WebSocket.OPEN){stream.getTracks().forEach(track=>track.stop());return;}
     tournamentLocalAudioStream=stream;tournamentVoiceMuted=false;
     const track=stream.getAudioTracks()[0];if(track)track.enabled=true;
     joinTournamentVoiceRoom();
@@ -10612,9 +10737,7 @@ document.getElementById("tournamentScreen")?.addEventListener("click",e=>{
   if(action==="start")tournamentSend("tournament_start",{tournament_id:id});
   if(action==="match")tournamentSend("tournament_match_start",{tournament_id:id,match_id:btn.dataset.match});
   if(action==="watch"){
-    activeTournamentId=id;activeTournamentMatchRoom=btn.dataset.room;tournamentVoiceApproved=false;
-    onlineConnectionMode="spectator";onlinePlayer=0;onlineRoom=activeTournamentMatchRoom;
-    tournamentSend("watch",{room:activeTournamentMatchRoom});
+    activeTournamentId=id;requestSpectatorWatch(btn.dataset.room,'tournamentScreen');
   }
   if(action==="review"){
     const secret=document.getElementById("tournamentAdminSecret")?.value||"";
