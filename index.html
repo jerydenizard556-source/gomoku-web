@@ -3565,7 +3565,7 @@ td, th { overflow-wrap: anywhere; }
     </div>
     <div id="rankingTable" class="ranking-table-wrap"><div class="ranking-empty">Ap chaje klasman an...</div></div>
     <p class="ranking-note">Rating Elo: pwen monte oswa bese selon rezilta ak fòs advèsè a. Klasman jeneral la pa reset; klasman chak mwa ak semèn apa. ~ : rating pwovizwa (mwens pase 20 match ofisyèl).</p>
-    <details class="flash-rank-guide" id="flashRankGuide"><summary>Gade tout grad ak nivo Flash yo</summary><h3>7 grad pèfòmans · Rating Elo</h3><div class="flash-guide-grid" id="flashRankGradeGuide"></div><h3>9 nivo aktivite · Match ofisyèl jwe</h3><div class="flash-guide-grid" id="flashActivityGuide"></div><p>Grad yo ka monte oswa desann ak rating ou. Nivo aktivite a baze sou kantite match ofisyèl ou fini.</p></details>
+    <details class="flash-rank-guide" id="flashRankGuide"><summary>Gade tout grad Flash yo</summary><h3>7 grad pèfòmans · Rating Elo</h3><div class="flash-guide-grid" id="flashRankGradeGuide"></div><p>Grad yo ka monte oswa desann selon pwen ELO ou.</p></details>
   </div>
 </section>
 
@@ -3582,11 +3582,11 @@ td, th { overflow-wrap: anywhere; }
       <div class="mrjp-identity">
         <span class="mrjp-eyebrow">PWOFIL JWÈ</span>
         <h1 id="profileUsername">---</h1>
-        <span class="mrjp-name-level" id="profileNameLevel" aria-label="Rang ak nivo jwèt"><b class="mrjp-rank-title" id="profileNameLevelSig">NOVIS</b><small class="mrjp-rank-code" id="profileNameRankCode" aria-label="Sig rang"></small><span>NIVO <strong id="profileNameLevelNumber">1</strong></span></span>
+        <span class="mrjp-name-level" id="profileNameLevel" aria-label="Grad jwè a"><b class="mrjp-rank-title" id="profileNameLevelSig">NOVIS</b><small class="mrjp-rank-code" id="profileNameRankCode" aria-label="Sig rang"></small></span>
         <p id="profileAccountStatus">Kont Flash</p>
         <div class="mrjp-idline">ID JWÈ <strong id="profilePlayerId">---</strong></div>
       </div>
-      <div class="mrjp-rating-card"><span class="mrjp-rating-icon">🏆</span><small>PWEN KLASMAN</small><strong id="profilePoints">—</strong><span class="mrjp-rating-caption">Klasman ofisyèl Flash</span><div class="mrjp-level-row"><span>⭐ NIVO <b id="profileLevel">1</b></span><span id="profileLevelNote">Nivo aktyèl</span></div></div>
+      <div class="mrjp-rating-card"><span class="mrjp-rating-icon">🏆</span><small>PWEN KLASMAN</small><strong id="profilePoints">—</strong><span class="mrjp-rating-caption">Klasman ofisyèl Flash</span></div>
     </section>
 
     <details id="gomokuVictoryArchive" style="margin:14px auto;padding:14px;border:1px solid #405778;border-radius:12px;background:#101d35;color:#e5edff;text-align:left"><summary style="cursor:pointer;font-weight:800;color:#f4d57e">📚 Achiv match mwen</summary><p style="color:#aebdd4">Tout rezilta ofisyèl ki anrejistre sou kont ou. Achiv sa yo pa efase chak mwa.</p><p id="gomokuArchiveCount" aria-live="polite">Louvri pou chaje achiv ou yo.</p><div id="gomokuArchiveList"></div></details>
@@ -6302,23 +6302,16 @@ document.getElementById("accountPlayBtn").addEventListener("click", function() {
     showScreen("accountMenuScreen");
 });
 
-// Original Flash rank shields and activity diamonds.
+// Original Flash rank shields based on Elo rating.
 const flashRankGrades=[
  ["NOVIS",0,"#aeb8cc"],["AMATÈ",30,"#35d8e6"],["ENTÈMEDYÈ",80,"#52d992"],
  ["AVANSE",150,"#648dff"],["PWOFESYONÈL",240,"#f3cf64"],["EKSPÈ",350,"#ff984d"],["GRAN MÈT",480,"#fa6578"]
 ];
-const flashActivityThresholds=[0,20,50,100,200,400,800,1500,3000];
 function flashGradeIndex(stats){
  const rank=Number(stats?.rank);
  if(Number.isInteger(rank)&&rank>=1&&rank<=7)return rank-1;
  const points=Math.max(0,Number(stats?.global_points??stats?.points)||0);
  return flashRankGrades.reduce((i,g,j)=>points>=g[1]?j:i,0);
-}
-function flashActivityLevel(stats){
- const rank=Number(stats?.rank);
- if(Number.isInteger(rank)&&rank>=1&&rank<=7)return Math.max(1,Math.min(9,Math.trunc(Number(stats?.level)||1)));
- const matches=Number(stats?.matches_played??(Number(stats?.wins||0)+Number(stats?.losses||0)+Number(stats?.draws||0)))||0;
- return flashActivityThresholds.filter(n=>matches>=n).length;
 }
 function flashRankShield(index){
  index=Math.max(0,Math.min(6,Math.trunc(Number(index)||0)));
@@ -6328,23 +6321,17 @@ function flashRankShield(index){
  const core=index===6?'<path d="M11 14 15 18 20 12 25 18 29 14 26 25H14Z" fill="'+color+'"/><path d="M14 28H26" stroke="'+color+'" stroke-width="2"/>':'<path d="M22 10 12 23h7l-2 10 11-15h-7z" fill="'+color+'"/>';
  return '<svg class="flash-rank-shield" viewBox="0 0 40 40" role="img" aria-label="'+name+'">'+wings+'<path d="M20 4 33 10v15q-3 8-13 12Q10 33 7 25V10Z" fill="#111d30" stroke="'+color+'" stroke-width="2"/><path d="M20 8 29 12v12q-2 5-9 9-7-4-9-9V12Z" fill="'+color+'" opacity=".12"/>'+crown+core+'</svg>';
 }
-function flashActivityDiamond(level){
- level=Math.max(1,Math.min(9,Math.trunc(Number(level)||1)));
- const color=level<=3?"#c7d2e3":level<=6?"#f1c85f":"#5de1ef";
- return '<svg class="flash-activity-diamond" viewBox="0 0 40 40" role="img" aria-label="Nivo '+level+'"><path d="M20 3 37 20 20 37 3 20Z" fill="#102039" stroke="'+color+'" stroke-width="2"/><path d="M20 7 33 20 20 33 7 20Z" fill="'+color+'" opacity=".14"/><text x="20" y="25" text-anchor="middle" fill="'+color+'" font-family="system-ui,sans-serif" font-size="16" font-weight="900">'+level+'</text>'+(level===9?'<path d="m13 5 2-4 5 3 5-3 2 4-7 3Z" fill="'+color+'"/>':'')+'</svg>';
-}
 function flashProvisional(stats){
  return typeof stats?.provisional==="boolean"?stats.provisional:Number(stats?.matches_played??(Number(stats?.wins||0)+Number(stats?.losses||0)+Number(stats?.draws||0)))<20;
 }
-function flashRankMarkup(stats,{label=false,activity=true}={}){
+function flashRankMarkup(stats,{label=false}={}){
  if(!stats)return "";
- const index=flashGradeIndex(stats),[name,,color]=flashRankGrades[index],level=flashActivityLevel(stats);
- return '<span class="flash-rank-insignia" title="'+name+' · Nivo aktivite '+level+(flashProvisional(stats)?' · Rating pwovizwa':'')+'">'+flashRankShield(index)+(label?'<span class="flash-grade-name" style="color:'+color+'">'+name+'</span>':'')+(activity?flashActivityDiamond(level):'')+(flashProvisional(stats)?'<span class="flash-provisional" aria-label="Rating pwovizwa">~</span>':'')+'</span>';
+ const index=flashGradeIndex(stats),[name,,color]=flashRankGrades[index];
+ return '<span class="flash-rank-insignia" title="'+name+(flashProvisional(stats)?' · Rating pwovizwa':'')+'">'+flashRankShield(index)+(label?'<span class="flash-grade-name" style="color:'+color+'">'+name+'</span>':'')+(flashProvisional(stats)?'<span class="flash-provisional" aria-label="Rating pwovizwa">~</span>':'')+'</span>';
 }
 function renderFlashRankGuide(){
- const grade=document.getElementById("flashRankGradeGuide"),activity=document.getElementById("flashActivityGuide");
+ const grade=document.getElementById("flashRankGradeGuide");
  if(grade)grade.innerHTML=flashRankGrades.map((g,i)=>'<div class="flash-guide-item">'+flashRankShield(i)+'<b>'+g[0]+'</b><small>'+g[1]+(i===6?'+':'–'+(flashRankGrades[i+1][1]-1))+' pwen</small></div>').join("");
- if(activity)activity.innerHTML=flashActivityThresholds.map((n,i)=>'<div class="flash-guide-item">'+flashActivityDiamond(i+1)+'<b>Nivo '+(i+1)+'</b><small>'+n.toLocaleString()+'+ match</small></div>').join("");
 }
 function refreshMrjPlayerProfile() {
     const username = currentUsername || "---";
@@ -6362,14 +6349,12 @@ function refreshMrjPlayerProfile() {
     const player = flashLeaderboardSelf&&String(flashLeaderboardSelf.player_id)===String(currentPlayerId)?flashLeaderboardSelf:(leaderboardPeriod==='all'&&playerIndex>=0?leaderboardPlayers[playerIndex]:null);
     const wins = player ? Number(player.wins || 0) : 0;
     const matches = player ? Number(player.matches_played || 0) : 0;
-    const level = flashActivityLevel(player);
     const rankName = flashRankGrades[flashGradeIndex(player)][0];
     const stats = {
         profileWins: player ? wins.toLocaleString() : "—",
         profileLosses: player ? Number(player.losses || 0).toLocaleString() : "—",
         profileMatches: player ? matches.toLocaleString() : "—",
         profileWinRate: player ? Number(player.win_rate || 0).toFixed(1) + "%" : "—",
-        profileLevel: String(level),
         profilePoints: player ? Number(player.points || 0).toLocaleString() : "—",
         profileRank: rankName
     };
@@ -6377,19 +6362,14 @@ function refreshMrjPlayerProfile() {
         const node = document.getElementById(id);
         if (node) node.textContent = value;
     });
-    const nameLevelNumber=document.getElementById("profileNameLevelNumber");
     const nameLevelSig=document.getElementById("profileNameLevelSig");
-    if(nameLevelNumber) nameLevelNumber.textContent=String(level);
     const rankIndex=flashGradeIndex(player),[rankTitle,,rankColor]=flashRankGrades[rankIndex];
     if(nameLevelSig){nameLevelSig.textContent=rankTitle;nameLevelSig.style.color=rankColor;}
     const rankCodeNode=document.getElementById("profileNameRankCode");
     if(rankCodeNode){rankCodeNode.innerHTML=flashRankShield(rankIndex)+(flashProvisional(player)?'<span class="flash-provisional" title="Rating pwovizwa">~</span>':'');rankCodeNode.setAttribute("aria-label",rankTitle);}
-    if(nameLevelNumber){nameLevelNumber.innerHTML=flashActivityDiamond(level);nameLevelNumber.setAttribute("aria-label","Nivo aktivite "+level);}
     const nameLevel=document.getElementById("profileNameLevel");
-    if(nameLevel)nameLevel.setAttribute("aria-label",rankTitle+" — nivo aktivite "+level);
+    if(nameLevel)nameLevel.setAttribute("aria-label",rankTitle);
 
-    const levelNote = document.getElementById("profileLevelNote");
-    if (levelNote) levelNote.textContent = player ? (leaderboardPeriod==="all"&&playerIndex >= 0 ? "Klasman #" + (playerIndex + 1) : "Nivo aktivite") : "Done nivo yo poko disponib";
     const badges = [];
     badges.push({icon:"♟",title:"Jwè Flash",detail:"Kont jwè sou platfòm nan"});
     if (matches >= 1) badges.push({icon:"🎮",title:"Premye match",detail:"Ou deja jwe omwen yon match"});
@@ -6713,16 +6693,19 @@ function renderOnlinePlayers(list) {
     onlinePlayersList.forEach(function(player){
         const row=document.createElement("div"); row.className="online-player-row";
         const name=document.createElement("div"); name.className="online-player-name";
-        const username=document.createElement("span"); username.textContent=player.username||player.name||"Joueur";
+        const username=document.createElement("span");
         const rankedPlayer=(leaderboardPlayers||[]).find(function(p){return String(p.player_id)===String(player.player_id);});
         const rankStats=player.rank?player:(rankedPlayer||player);
+        const rawPoints=player.global_points??player.points??rankStats.global_points??rankStats.points;
+        const rating=rawPoints==null||!Number.isFinite(Number(rawPoints))?"—":Math.max(0,Number(rawPoints)).toLocaleString();
+        username.textContent=(player.username||player.name||"Joueur")+" ("+rating+")";
         const meta=document.createElement("div"); meta.className="online-player-meta";
         const rank=document.createElement("span"); rank.className="online-player-rank";
         rank.innerHTML=flashRankMarkup(rankStats,{label:true}); meta.appendChild(rank);
         const state=document.createElement("span"); state.className="online-player-state "+(player.in_game?"playing":"available"); state.textContent=player.in_game?"Ap jwe":"Disponib"; meta.appendChild(state);
         name.appendChild(username); name.appendChild(meta);
         const btn=document.createElement("button"); btn.type="button"; btn.className="online-player-invite"; btn.textContent="🎮 Envoyer un match"; btn.disabled=!accountConnected;
-        btn.addEventListener("click",function(){openDirectInviteDialog(Number(player.player_id),player.username||player.name||"Joueur");}); row.appendChild(name); row.appendChild(btn); container.appendChild(row);
+        btn.addEventListener("click",function(){openDirectInviteDialog(Number(player.player_id),username.textContent);}); row.appendChild(name); row.appendChild(btn); container.appendChild(row);
     });
 }
 function requestOnlinePlayers(){if(socket&&socket.readyState===WebSocket.OPEN)socket.send(JSON.stringify({type:"online_players"}));}
@@ -12786,14 +12769,12 @@ el("fcFooterAbout2")?.addEventListener("click",()=>{if(typeof showScreen==="func
 </script>
 <style id="flash-rating-insignia">
 .flash-rank-insignia{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;vertical-align:middle;line-height:1}
-.flash-rank-shield,.flash-activity-diamond{display:inline-block;width:25px;height:25px;flex:none;vertical-align:middle;overflow:visible}
-.flash-activity-diamond{width:23px;height:23px}
+.flash-rank-shield{display:inline-block;width:25px;height:25px;flex:none;vertical-align:middle;overflow:visible}
 .flash-grade-name{font-size:10px;font-weight:800;letter-spacing:.25px}
 .flash-provisional{font-size:16px;font-weight:800;color:#c7d2e3}
 #profileScreen .mrjp-rank-code{display:inline-flex;align-items:center;gap:3px;background:transparent;border:0;padding:0;min-width:0;width:auto;height:auto}
-#profileScreen .mrjp-rank-code .flash-rank-shield,#profileScreen #profileNameLevelNumber .flash-activity-diamond{width:30px;height:30px}
-#profileScreen #profileNameLevelNumber{display:inline-flex;align-items:center;vertical-align:middle}
-#arenaSpectatorScore .arena-grade .flash-rank-shield,#arenaSpectatorScore .arena-grade .flash-activity-diamond{width:19px;height:19px}
+#profileScreen .mrjp-rank-code .flash-rank-shield{width:30px;height:30px}
+#arenaSpectatorScore .arena-grade .flash-rank-shield{width:19px;height:19px}
 #arenaSpectatorScore .arena-grade .flash-rank-insignia{gap:1px}
 .ranking-player-sub .flash-rank-insignia{margin-top:3px}
 .flash-rank-guide{margin:12px 0;padding:14px;border:1px solid #405778;border-radius:12px;background:#101d35;color:#e5edff;text-align:left}
