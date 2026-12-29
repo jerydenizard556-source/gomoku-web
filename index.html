@@ -2729,23 +2729,23 @@ td, th { overflow-wrap: anywhere; }
 #onlineMatchCameraPanel .spectator-camera-placeholder[data-player-number="2"]{border:2px solid #fb3152!important}
 /* Arena Live — approved spectator design. Never applies to players. */
 #onlineGameScreen .arena-spectator-only,#tournamentMatchComms .arena-spectator-only{display:none}
-#onlineGameScreen.spectator-match-view.active{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view).active{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;
  width:100%!important;max-width:424px!important;margin:0 auto!important;padding:0 0 14px!important;
  background:#101729;color:#f1f4fa;border:1px solid #40506b;border-radius:20px;overflow:hidden;
  box-shadow:0 12px 28px #07112135;box-sizing:border-box
 }
-#onlineGameScreen.spectator-match-view>.game-info{display:contents!important}
-#onlineGameScreen.spectator-match-view .arena-spectator-only{display:flex}
-#onlineGameScreen.spectator-match-view>.online-showcase-header,
-#onlineGameScreen.spectator-match-view #onlineStatus,
-#onlineGameScreen.spectator-match-view #onlineSpectatorCount,
-#onlineGameScreen.spectator-match-view .room,
-#onlineGameScreen.spectator-match-view .score-board,
-#onlineGameScreen.spectator-match-view .timers,
-#onlineGameScreen.spectator-match-view>.game-actions,
-#onlineGameScreen.spectator-match-view #mrjChatBanner{display:none!important}
-#onlineGameScreen.spectator-match-view #arenaSpectatorHeader{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view)>.game-info{display:contents!important}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) .arena-spectator-only{display:flex}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view)>.online-showcase-header,
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineStatus,
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineSpectatorCount,
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) .room,
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) .score-board,
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) .timers,
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view)>.game-actions,
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #mrjChatBanner{display:none!important}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #arenaSpectatorHeader{
  order:1;align-items:center;justify-content:space-between;gap:8px;padding:14px 13px;margin:0;
  background:linear-gradient(100deg,#242a3d,#101421);border-bottom:1px solid #ffffff16
 }
@@ -2756,73 +2756,73 @@ td, th { overflow-wrap: anywhere; }
 #arenaSpectatorHeader .arena-live-status i{background:#e94e62;display:block;height:7px;width:7px;border-radius:50%}
 #arenaSpectatorHeader .arena-live-status[data-state="waiting"] i{background:#f6bd55}
 #arenaSpectatorHeader .arena-live-status[data-state="finished"] i{background:#9eaec1}
-#onlineGameScreen.spectator-match-view #arenaSpectatorMatchline{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #arenaSpectatorMatchline{
  order:2;align-items:center;justify-content:space-between;margin:0 12px;gap:8px;
  color:#bdc9dc;font-size:12px
 }
 #arenaSpectatorMatchline strong{font-weight:650;color:#f4cf83}
 #arenaSpectatorMatchline span{white-space:nowrap}
-#onlineGameScreen.spectator-match-view #onlineMatchNotice{order:3;min-height:0;margin:0 12px;color:#f4d18a;font-size:12px;text-align:center}
-#onlineGameScreen.spectator-match-view #onlineMatchNotice:empty{display:none}
-#onlineGameScreen.spectator-match-view #onlineMatchCameraPanel{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineMatchNotice{order:3;min-height:0;margin:0 12px;color:#f4d18a;font-size:12px;text-align:center}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineMatchNotice:empty{display:none}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineMatchCameraPanel{
  order:4;display:block!important;box-sizing:border-box;width:calc(100% - 24px)!important;max-width:none!important;
  margin:0 12px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important
 }
-#onlineGameScreen.spectator-match-view #onlineMatchCameraPanel .online-camera-heading,
-#onlineGameScreen.spectator-match-view #onlineMatchCameraPanel .tournament-camera-controls,
-#onlineGameScreen.spectator-match-view #onlineTournamentLocalCamera{display:none!important}
-#onlineGameScreen.spectator-match-view #onlineMatchCameraPanel #onlineTournamentRemoteCameras{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineMatchCameraPanel .online-camera-heading,
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineMatchCameraPanel .tournament-camera-controls,
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentLocalCamera{display:none!important}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineMatchCameraPanel #onlineTournamentRemoteCameras{
  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;
  width:100%!important;min-width:0!important;margin:0!important
 }
-#onlineGameScreen.spectator-match-view #onlineTournamentRemoteCameras>.tournament-camera-tile,
-#onlineGameScreen.spectator-match-view #onlineTournamentRemoteCameras>.spectator-camera-placeholder{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentRemoteCameras>.tournament-camera-tile,
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentRemoteCameras>.spectator-camera-placeholder{
  position:relative;display:flex;justify-content:center;align-items:center;flex-direction:column;
  aspect-ratio:16/10;min-height:0!important;max-height:none!important;overflow:hidden;
  margin:0!important;padding:0!important;border-radius:10px!important;border:1px solid #4b83bd!important;
  background:radial-gradient(ellipse at 50% 30%,#34465b,#172538 70%);gap:4px;box-shadow:none
 }
-#onlineGameScreen.spectator-match-view #onlineTournamentRemoteCameras>[data-player-number="2"]{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentRemoteCameras>[data-player-number="2"]{
  border:1px solid #b75468!important;background:radial-gradient(ellipse at 50% 30%,#543e4c,#2a2436 70%)
 }
-#onlineGameScreen.spectator-match-view #onlineTournamentRemoteCameras>[data-player-number]::before{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentRemoteCameras>[data-player-number]::before{
  position:absolute;top:6px;left:6px;z-index:3;content:"JWE 1";font-size:10px;font-weight:700;
  background:#080b14c2;border-radius:5px;padding:3px 5px;color:#f3f5fa;pointer-events:none
 }
-#onlineGameScreen.spectator-match-view #onlineTournamentRemoteCameras>[data-player-number="2"]::before{content:"JWE 2"}
-#onlineGameScreen.spectator-match-view #onlineTournamentRemoteCameras .spectator-camera-placeholder strong{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentRemoteCameras>[data-player-number="2"]::before{content:"JWE 2"}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentRemoteCameras .spectator-camera-placeholder strong{
  font-size:11px;font-weight:600;color:#c5d2e4;margin:0;line-height:1.2;max-width:90%;text-align:center
 }
-#onlineGameScreen.spectator-match-view #onlineTournamentRemoteCameras .spectator-camera-placeholder strong::before{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentRemoteCameras .spectator-camera-placeholder strong::before{
  content:"📹";display:grid;place-items:center;width:36px;height:36px;margin:0 auto 5px;
  border-radius:50%;background:#101a2c78;border:1px solid #b6c8e542;color:#d6e4f6;font-size:19px
 }
-#onlineGameScreen.spectator-match-view #onlineTournamentRemoteCameras .spectator-camera-placeholder span{color:#b6c3d6;font-size:10px}
-#onlineGameScreen.spectator-match-view #onlineTournamentRemoteCameras .tournament-camera-tile video{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentRemoteCameras .spectator-camera-placeholder span{color:#b6c3d6;font-size:10px}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentRemoteCameras .tournament-camera-tile video{
  position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none!important;min-height:0!important;
  border-radius:9px!important;object-fit:cover;aspect-ratio:16/10!important
 }
-#onlineGameScreen.spectator-match-view #onlineTournamentRemoteCameras .tournament-camera-tile>small:not(.camera-mic-state){
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentRemoteCameras .tournament-camera-tile>small:not(.camera-mic-state){
  position:absolute;width:1px;height:1px;padding:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap
 }
-#onlineGameScreen.spectator-match-view #onlineTournamentRemoteCameras .camera-mic-state{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentRemoteCameras .camera-mic-state{
  margin:0;padding:0!important;position:absolute;bottom:6px;left:6px;z-index:3;display:grid;place-items:center;
  width:23px;height:23px;border-radius:50%;background:#090e1bcc;font-size:0!important;color:#b6f5cd
 }
-#onlineGameScreen.spectator-match-view #onlineTournamentRemoteCameras .camera-mic-state::before{content:"🎙";font-size:12px}
-#onlineGameScreen.spectator-match-view #onlineTournamentRemoteCameras .camera-mic-state[data-muted="true"]::before{content:"🔇"}
-#onlineGameScreen.spectator-match-view .arena-video-options{position:absolute;inset:auto 5px 5px auto;z-index:5}
-#onlineGameScreen.spectator-match-view .arena-video-options summary{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentRemoteCameras .camera-mic-state::before{content:"🎙";font-size:12px}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentRemoteCameras .camera-mic-state[data-muted="true"]::before{content:"🔇"}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) .arena-video-options{position:absolute;inset:auto 5px 5px auto;z-index:5}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) .arena-video-options summary{
  list-style:none;display:grid;place-items:center;width:26px;height:26px;background:#090e1bcc;
  border:1px solid #ffffff35;border-radius:50%;color:#fff;font-size:16px;cursor:pointer
 }
-#onlineGameScreen.spectator-match-view .arena-video-options summary::-webkit-details-marker{display:none}
-#onlineGameScreen.spectator-match-view .arena-video-options[open]{inset:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-start;background:#081225e8;padding:4px;gap:2px}
-#onlineGameScreen.spectator-match-view .arena-video-options[open] .mrj-camera-tile-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:0!important;gap:3px!important;margin:0;width:100%}
-#onlineGameScreen.spectator-match-view .arena-video-options .mrj-camera-control{min-height:23px!important;font-size:9px!important;padding:3px 4px!important}
-#onlineGameScreen.spectator-match-view .arena-video-options .mrj-camera-volume{max-width:44px}
-#onlineGameScreen.spectator-match-view #spectatorEnableAudio:not([hidden]){order:5;align-self:center;margin:0 12px;font-size:12px;padding:7px 11px}
-#onlineGameScreen.spectator-match-view #arenaSpectatorScore{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) .arena-video-options summary::-webkit-details-marker{display:none}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) .arena-video-options[open]{inset:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-start;background:#081225e8;padding:4px;gap:2px}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) .arena-video-options[open] .mrj-camera-tile-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:0!important;gap:3px!important;margin:0;width:100%}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) .arena-video-options .mrj-camera-control{min-height:23px!important;font-size:9px!important;padding:3px 4px!important}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) .arena-video-options .mrj-camera-volume{max-width:44px}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #spectatorEnableAudio:not([hidden]){order:5;align-self:center;margin:0 12px;font-size:12px;padding:7px 11px}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #arenaSpectatorScore{
  order:6;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;
  background:#172133;border:1px solid #3c4861;border-radius:10px;margin:0 12px;padding:10px 8px
 }
@@ -2835,7 +2835,7 @@ td, th { overflow-wrap: anywhere; }
 #arenaSpectatorScore .arena-clock b{color:#fff;font-size:15px;font-weight:750}
 #arenaSpectatorScore .arena-total{display:flex;align-items:center;justify-content:center;gap:8px;color:#f5d08a;font-size:27px;line-height:1;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:1px}
 #arenaSpectatorScore .arena-total i{font-style:normal;font-size:15px;color:#74829a}
-#onlineGameScreen.spectator-match-view #arenaSpectatorBoardTitle{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #arenaSpectatorBoardTitle{
  order:7;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 12px -5px;
  color:#cbd7e7;font-size:12px
 }
@@ -2843,87 +2843,124 @@ td, th { overflow-wrap: anywhere; }
 #arenaSpectatorBoardTitle .arena-turn:before{content:"";flex:0 0 10px;height:10px;border-radius:50%;background:#202632;border:1px solid #8299b4}
 #arenaSpectatorBoardTitle .arena-turn[data-player="2"]:before{background:#df4051;border-color:#dd8192}
 #arenaSpectatorBoardTitle #arenaRound{white-space:nowrap}
-#onlineGameScreen.spectator-match-view #onlineBoard{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard{
  order:8;display:block!important;box-sizing:border-box;aspect-ratio:1;width:calc(100% - 24px)!important;max-width:none!important;
  margin:0 12px!important;padding:11px!important;border:2px solid #f0ca72!important;border-radius:10px!important;
  background:linear-gradient(115deg,#bd8846,#e8c58c 36%,#d0a36a 86%)!important;box-shadow:inset 0 0 0 4px #79552c45,0 5px 13px #0005!important
 }
-#onlineGameScreen.spectator-match-view #onlineBoard>.letters,
-#onlineGameScreen.spectator-match-view #onlineBoard>.numbers,
-#onlineGameScreen.spectator-match-view #onlineBoard>div:first-child:not(.board){display:none!important}
-#onlineGameScreen.spectator-match-view #onlineBoard .board{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard>.letters,
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard>.numbers,
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard>div:first-child:not(.board){display:none!important}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard .board{
  width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:1;outline:none!important;
  border:0!important;border-radius:0!important;background:transparent!important;overflow:visible
 }
-#onlineGameScreen.spectator-match-view #onlineBoard .cell{cursor:default;overflow:visible}
-#onlineGameScreen.spectator-match-view #onlineBoard .cell::before,
-#onlineGameScreen.spectator-match-view #onlineBoard .cell::after{background:#654a31}
-#onlineGameScreen.spectator-match-view #onlineBoard .stone.black{background:radial-gradient(circle at 33% 27%,#4f5360,#151820 69%,#08090e);border:1px solid #0e0d0e;box-shadow:0 2px 3px #0004}
-#onlineGameScreen.spectator-match-view #onlineBoard .stone.red{background:radial-gradient(circle at 35% 25%,#ff9d8c,#df4051 63%,#a62235);border:1px solid #a22536;box-shadow:0 2px 3px #0004}
-#onlineGameScreen.spectator-match-view #onlineBoard .stone.last-move{outline:2px solid #fff;outline-offset:-3px}
-#onlineGameScreen.spectator-match-view #onlineBoard.spectator-mopyon-board .cell{border:1px solid #654a31}
-#onlineGameScreen.spectator-match-view #onlineBoard.spectator-mopyon-board .cell::before,
-#onlineGameScreen.spectator-match-view #onlineBoard.spectator-mopyon-board .cell::after{display:none}
-#onlineGameScreen.spectator-match-view #onlineBoard .cell.keyboard-selected{box-shadow:none}
-#onlineGameScreen.spectator-match-view #onlineResult{order:9;max-width:none;width:auto;margin:0 12px!important}
-#onlineGameScreen.spectator-match-view #onlineResult:not(.show){display:none!important}
-#onlineGameScreen.spectator-match-view #tournamentMatchComms{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard .cell{cursor:default;overflow:visible}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard .cell::before,
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard .cell::after{background:#654a31}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard .stone.black{background:radial-gradient(circle at 33% 27%,#4f5360,#151820 69%,#08090e);border:1px solid #0e0d0e;box-shadow:0 2px 3px #0004}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard .stone.red{background:radial-gradient(circle at 35% 25%,#ff9d8c,#df4051 63%,#a62235);border:1px solid #a22536;box-shadow:0 2px 3px #0004}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard .stone.last-move{outline:2px solid #fff;outline-offset:-3px}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard.spectator-mopyon-board .cell{border:1px solid #654a31}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard.spectator-mopyon-board .cell::before,
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard.spectator-mopyon-board .cell::after{display:none}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard .cell.keyboard-selected{box-shadow:none}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineResult{order:9;max-width:none;width:auto;margin:0 12px!important}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineResult:not(.show){display:none!important}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #tournamentMatchComms{
  order:10;display:flex!important;flex-direction:column;width:calc(100% - 24px)!important;max-width:none!important;
  margin:0 12px!important;padding:0!important;border:1px solid #35445d;border-radius:11px;background:#161f30;overflow:hidden;box-shadow:none
 }
-#onlineGameScreen.spectator-match-view #tournamentMatchComms .arena-chat-head{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #tournamentMatchComms .arena-chat-head{
  order:1;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 11px;border-bottom:1px solid #ffffff15
 }
-#onlineGameScreen.spectator-match-view #tournamentMatchComms .arena-chat-head strong{font-size:13px;color:#f0d08b;display:flex;align-items:center;gap:6px}
-#onlineGameScreen.spectator-match-view #tournamentMatchComms .arena-chat-head span{font-size:11px;color:#aebbd0}
-#onlineGameScreen.spectator-match-view #tournamentMatchComms .tournament-comms-heading{display:none!important}
-#onlineGameScreen.spectator-match-view #tournamentMatchComms .tournament-comms-grid,
-#onlineGameScreen.spectator-match-view #tournamentMatchComms .tournament-comms-chat{display:contents!important}
-#onlineGameScreen.spectator-match-view #tournamentMatchComms .tournament-comms-voice{display:none!important}
-#onlineGameScreen.spectator-match-view #onlineTournamentChatMessages{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #tournamentMatchComms .arena-chat-head strong{font-size:13px;color:#f0d08b;display:flex;align-items:center;gap:6px}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #tournamentMatchComms .arena-chat-head span{font-size:11px;color:#aebbd0}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #tournamentMatchComms .tournament-comms-heading{display:none!important}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #tournamentMatchComms .tournament-comms-grid,
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #tournamentMatchComms .tournament-comms-chat{display:contents!important}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #tournamentMatchComms .tournament-comms-voice{display:none!important}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentChatMessages{
  order:2;height:auto!important;min-height:76px;max-height:145px!important;overflow-y:auto;
  display:grid;align-content:start;gap:8px;margin:0;padding:10px 11px;background:none;border:0;border-radius:0
 }
-#onlineGameScreen.spectator-match-view #onlineTournamentChatMessages .tournament-chat-line{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentChatMessages .tournament-chat-line{
  display:flex;align-items:flex-start;gap:7px;color:#d9e2f2;font-size:12px;line-height:1.45;padding:0;border:0;background:none
 }
-#onlineGameScreen.spectator-match-view .arena-chat-avatar{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:50%;background:#344763;color:#c8dfff;font-weight:750;font-size:11px}
-#onlineGameScreen.spectator-match-view .arena-chat-copy{min-width:0;overflow-wrap:anywhere}
-#onlineGameScreen.spectator-match-view .arena-chat-copy strong{display:block;margin:0 0 1px;color:#9dcfff;font-size:11px}
-#onlineGameScreen.spectator-match-view #tournamentMatchComms .mrj-reaction-bar{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) .arena-chat-avatar{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:50%;background:#344763;color:#c8dfff;font-weight:750;font-size:11px}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) .arena-chat-copy{min-width:0;overflow-wrap:anywhere}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) .arena-chat-copy strong{display:block;margin:0 0 1px;color:#9dcfff;font-size:11px}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #tournamentMatchComms .mrj-reaction-bar{
  order:3;display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0;padding:0 9px 9px;border:0;border-radius:0;background:none
 }
-#onlineGameScreen.spectator-match-view #tournamentMatchComms .mrj-reaction-bar>strong{display:none}
-#onlineGameScreen.spectator-match-view #tournamentMatchComms .mrj-reaction-bar button{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #tournamentMatchComms .mrj-reaction-bar>strong{display:none}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #tournamentMatchComms .mrj-reaction-bar button{
  font-size:14px;padding:5px 8px;min-height:32px;background:#22314a;border:1px solid #41536e;color:#f4f7fd;border-radius:8px
 }
-#onlineGameScreen.spectator-match-view #mrjReactionFeed{min-height:0;width:100%;gap:4px}
-#onlineGameScreen.spectator-match-view #mrjReactionFeed:empty{display:none}
-#onlineGameScreen.spectator-match-view #mrjReactionFeed span{font-size:10px;padding:3px 6px}
-#onlineGameScreen.spectator-match-view #tournamentMatchComms .tournament-chat-compose{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #mrjReactionFeed{min-height:0;width:100%;gap:4px}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #mrjReactionFeed:empty{display:none}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #mrjReactionFeed span{font-size:10px;padding:3px 6px}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #tournamentMatchComms .tournament-chat-compose{
  order:4;display:flex;gap:7px;padding:9px;margin:0;border-top:1px solid #ffffff15;width:100%;box-sizing:border-box
 }
-#onlineGameScreen.spectator-match-view #onlineTournamentChatInput{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentChatInput{
  flex:1;min-width:0;min-height:34px!important;border:1px solid #415170!important;background:#0b1526!important;color:#fff!important;border-radius:8px!important;padding:7px 9px!important;font-size:12px!important
 }
-#onlineGameScreen.spectator-match-view #onlineTournamentChatInput::placeholder{color:#95a7c2}
-#onlineGameScreen.spectator-match-view #onlineTournamentChatSend{
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentChatInput::placeholder{color:#95a7c2}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentChatSend{
  min-width:0;border:0!important;padding:8px 11px!important;border-radius:8px!important;font-size:12px!important;font-weight:750;background:#e7c36f!important;color:#151711!important
 }
-#onlineGameScreen.spectator-match-view #gameOnlineError{order:11;margin:0 12px;font-size:12px}
-#onlineGameScreen.spectator-match-view #gameOnlineError:empty{display:none}
-#onlineGameScreen.spectator-match-view #onlineGameBack{order:12;align-self:center;margin:0 12px!important;padding:9px 12px;font-size:12px}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #gameOnlineError{order:11;margin:0 12px;font-size:12px}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #gameOnlineError:empty{display:none}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineGameBack{order:12;align-self:center;margin:0 12px!important;padding:9px 12px;font-size:12px}
 @media(pointer:coarse){
- #onlineGameScreen.spectator-match-view #onlineTournamentChatInput{font-size:16px!important}
+ #onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineTournamentChatInput{font-size:16px!important}
 }
 @media(max-width:360px){
- #onlineGameScreen.spectator-match-view.active{gap:8px!important}
- #onlineGameScreen.spectator-match-view #arenaSpectatorHeader{padding:12px 10px}
+ #onlineGameScreen:is(.spectator-match-view,.arena-duel-view).active{gap:8px!important}
+ #onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #arenaSpectatorHeader{padding:12px 10px}
  #arenaSpectatorHeader .arena-logo{font-size:17px}
  #arenaSpectatorScore .arena-total{gap:5px;font-size:23px}
  #arenaSpectatorScore .arena-player-name{font-size:12px}
 }
 
+
+/* Arena Duel: player tools retain their real actions. */
+#onlineGameScreen .arena-duel-only{display:none}
+#onlineGameScreen.arena-duel-view .arena-duel-only{display:flex}
+#onlineGameScreen.arena-duel-view #onlineMatchCameraPanel{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+#onlineGameScreen.arena-duel-view #onlineMatchCameraPanel #onlineTournamentLocalCamera,
+#onlineGameScreen.arena-duel-view #onlineMatchCameraPanel #onlineTournamentRemoteCameras{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-row:1!important;gap:0!important;min-width:0;width:100%!important}
+#onlineGameScreen.arena-duel-view #onlineMatchCameraPanel[data-local-player="1"] #onlineTournamentLocalCamera,
+#onlineGameScreen.arena-duel-view #onlineMatchCameraPanel[data-local-player="2"] #onlineTournamentRemoteCameras{grid-column:1!important}
+#onlineGameScreen.arena-duel-view #onlineMatchCameraPanel[data-local-player="2"] #onlineTournamentLocalCamera,
+#onlineGameScreen.arena-duel-view #onlineMatchCameraPanel[data-local-player="1"] #onlineTournamentRemoteCameras{grid-column:2!important}
+#onlineGameScreen.arena-duel-view #onlineTournamentLocalCamera .tournament-camera-tile,
+#onlineGameScreen.arena-duel-view #onlineTournamentRemoteCameras .tournament-camera-tile{grid-column:1!important;grid-row:1!important;position:relative;aspect-ratio:16/10;overflow:hidden;min-height:0!important;padding:0!important;margin:0!important;border-radius:10px!important;background:#172538}
+#onlineGameScreen.arena-duel-view #onlineTournamentLocalCamera:empty::before,
+#onlineGameScreen.arena-duel-view #onlineTournamentRemoteCameras:empty::before{content:"📹  Kamera poko aktive";display:grid;place-items:center;aspect-ratio:16/10;border-radius:10px;border:1px solid #536d91;background:radial-gradient(ellipse at 50% 30%,#34465b,#172538 70%);color:#c5d2e4;font-size:11px;text-align:center;padding:6px}
+#onlineGameScreen.arena-duel-view #onlineTournamentLocalCamera .tournament-camera-tile video{position:absolute;inset:0;aspect-ratio:16/10!important;width:100%!important;height:100%!important;max-height:none!important;min-height:0!important;object-fit:cover;border-radius:9px!important}
+#onlineGameScreen.arena-duel-view #onlineTournamentLocalCamera .tournament-camera-tile>small{position:absolute;top:6px;left:6px;background:#080b14c2;color:#b6f5cd;font-size:10px;padding:3px 5px!important;border-radius:5px;z-index:3}
+#onlineGameScreen.arena-duel-view #arenaDuelMedia{order:5;margin:0 12px;gap:6px;align-items:center}
+#onlineGameScreen.arena-duel-view #arenaDuelMedia button{background:#1c2a40;color:#d5e4fa;border:1px solid #435676;border-radius:8px;font-size:11px;font-weight:650;padding:7px 9px;min-height:34px}
+#onlineGameScreen.arena-duel-view #arenaDuelMedia button[aria-pressed="false"]{background:#48252c;border-color:#93404f;color:#ffbfc8}
+#onlineGameScreen.arena-duel-view #arenaSpectatorBoardTitle{margin:0 12px!important;background:#144333;border:1px solid #2e7958;border-radius:9px;padding:8px 10px;color:#aaf0c5}
+#onlineGameScreen.arena-duel-view #arenaSpectatorBoardTitle .arena-turn{color:inherit;font-size:12px}
+#onlineGameScreen.arena-duel-view #arenaSpectatorBoardTitle .arena-turn:before{background:#85f4a8;border:0}
+#onlineGameScreen.arena-duel-view #arenaSpectatorBoardTitle[data-active="false"]{background:#2c3345;border-color:#55657f;color:#ccd8ea}
+#onlineGameScreen.arena-duel-view #arenaSpectatorBoardTitle[data-active="false"] .arena-turn:before{background:#c3cedf}
+#onlineGameScreen.arena-duel-view #onlineBoard .cell{cursor:pointer}
+#onlineGameScreen.arena-duel-view #arenaDuelActions{order:9;display:flex;gap:7px;margin:0 12px}
+#onlineGameScreen.arena-duel-view #arenaDuelActions button{flex:1;min-width:0;min-height:42px;background:#1c2a40;color:#deebfb;border:1px solid #536886;border-radius:9px;font-size:12px;font-weight:700;padding:7px 6px}
+#onlineGameScreen.arena-duel-view #arenaDuelActions button:disabled{opacity:.55}
+#onlineGameScreen.arena-duel-view #arenaDuelLeave{background:#48232f!important;border-color:#904258!important;color:#ffc3c8!important}
+#onlineGameScreen.arena-duel-view #onlineResult{order:10}
+#onlineGameScreen.arena-duel-view #undoBox{order:11;min-height:0;height:auto;margin:0 12px!important;max-width:none;width:auto}
+#onlineGameScreen.arena-duel-view #undoBox .undo-request{display:none!important}
+#onlineGameScreen.arena-duel-view #undoBox:not(.arena-undo-pending){display:none!important}
+#onlineGameScreen.arena-duel-view #tournamentMatchComms{order:12}
+#onlineGameScreen.arena-duel-view #gameOnlineError{order:13}
+#onlineGameScreen.arena-duel-view #onlineGameBack{display:none!important}
 </style>
 </head>
 
@@ -4192,6 +4229,8 @@ td, th { overflow-wrap: anywhere; }
     <div id="arenaSpectatorMatchline" class="arena-spectator-only">
         <strong id="arenaMatchKind">Match an dirèk</strong><span>👁 <span id="arenaSpectatorViewers">— ap gade</span></span>
     </div>
+    <div id="arenaDuelMedia" class="arena-duel-only"><button id="arenaDuelCamera" type="button" aria-pressed="false">📹 Kamera OFF</button><button id="arenaDuelMic" type="button" aria-pressed="false">🎙 Mikwo OFF</button></div>
+    <div id="arenaDuelActions" class="arena-duel-only"><button id="arenaDuelUndo" type="button" disabled>↩ Rejwe dènye pion</button><button id="arenaDuelLeave" type="button">↪ Kite match</button></div>
     <div id="arenaSpectatorScore" class="arena-spectator-only" aria-label="Score ak tan match la">
         <div class="arena-seat"><div class="arena-player-name"><span id="arenaPlayer1Name">Jwè 1</span> <span id="arenaPlayer1Grade" class="arena-grade"></span></div><div class="arena-clock"><span id="arenaPlayer1Mark">⚫</span> <b id="arenaPlayer1Clock">--:--</b></div></div>
         <div class="arena-total"><span id="arenaPlayer1Score">0</span><i>:</i><span id="arenaPlayer2Score">0</span></div>
@@ -4522,7 +4561,15 @@ function showScreen(id) {
         if(id==="onlineGameScreen"){
             const watching=onlineConnectionMode==="spectator";
             target.classList.toggle("spectator-match-view",watching);
-            if(watching){dismissMrjChatBanner();updateArenaSpectatorScore();updateArenaSpectatorStatus();updateArenaSpectatorClocks();}
+            target.classList.toggle("arena-duel-view",!watching&&Number(onlinePlayer)>0);
+            if(!watching&&Number(onlinePlayer)>0){
+                if(arenaDuelRoom!==onlineRoom){arenaDuelRoom=onlineRoom;arenaSpectatorHasState=false;arenaSpectatorStats={};arenaSpectatorCount=0;}
+                const camera=document.getElementById('onlineMatchCameraPanel'),result=document.getElementById('onlineResult'),comms=document.getElementById('tournamentMatchComms');
+                if(camera&&result&&camera.parentElement!==result.parentElement)result.parentElement.insertBefore(camera,result);
+                if(comms&&comms.parentElement!==target)target.appendChild(comms);
+            }
+            if(watching)dismissMrjChatBanner();
+            if(arenaPresentationActive()){updateArenaSpectatorScore();updateArenaSpectatorStatus();updateArenaSpectatorClocks();updateArenaDuelControls();}
         }
         target.classList.add("active");
     }
@@ -4544,6 +4591,7 @@ function preserveOnlineBoardControls(container){
 }
 function createBoard(container, clickFunction, boardSize=BOARD_SIZE) {
 
+    if(container.id==='onlineBoard'&&arenaIsMopyon())boardSize=3;
     preserveOnlineBoardControls(container);
     container.innerHTML = "";
     if(container.id==='onlineBoard'){
@@ -6480,6 +6528,11 @@ let spectatorWatchTimer=null;
 let spectatorRefreshTimer=null;
 let spectatorRejoinPending=false;
 let arenaSpectatorCount=0,arenaSpectatorStats={},arenaSpectatorHasState=false;
+let arenaDuelRoom=null,arenaMopyonRoom=null;
+function arenaPlayerActive(){return onlineConnectionMode!=='spectator'&&Number(onlinePlayer)>0&&document.getElementById('onlineGameScreen')?.classList.contains('arena-duel-view');}
+function arenaPresentationActive(){return onlineConnectionMode==='spectator'||arenaPlayerActive();}
+function arenaIsMopyon(){return onlineConnectionMode==='spectator'?spectatorGameType==='mopyon':Boolean(onlineRoom&&arenaMopyonRoom===onlineRoom);}
+
 const spectatorCameraPlayers=new Map(); // All camera peers; keyed by authenticated server peer ID.
 let cameraLocalPlayerNumber=0,cameraLocalPlayerName="";
 
@@ -6822,6 +6875,18 @@ function enterSpectatorWatch(data){
     updateOnlineScoreDisplay();updateOnlineStatus();updateOnlineResult();updateRematchUI();updateUndoUI();updateOnlineNewGameButton();
     startOnlineDisplayTimer();joinTournamentCameraRoom(onlineRoom);showTournamentMatchComms(true);renderSpectatorCameraSlots();
 }
+function enterArenaMopyonPlayer(data){
+    if(!accountConnected||!data.room||![1,2].includes(Number(data.player)))return;
+    closeTournamentVoice();closeTournamentCamera();
+    arenaMopyonRoom=data.room;onlineRoom=data.room;onlinePlayer=Number(data.player);onlineSessionToken=data.session_token||null;onlineConnectionMode='player';
+    onlineBoardState={};onlinePlayersState={};onlineGameOver=false;onlineDraw=false;onlineAbandonment=false;onlineWinner=null;onlineLastMove=null;onlineRematchRequest=null;onlineUndoRequest=null;onlineWinningLine=null;onlineBlackScore=0;onlineRedScore=0;
+    const label=document.getElementById('gameRoomCode');if(label)label.textContent=data.room;
+    const note=document.getElementById('gameOnlineError');if(note)note.textContent='';
+    renderTournamentMatchChat([]);renderRoomReactions([]);
+    showScreen('onlineGameScreen');createBoard(document.getElementById('onlineBoard'),onlineClick,3);
+    updateOnlineScoreDisplay();updateOnlineStatus();updateOnlineResult();updateRematchUI();updateUndoUI();
+    startOnlineDisplayTimer();joinTournamentCameraRoom(onlineRoom);showTournamentMatchComms(true);
+}
 function spectatorWatchFailed(data){
     const origin=spectatorOrigin;
     clearSpectatorWatchRequest();spectatorRejoinPending=false;
@@ -6956,6 +7021,7 @@ function updateOnlineTimers() {
         redTime <= 60
     );
     updateArenaSpectatorClocks();
+    if(arenaPlayerActive()){updateArenaSpectatorStatus();updateArenaDuelControls();}
 }
 
 function startOnlineDisplayTimer() {
@@ -7185,6 +7251,7 @@ function connectServer(callback) {
                         event.data
                     );
                 if(data.type==='watching'||data.type==='mopyon_watching'){enterSpectatorWatch(data);return;}
+                if(data.type==='mopyon_match_found'||data.type==='mopyon_direct_match'){enterArenaMopyonPlayer(data);return;}
                 if(data.type==='watch_error'&&(spectatorRequestedRoom||spectatorRejoinPending||onlineConnectionMode==='spectator')){spectatorWatchFailed(data);return;}
                 if((data.type==='state'||data.type==='timer_update')&&onlineConnectionMode==='spectator'&&data.room&&data.room!==onlineRoom)return;
                 if((data.type==='state'||data.type==='timer_update')&&onlineConnectionMode==='spectator-list')return;
@@ -7802,7 +7869,7 @@ function connectServer(callback) {
                     "state"
                 ) {
 
-                    const isMopyonViewer=onlineConnectionMode==='spectator'&&data.game_type==='mopyon';
+                    const isMopyonViewer=data.game_type==='mopyon'&&(onlineConnectionMode==='spectator'||arenaPlayerActive());
                     if(onlineConnectionMode==='spectator')spectatorGameType=isMopyonViewer?'mopyon':'gomoku';
                     const incomingSize=Array.isArray(data.board)&&data.board.length?data.board.length:BOARD_SIZE;
                     if(!isMopyonViewer&&incomingSize>=13&&incomingSize<=20&&incomingSize!==BOARD_SIZE){
@@ -7819,7 +7886,7 @@ function connectServer(callback) {
                         onlinePlayersState=normalizedPlayers;
                     }
 
-                    if(onlineConnectionMode==='spectator'){
+                    if(arenaPresentationActive()){
                         arenaSpectatorHasState=true;
                         arenaSpectatorCount=Math.max(0,Number(data.spectator_count ?? data.spectators_count ?? 0)||0);
                         arenaSpectatorStats=data.stats||{};
@@ -7999,37 +8066,39 @@ function arenaRankCode(stats){
     return rankCodes[Math.min(9,Math.floor((Math.max(1,Math.min(50,raw))-1)/5))];
 }
 function updateArenaSpectatorScore(){
-    if(onlineConnectionMode!=="spectator")return;
-    arenaSetText("arenaSpectatorSubtitle",(spectatorGameType==='mopyon'?'MOPYON 3×3':'GOMOKU')+' · SPECTATEUR');
-    const kind=spectatorOrigin==='tournamentScreen'?'Tournoi':spectatorOrigin==='championshipScreen'?'Championnat':'Match an dirèk';
-    arenaSetText("arenaMatchKind",kind);
+    if(!arenaPresentationActive())return;
+    arenaSetText("arenaSpectatorSubtitle",(arenaIsMopyon()?'MOPYON 3×3':'GOMOKU')+(arenaPlayerActive()?' · MATCH AN DIRÈK':' · SPECTATEUR'));
+    const kind=arenaPlayerActive()?'Match an dirèk':spectatorOrigin==='tournamentScreen'?'Tournoi':spectatorOrigin==='championshipScreen'?'Championnat':'Match an dirèk';
+    arenaSetText("arenaMatchKind",arenaPlayerActive()&&arenaSpectatorHasState?kind+" · Round "+onlineGameNumber+(onlineFriendlySeries?"/"+onlineSeriesLimit:""):kind);
     arenaSetText("arenaSpectatorViewers",arenaSpectatorHasState?arenaSpectatorCount+' ap gade':'— ap gade');
     for(const number of [1,2]){
         const p=onlinePlayersState[String(number)]||{};
-        arenaSetText("arenaPlayer"+number+"Name",p.username||p.name||('Jwè '+number));
+        arenaSetText("arenaPlayer"+number+"Name",(p.username||p.name||('Jwè '+number))+(arenaPlayerActive()&&Number(onlinePlayer)===number?' (Ou)':''));
         arenaSetText("arenaPlayer"+number+"Grade",arenaRankCode(arenaSpectatorStats[String(number)]));
         arenaSetText("arenaPlayer"+number+"Score",number===1?onlineBlackScore:onlineRedScore);
-        arenaSetText("arenaPlayer"+number+"Mark",spectatorGameType==='mopyon'?(number===1?'X':'O'):(number===1?'⚫':'🔴'));
+        arenaSetText("arenaPlayer"+number+"Mark",arenaIsMopyon()?(number===1?'X':'O'):(number===1?'⚫':'🔴'));
     }
 }
 function updateArenaSpectatorClocks(){
-    if(onlineConnectionMode!=="spectator")return;
+    if(!arenaPresentationActive())return;
     for(const [number,value] of [[1,onlineBlackTime],[2,onlineRedTime]]){
         arenaSetText("arenaPlayer"+number+"Clock",arenaSpectatorHasState?formatTime(Math.max(0,Math.floor(Number(value)||0))):'--:--');
     }
 }
 function updateArenaSpectatorStatus(){
-    if(onlineConnectionMode!=="spectator")return;
+    if(!arenaPresentationActive())return;
     const hasState=arenaSpectatorHasState,finished=hasState&&onlineGameOver&&(!onlineFriendlySeries||onlineSeriesComplete||onlineAbandonment);
-    const pending=spectatorRejoinPending||!hasState;
+    const pending=spectatorRejoinPending||!hasState||(arenaPlayerActive()&&(!socket||socket.readyState!==WebSocket.OPEN));
     const state=pending?'waiting':finished?'finished':'live';
     const flag=document.getElementById("arenaLiveStatus");if(flag)flag.dataset.state=state;
     arenaSetText("arenaLiveLabel",pending?'KONEKSYON':finished?'FINI':'LIVE');
     arenaSetText("arenaChatStatus",pending?"Koneksyon…":finished?"Match fini":"En direct");
     const name=onlinePlayersState[String(onlineTurn)]?.username||onlinePlayersState[String(onlineTurn)]?.name||('Jwè '+onlineTurn);
     const turn=document.getElementById("arenaTurn");if(turn)turn.dataset.player=String(onlineTurn);
-    arenaSetText("arenaTurn",pending?'Koneksyon ak match la…':finished?(onlineDraw?'Match nul':'Match fini'):onlineGameOver?'Round fini':('Se tou '+name));
-    arenaSetText("arenaRound",hasState?'Round '+onlineGameNumber+(onlineFriendlySeries?' / '+onlineSeriesLimit:''):'');
+    const own=arenaPlayerActive()&&Number(onlinePlayer)===onlineTurn&&!onlineGameOver&&!pending&&onlineUndoRequest===null;
+    const boardTitle=document.getElementById('arenaSpectatorBoardTitle');if(boardTitle)boardTitle.dataset.active=String(own);
+    arenaSetText("arenaTurn",pending?'Koneksyon ak match la…':finished?(onlineDraw?'Match nul':'Match fini'):onlineGameOver?'Round fini':arenaPlayerActive()?(onlineUndoRequest!==null?'Demann rejwe an kou':own?'SE TOU PA OU':'Se tou advèsè a'):('Se tou '+name));
+    arenaSetText("arenaRound",arenaPlayerActive()?(arenaIsMopyon()?(Number(onlinePlayer)===1?"X":"O"):(Number(onlinePlayer)===1?"⚫ Pion nwa":"🔴 Pion wouj")):hasState?'Round '+onlineGameNumber+(onlineFriendlySeries?' / '+onlineSeriesLimit:''):'');
 }
 function updateOnlineScoreDisplay() {
 
@@ -8045,7 +8114,7 @@ function updateOnlineScoreDisplay() {
 
     const blackTimerLabel = document.querySelector("#onlineBlackTimer .timer-label");
     const redTimerLabel = document.querySelector("#onlineRedTimer .timer-label");
-    const mopyonViewer=onlineConnectionMode==='spectator'&&spectatorGameType==='mopyon';
+    const mopyonViewer=arenaIsMopyon();
     if (blackTimerLabel) blackTimerLabel.textContent = (mopyonViewer?"X ":"⚫ ") + (p1.username || p1.name || "Joueur 1");
     if (redTimerLabel) redTimerLabel.textContent = (mopyonViewer?"O ":"🔴 ") + (p2.username || p2.name || "Joueur 2");
     renderSpectatorCameraSlots();
@@ -8072,6 +8141,7 @@ function updateOnlineScoreDisplay() {
 
 function updateOnlineStatus() {
 
+    if(arenaPlayerActive()){updateArenaSpectatorStatus();updateArenaDuelControls();}
     const status =
         document.getElementById(
             "onlineStatus"
@@ -8375,7 +8445,7 @@ function renderOnlineState() {
         return;
     }
 
-    const mopyonViewer=onlineConnectionMode==='spectator'&&spectatorGameType==='mopyon';
+    const mopyonViewer=arenaIsMopyon();
     const boardSize=mopyonViewer?3:BOARD_SIZE;
     let boardElement =
         container.querySelector(
@@ -8604,6 +8674,8 @@ function updateUndoUI() {
 
     if (!box || !message || !actions) return;
 
+    box.classList.toggle("arena-undo-pending",onlineUndoRequest!==null);
+    if(arenaPlayerActive())updateArenaDuelControls();
     box.style.display = "none";
     box.style.visibility = "hidden";
     message.textContent = "";
@@ -8658,6 +8730,31 @@ function updateUndoUI() {
     actions.appendChild(request);
 }
 
+function updateArenaDuelControls(){
+    if(!arenaPlayerActive())return;
+    const camera=document.getElementById('arenaDuelCamera'),mic=document.getElementById('arenaDuelMic'),undo=document.getElementById('arenaDuelUndo');
+    const cameraOn=Boolean(tournamentCameraStream?.getVideoTracks?.().some(t=>t.enabled&&t.readyState==='live'));
+    const micOn=Boolean(tournamentLocalAudioStream&&!tournamentVoiceMuted);
+    if(camera){camera.textContent='📹 Kamera '+(cameraOn?'ON':'OFF');camera.setAttribute('aria-pressed',String(cameraOn));}
+    if(mic){mic.textContent='🎙 Mikwo '+(micOn?'ON':'OFF');mic.setAttribute('aria-pressed',String(micOn));}
+    if(undo)undo.disabled=Boolean(onlineGameOver||onlineUndoRequest!==null||!onlineLastMove||Number(onlineLastMove.player)!==Number(onlinePlayer)||!socket||socket.readyState!==WebSocket.OPEN);
+}
+document.getElementById('arenaDuelCamera')?.addEventListener('click',async()=>{
+    if(!arenaPlayerActive())return;
+    if(tournamentCameraStream){const track=tournamentCameraStream.getVideoTracks()[0];if(track&&!track.enabled)track.enabled=true;else stopTournamentCamera();}
+    else await startTournamentCamera();
+    updateArenaDuelControls();
+});
+document.getElementById('arenaDuelMic')?.addEventListener('click',async()=>{
+    if(!arenaPlayerActive())return;
+    if(tournamentLocalAudioStream)toggleTournamentVoiceMute();else await startTournamentVoice();
+    updateArenaDuelControls();
+});
+document.getElementById('arenaDuelUndo')?.addEventListener('click',requestUndo);
+document.getElementById('arenaDuelLeave')?.addEventListener('click',()=>{
+    if(!arenaPlayerActive())return;
+    if(onlineGameOver||window.confirm('Èske ou sèten ou vle kite match la?'))document.getElementById('onlineGameBack')?.click();
+});
 function requestUndo() {
     if (!socket || socket.readyState !== WebSocket.OPEN || !onlineRoom) return;
     if (onlineConnectionMode === "spectator" || onlineGameOver) return;
@@ -9116,12 +9213,12 @@ document
 document
     .getElementById("onlineGameBack")
     .addEventListener("click", function() {
-        const watching=onlineConnectionMode==='spectator',origin=spectatorOrigin;
+        const watching=onlineConnectionMode==='spectator',origin=spectatorOrigin,wasMopyon=arenaIsMopyon();
         leaveCurrentOnlineMatch();
         if(watching&&accountConnected){
             if(origin==='spectatorScreen')openSpectatorList(spectatorListReturnScreen);
             else showScreen(origin);
-        }else showScreen(accountConnected?"accountMenuScreen":"localScreen");
+        }else showScreen(accountConnected?(wasMopyon?'mrjGamesScreen':'accountMenuScreen'):"localScreen");
     });
 
 function leaveCurrentOnlineMatch() {
@@ -9136,7 +9233,8 @@ function leaveCurrentOnlineMatch() {
         closeTournamentVoice();closeTournamentCamera();
     }
     document.getElementById('onlineBoard')?.classList.remove('spectator-mopyon-board');
-    document.getElementById('onlineGameScreen')?.classList.remove('spectator-mopyon-view','spectator-match-view');
+    document.getElementById('onlineGameScreen')?.classList.remove('spectator-mopyon-view','spectator-match-view','arena-duel-view');
+    arenaDuelRoom=null;arenaMopyonRoom=null;
     activeTournamentMatchRoom=null;
     tournamentVoiceApproved=false;
     showTournamentMatchComms(false);
@@ -9160,7 +9258,8 @@ function leaveCurrentOnlineMatch() {
 function closeOnlineConnection() {
 
     clearSpectatorWatchRequest();stopSpectatorRefresh();spectatorRejoinPending=false;
-    document.getElementById('onlineGameScreen')?.classList.remove('spectator-match-view');
+    document.getElementById('onlineGameScreen')?.classList.remove('spectator-match-view','arena-duel-view');
+    arenaDuelRoom=null;arenaMopyonRoom=null;
     closeTournamentVoice();
     closeTournamentCamera();
     activeTournamentMatchRoom=null;
@@ -10393,7 +10492,7 @@ function showTournamentMatchComms(show){
   updateMrjChatBannerToggle();
   if(show&&activeTournamentMatchRoom)joinTournamentVoiceRoom();
   const spectator=onlineConnectionMode==="spectator";
-  const audioButton=document.getElementById('spectatorEnableAudio');if(audioButton&&(!show||!spectator))audioButton.hidden=true;
+  const audioButton=document.getElementById('spectatorEnableAudio');if(audioButton&&(!show||(!spectator&&!arenaPlayerActive())))audioButton.hidden=true;
   const chatInput=document.getElementById("onlineTournamentChatInput");if(chatInput)chatInput.placeholder=spectator?"Ekri yon kòmantè...":"Ekri yon mesaj pou match la...";
   const cameraControls=document.querySelector("#onlineMatchCameraPanel .tournament-camera-controls");
   if(cameraControls)cameraControls.style.display=spectator?"none":"flex";
@@ -10477,7 +10576,7 @@ function renderTournamentMatchChat(messages){
     const line=document.createElement("div");line.className="tournament-chat-line";
     const sender=document.createElement("strong");sender.textContent=(m.sender||m.username||"Jwè")+" ";
     const body=document.createElement("span");body.textContent=m.text||m.message||"";
-    if(onlineConnectionMode==="spectator"){
+    if(arenaPresentationActive()){
       const avatar=document.createElement("span");avatar.className="arena-chat-avatar";avatar.setAttribute("aria-hidden","true");
       avatar.textContent=Array.from(String(m.sender||m.username||"Jwè"))[0]?.toUpperCase()||"J";
       const copy=document.createElement("div");copy.className="arena-chat-copy";copy.append(sender,body);line.append(avatar,copy);
@@ -10553,7 +10652,7 @@ function renderSpectatorCameraSlots(){
     placeholder.append(name,state);root.appendChild(placeholder);
   }
 }
-function tournamentCameraStatus(message){const el=document.getElementById("onlineTournamentCameraStatus");if(el)el.textContent=message;}
+function tournamentCameraStatus(message){const el=document.getElementById("onlineTournamentCameraStatus");if(el)el.textContent=message;const button=document.getElementById("arenaDuelCamera");if(button&&arenaPlayerActive())button.title=message;}
 function tournamentCameraSend(to,signalType,payload){if(!socket||socket.readyState!==WebSocket.OPEN||!activeTournamentMatchRoom){console.warn("[MRJ-CAMERA] signal not sent",signalType,"socket/room unavailable");return;}console.info("[MRJ-CAMERA] signal sent",signalType,"to",to);socket.send(JSON.stringify({type:"camera_signal",room:activeTournamentMatchRoom,to,signal_type:signalType,payload}));}
 function closeTournamentCameraPeer(peerId){const id=String(peerId),pc=tournamentCameraPeers.get(id);if(pc){tournamentCameraPeers.delete(id);try{pc.close();}catch(e){}}document.getElementById('tournament-camera-'+id)?.remove();spectatorCameraPlayers.delete(id);renderSpectatorCameraSlots();}
 function closeTournamentCamera(){
@@ -10598,7 +10697,7 @@ async function ensureTournamentCameraPeer(peerId,makeOffer){
       const label=document.createElement("small");label.textContent=cameraPlayerName(identity.number,identity);
       tile.append(video,label);
       const controls=createTournamentRemoteCameraControls(peerId,video);
-      if(onlineConnectionMode==="spectator"){
+      if(arenaPresentationActive()){
         const options=document.createElement("details");options.className="arena-video-options";
         const summary=document.createElement("summary");summary.textContent="⋯";summary.setAttribute("aria-label","Kontwòl kamera ak son jwè a");
         options.append(summary,controls);tile.appendChild(options);
@@ -10730,7 +10829,7 @@ async function startTournamentCamera(){
       }
     }));
     const local=document.getElementById("onlineTournamentLocalCamera");
-    if(local){local.replaceChildren();const tile=document.createElement("div");tile.className="tournament-camera-tile";const video=document.createElement("video");video.autoplay=true;video.playsInline=true;video.muted=true;video.srcObject=tournamentCameraStream;const label=document.createElement("small");label.textContent="Ou menm";tile.append(video,label);tile.appendChild(createTournamentLocalCameraControls(video));local.appendChild(tile);renderSpectatorCameraSlots();video.play().catch(()=>{});}
+    if(local){local.replaceChildren();const tile=document.createElement("div");tile.className="tournament-camera-tile";const video=document.createElement("video");video.autoplay=true;video.playsInline=true;video.muted=true;video.srcObject=tournamentCameraStream;const label=document.createElement("small");label.textContent="Ou menm";tile.append(video,label);const controls=createTournamentLocalCameraControls(video);if(arenaPlayerActive()){const details=document.createElement('details');details.className='arena-video-options';const summary=document.createElement('summary');summary.textContent='⋯';summary.setAttribute('aria-label','Kontwòl kamera mwen');details.append(summary,controls);tile.appendChild(details);}else tile.appendChild(controls);local.appendChild(tile);renderSpectatorCameraSlots();video.play().catch(()=>{});}
     const start=document.getElementById("onlineTournamentCameraStart"),stop=document.getElementById("onlineTournamentCameraStop");if(start){start.disabled=true;start.textContent="📹 Kamera aktive";}if(stop)stop.disabled=false;tournamentCameraStatus("Kamera ou aktive. Espektatè ak lòt jwè yo ka wè w.");startTournamentVoice().catch(e=>console.warn("Mic setup:",e));
   }catch(error){tournamentCameraStatus(error?.name==="NotAllowedError"?"Navigatè a pa gen pèmisyon pou itilize kamera a.":"Kamera a pa disponib. Verifye kamera a ak pèmisyon navigatè a.");}
 }
@@ -10743,7 +10842,7 @@ document.getElementById("onlineTournamentCameraStart")?.addEventListener("click"
 document.getElementById("onlineTournamentCameraStop")?.addEventListener("click",stopTournamentCamera);
 
 document.getElementById('spectatorEnableAudio')?.addEventListener('click',()=>{
-  if(onlineConnectionMode!=='spectator')return;
+  if(!arenaPresentationActive())return;
   const btn=document.getElementById('spectatorEnableAudio');if(btn)btn.hidden=true;
   tournamentVoicePeers.forEach((_,id)=>playTournamentRemoteAudio(id));
 });
@@ -10847,7 +10946,7 @@ function playTournamentRemoteAudio(peerId){
   if(!audio||!audio.srcObject)return;
   audio.play().catch(()=>{
     tournamentVoiceStatus("Peze bouton son an pou pèmèt navigatè a jwe vwa jwè yo.");
-    if(onlineConnectionMode==='spectator'){const btn=document.getElementById('spectatorEnableAudio');if(btn)btn.hidden=false;}
+    if(arenaPresentationActive()){const btn=document.getElementById('spectatorEnableAudio');if(btn)btn.hidden=false;}
   });
 }
 async function handleTournamentVoiceSignal(data){
