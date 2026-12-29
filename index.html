@@ -2594,6 +2594,94 @@ td, th { overflow-wrap: anywhere; }
 #onlineScreen #flash-online-arena .fo-lower{grid-template-columns:minmax(0,1fr)!important}
 @media(max-width:480px){:is(#flashDirectInviteDialog,#flashSearchSettingsDialog){padding:20px}:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) select{font-size:16px}:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) .flash-direct-invite-actions button{padding:11px 8px}}
 </style>
+<style id="flash-paryaj-tracker-style">
+    #flashParyajScreen .window{--bg:#f1f4f8;--surface:#fff;--soft:#eaf0f7;--line:#dbe3ec;--text:#1a283a;--muted:#62738a;--accent:#2f619e;--button:#244c81;--buttontext:#fff;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;min-height:510px;display:flex;flex-direction:column;font:13px/1.46 Inter,system-ui,sans-serif;text-align:left}
+    #flashParyajScreen .window h1,#flashParyajScreen .window h2,#flashParyajScreen .window h3,#flashParyajScreen .window p{margin:0}
+    #flashParyajScreen .window h1{font-size:29px;font-weight:750;line-height:1.05;letter-spacing:-1px}
+    #flashParyajScreen .window h2{font-size:15px;font-weight:720}
+    #flashParyajScreen .window h3{font-size:13px;font-weight:700}
+    #flashParyajScreen .window button,#flashParyajScreen .window input,#flashParyajScreen .window select{font:inherit;cursor:pointer;margin:0}
+    #flashParyajScreen .window button:focus-visible,#flashParyajScreen .window input:focus-visible,#flashParyajScreen .window select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    #flashParyajScreen .top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border-bottom:1px solid var(--line);padding:14px 20px}
+    #flashParyajScreen .brand{font-size:19px;letter-spacing:-.7px;font-weight:760;display:flex;gap:6px;align-items:center;white-space:nowrap}
+    #flashParyajScreen .brand svg{width:18px;height:18px}
+    #flashParyajScreen .brand strong{color:var(--accent)}
+    #flashParyajScreen .top-end{display:flex;align-items:center;gap:10px}
+    #flashParyajScreen .demo{font-size:11px;letter-spacing:.35px;white-space:nowrap;font-weight:700;color:var(--accent);border:1px solid var(--line);border-radius:5px;padding:5px 8px}
+    #flashParyajScreen .profile{width:31px;height:31px;display:grid;place-items:center;border:1px solid var(--line);background:var(--soft);border-radius:50%;color:var(--accent);font-weight:750}
+    #flashParyajScreen .main{flex:1;min-width:0;padding:21px}
+    #flashParyajScreen .heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+    #flashParyajScreen .sub{font-size:12px;color:var(--muted);margin-top:6px!important}
+    #flashParyajScreen .muted{font-size:11px;color:var(--muted);line-height:1.4}
+    #flashParyajScreen .action{display:inline-flex;justify-content:center;align-items:center;gap:7px;padding:10px 14px;border:1px solid transparent;background:var(--button);color:var(--buttontext);border-radius:7px;min-height:42px;font-size:12px;font-weight:700!important;white-space:nowrap}
+    #flashParyajScreen .action.mild{background:var(--surface);border-color:var(--line);color:var(--text)}
+    #flashParyajScreen .action svg{width:15px;height:15px;flex:none}
+    #flashParyajScreen .foot{margin-top:auto;padding:12px 20px;border-top:1px solid var(--line);display:flex;align-items:flex-start;gap:8px;color:var(--muted);font-size:11px}
+    #flashParyajScreen .foot svg{width:15px;height:15px;flex:none;color:var(--accent)}
+    #flashParyajScreen .amount{font-size:17px;font-weight:760;letter-spacing:-.35px;font-variant-numeric:tabular-nums;white-space:nowrap}
+    #flashParyajScreen .wallet-mini{display:flex;gap:9px;align-items:center;text-align:left}
+    #flashParyajScreen .wallet-mini svg{width:16px;height:16px;color:var(--accent);flex:none}
+    #flashParyajScreen .person{display:flex;align-items:center;gap:9px;min-width:0}
+    #flashParyajScreen .person>div{min-width:0}
+    #flashParyajScreen .name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+    #flashParyajScreen .avatar{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--accent);font-size:15px;font-weight:750}
+    #flashParyajScreen .section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+    #flashParyajScreen .section-title h2{font-size:15px}
+    #flashParyajScreen .tracker{--bg:#f4f3ef;--surface:#fffefa;--soft:#eeede6;--line:#dcded4;--text:#20362f;--muted:#65756b;--accent:#29664c;--button:#244d3d;--buttontext:#fff}
+    #flashParyajScreen .tracker .top{background:#fffefa}
+    #flashParyajScreen .track-wallet{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#eaf0e9;border:1px solid #d7ded4;border-radius:10px;padding:15px 17px;margin-bottom:19px}
+    #flashParyajScreen .track-wallet .amount{font-size:22px;color:var(--accent)}
+    #flashParyajScreen .track-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    #flashParyajScreen .lane{border:1px solid var(--line);border-radius:10px;background:#eeeee8;min-width:0;padding:11px;display:flex;flex-direction:column;gap:8px}
+    #flashParyajScreen .lane-title{font-size:12px;font-weight:730;display:flex;align-items:center;gap:6px;padding:2px 0 4px}
+    #flashParyajScreen .lane-title svg{width:15px;height:15px;color:var(--accent);flex:none}
+    #flashParyajScreen .lane.wait .lane-title svg{color:#9d7437}
+    #flashParyajScreen .lane.done .lane-title svg{color:#6a7b7b}
+    #flashParyajScreen .ticket{padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);min-width:0}
+    #flashParyajScreen .ticket .person{gap:7px;margin-bottom:9px}
+    #flashParyajScreen .ticket .avatar{width:29px;height:29px;font-size:12px}
+    #flashParyajScreen .ticket-line{display:flex;justify-content:space-between;align-items:flex-end;gap:5px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:9px}
+    #flashParyajScreen .ticket-line .action{min-height:35px;padding:7px 9px;font-size:11px}
+    #flashParyajScreen .ticket-line .amount{font-size:15px}
+    #flashParyajScreen .state-label{font-size:11px;font-weight:650;color:#8f642d;margin:7px 0 0}
+    #flashParyajScreen .state-label.done-label{color:#5b7770}
+    #flashParyajScreen .empty{border:1px dashed #cbd2c7;border-radius:7px;text-align:center;padding:18px 8px;color:var(--muted);font-size:11px}
+    #flashParyajScreen .form-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    #flashParyajScreen .window label{display:grid;gap:5px;font-size:12px;color:var(--muted)}
+    #flashParyajScreen .window select,#flashParyajScreen .window input{border:1px solid var(--line);border-radius:7px;min-width:0;width:100%;min-height:42px;padding:9px;background:var(--bg);color:var(--text)}
+        #flashParyajScreen .dialog{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:12px;width:min(100%,400px);max-height:100%;overflow:auto;padding:19px;box-shadow:0 12px 40px #0004}
+    #flashParyajScreen .dialog-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 13px}
+    #flashParyajScreen .dialog-header h2{font-size:18px}
+    #flashParyajScreen .dialog-header button{width:33px;height:33px;background:var(--soft);border:1px solid var(--line);border-radius:5px;color:var(--text);font-size:18px}
+    #flashParyajScreen .dialog p{color:var(--muted);margin:9px 0;font-size:12px}
+    #flashParyajScreen .dialog form{display:grid;gap:13px}
+    #flashParyajScreen .result{background:var(--soft);border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:13px;font-weight:650;padding:11px;margin:10px 0}
+
+
+#flashParyajScreen{max-width:1100px;margin:0 auto}
+#flashParyajScreen .window *{box-sizing:border-box}
+#flashParyajScreen .top-end .profile{flex:none}
+#flashParyajScreen .return{width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;color:var(--accent);background:var(--surface);padding:0}
+#flashParyajScreen .return svg{width:17px;height:17px}
+#flashParyajScreen .top-left{display:flex;align-items:center;gap:9px;min-width:0}
+#flashParyajScreen .lane-items{display:contents}
+#flashParyajScreen .ticket .name{margin:0}
+#flashParyajScreen .ticket .action{max-width:100%;white-space:normal}
+#flashParyajScreen .ticket-line .amount{color:var(--accent)}
+#flashParyajScreen .dialog{margin:auto;padding:19px;max-height:calc(100% - 28px);overflow:auto}
+#flashParyajDialog::backdrop{background:#0009;backdrop-filter:blur(2px)}
+#flashParyajDialog:not([open]),#flashParyajScreen [hidden]{display:none!important}
+#flashParyajScreen .dialog .action{width:100%}
+#flashParyajScreen .dialog select,#flashParyajScreen .dialog input{cursor:auto}
+#flashParyajScreen .dialog .danger{background:#fff5f3;color:#9b2e25;border-color:#e7c1ba}
+#flashParyajScreen .dialog .error{color:#9b2e25;margin:5px 0 0;font-size:12px;text-align:left}
+#flashParyajScreen .notice{color:var(--muted);font-size:12px;margin:12px 0 0;text-align:left}
+#flashParyajScreen .notice:empty{display:none}
+#flashParyajScreen .window .action:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:755px){#flashParyajScreen .lane{padding:9px}#flashParyajScreen .ticket{padding:9px}#flashParyajScreen .ticket .avatar{display:none}}
+@media(max-width:620px){#flashParyajScreen .window{min-height:0}#flashParyajScreen .top{padding:13px 14px}#flashParyajScreen .brand{font-size:17px}#flashParyajScreen .top-end{gap:7px}#flashParyajScreen .main{padding:17px 14px}#flashParyajScreen .window h1{font-size:25px}#flashParyajScreen .heading{gap:7px}#flashParyajScreen .heading .action{padding:10px;font-size:11px}#flashParyajScreen .track-grid{grid-template-columns:1fr}#flashParyajScreen .lane{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px}#flashParyajScreen .lane-title,#flashParyajScreen .lane .empty{grid-column:1/-1}#flashParyajScreen .lane.done,#flashParyajScreen .lane.wait{grid-template-columns:1fr}#flashParyajScreen .track-wallet{padding:12px}#flashParyajScreen .foot{padding:12px 14px}#flashParyajScreen .dialog select,#flashParyajScreen .dialog input{font-size:16px}}
+@media(max-width:390px){#flashParyajScreen .profile{display:none}#flashParyajScreen .brand{font-size:16px}#flashParyajScreen .demo{font-size:10px;padding:4px 6px}#flashParyajScreen .heading .action{padding:9px}#flashParyajScreen .window h1{font-size:22px}#flashParyajScreen .track-wallet .amount{font-size:19px}#flashParyajScreen .lane{grid-template-columns:1fr}#flashParyajScreen .ticket .avatar{display:grid}#flashParyajScreen .top-left{gap:6px}#flashParyajScreen .top{padding:10px}}
+</style>
 </head>
 
 <body>
@@ -3251,6 +3339,26 @@ td, th { overflow-wrap: anywhere; }
 </section>
 
 
+
+<!-- FLASH PARYAJ · MATCH TRACKER (simulation locale uniquement) -->
+<section id="flashParyajScreen" class="screen">
+  <div class="window tracker">
+    <header class="top"><div class="top-left"><button type="button" id="flashParyajBack" class="return" aria-label="Retour à l'accueil"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6M9 12h12"/></svg></button><div class="brand"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 11-12h-8z"/></svg> Flash <strong>Gomoku</strong></div></div><div class="top-end"><span class="demo">DÉMO · 18+</span><span class="profile" id="flashParyajInitial" aria-label="Profil">J</span></div></header>
+    <main class="main">
+      <div class="heading"><div><h1>Centre des paris</h1><p class="sub">Suis tes défis de la création au résultat.</p></div><button class="action" type="button" data-paryaj-action="create"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Créer un pari</button></div>
+      <section class="track-wallet"><div class="wallet-mini"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M15 13h3"/></svg><div><span class="muted">Portefeuille de démonstration</span><div class="amount"><span id="flashParyajCredits">1 000</span> <span class="muted">crédits fictifs</span></div></div></div><button class="action mild" data-paryaj-action="wallet" type="button">Consulter</button></section>
+      <div class="section-title"><h2>Suivi des défis</h2><span class="muted">États de démonstration</span></div>
+      <div class="track-grid">
+        <section class="lane"><div class="lane-title"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 7 3 8 14m3-17-7 3L6 20M4 16l4 4m8 0 4-4"/></svg> Disponibles</div><article class="ticket"><div class="person"><span class="avatar">N</span><div><h3 class="name">NovaFlash</h3><span class="muted">Gomoku · 10 manches</span></div></div><div class="ticket-line"><div><div class="amount">100</div><span class="muted">crédits / joueur</span></div><button class="action mild" data-paryaj-action="nova" type="button">Détails</button></div></article><article class="ticket"><div class="person"><span class="avatar">A</span><div><h3 class="name">Atlas</h3><span class="muted">Mopyon · 6 manches</span></div></div><div class="ticket-line"><div><div class="amount">50</div><span class="muted">crédits / joueur</span></div><button class="action mild" data-paryaj-action="atlas" type="button">Détails</button></div></article></section>
+        <section class="lane wait"><div class="lane-title"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Mes paris en attente</div><div id="flashParyajPendingCards" class="lane-items"></div><article id="flashParyajPendingExample" class="ticket"><div class="person"><span class="avatar">K</span><div><h3 class="name">Kairo</h3><span class="muted">Gomoku · 8 manches · Exemple</span></div></div><div class="state-label">Exemple : accord de l’adversaire attendu</div><div class="ticket-line" style="margin-top:9px"><div><div class="amount">75</div><span class="muted">crédits / joueur</span></div><button class="action mild" data-paryaj-action="kairo" type="button">Suivre</button></div></article></section>
+        <section class="lane done"><div class="lane-title"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Terminés</div><div id="flashParyajFinishedCards" class="lane-items"></div><div id="flashParyajHistoryEmpty" class="empty">Aucun match terminé dans la démo.</div><button class="action mild" data-paryaj-action="history" type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-7M3 4v6h6M12 7v5l4 2"/></svg> Historique</button></section>
+      </div>
+      <p id="flashParyajNotice" class="notice" role="status" aria-live="polite"></p>
+    </main>
+    <footer class="foot"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> Chaque montant est fictif. Défis simulés sur cet appareil, sans argent réel ni retrait.</footer>
+    <dialog id="flashParyajDialog" class="dialog" aria-labelledby="flashParyajDialogTitle"><div class="dialog-header"><h2 id="flashParyajDialogTitle">Paryaj</h2><button type="button" id="flashParyajClose" aria-label="Fermer">×</button></div><div id="flashParyajDialogBody"></div></dialog>
+  </div>
+</section>
 
 <!-- PORTEFEUILLE / DEFIS -->
 <section id="walletScreen" class="screen">
@@ -4040,7 +4148,7 @@ document.getElementById('premiumTopBtn')?.addEventListener('click',function(){
   showScreen('premiumScreen');
 });
 document.getElementById('premiumBack')?.addEventListener('click',function(){showAccountMenu();});
-document.getElementById('dashboardBetCard')?.addEventListener('click',openWalletFromDashboard);
+document.getElementById('dashboardBetCard')?.addEventListener('click',()=>openFlashParyajScreen());
 document.getElementById('dashboardChallengeCard')?.addEventListener('click',openWalletFromDashboard);
 document.getElementById('dashboardOnlineCard')?.addEventListener('click',()=>document.getElementById('accountOnlineBtn')?.click());
 document.getElementById('dashboardFriendCard')?.addEventListener('click',()=>document.getElementById('accountOnlineBtn')?.click());
@@ -4081,6 +4189,7 @@ function showScreen(id) {
         else if(!flashGuestAgeConfirmed){flashRequireAge(id);return;}
     }
     if(id!=="onlineScreen"){const inviteDialog=document.getElementById("flashDirectInviteDialog");if(inviteDialog?.open)inviteDialog.close();closeFlashSearchSettings();}
+    if(id!=="flashParyajScreen"){const paryajDialog=document.getElementById("flashParyajDialog");if(paryajDialog?.open)paryajDialog.close();}
     screens.forEach(function(screen) {
         screen.classList.remove("active");
     });
@@ -11752,6 +11861,223 @@ el("fcFooterAbout2")?.addEventListener("click",()=>{if(typeof showScreen==="func
     });
     window.addEventListener("focus", resumeFlashConnection);
     window.addEventListener("pageshow", resumeFlashConnection);
+})();
+</script>
+<script id="flash-paryaj-demo-script">
+/* Match Tracker sandbox: no calls to payments, wallet APIs, WebSocket, or game settlement. */
+(() => {
+    const root=document.getElementById("flashParyajScreen");
+    if(!root)return;
+    const dialog=document.getElementById("flashParyajDialog");
+    const title=document.getElementById("flashParyajDialogTitle");
+    const body=document.getElementById("flashParyajDialogBody");
+    const notice=document.getElementById("flashParyajNotice");
+    const samples=Object.freeze({
+        nova:{opponent:"NovaFlash (exemple)",game:"gomoku",duration:5,rounds:10,board:15,credits:100},
+        atlas:{opponent:"Atlas (exemple)",game:"mopyon",duration:3,rounds:6,board:3,credits:50},
+        kairo:{opponent:"Kairo (exemple)",game:"gomoku",duration:7,rounds:8,board:15,credits:75}
+    });
+    const limit=1000;
+    const storagePrefix="flash_paryaj_demo_v1:";
+    const games={gomoku:"Gomoku",mopyon:"Mopyon 3×3"};
+    let owner=null, records=[], serial=0;
+    function getOwner(){
+        if(!accountConnected||currentPlayerId===null||currentPlayerId===undefined)return null;
+        return String(currentPlayerId);
+    }
+    function validSettings(item){
+        return item&&Object.prototype.hasOwnProperty.call(games,item.game)&&Number.isInteger(item.duration)&&item.duration>=1&&item.duration<=30&&[2,4,6,8,10].includes(item.rounds)&&Number.isInteger(item.credits)&&item.credits>=1&&item.credits<=limit&&Number.isInteger(item.board)&&(item.game==="mopyon"?item.board===3:item.board>=13&&item.board<=20);
+    }
+    function validRecord(item){
+        return validSettings(item)&&typeof item.id==="string"&&/^[a-z0-9-]{1,100}$/i.test(item.id)&&typeof item.opponent==="string"&&item.opponent.length<=100&&["pending","cancelled"].includes(item.status)&&Number.isFinite(item.createdAt);
+    }
+    function loadAccount(){
+        const nextOwner=getOwner();
+        if(!nextOwner){owner=null;records=[];return false;}
+        if(owner===nextOwner)return true;
+        owner=nextOwner;
+        records=[];
+        try{
+            const saved=JSON.parse(localStorage.getItem(storagePrefix+owner)||"[]");
+            if(Array.isArray(saved)){
+                const seen=new Set();
+                let reserved=0;
+                for(const item of saved){
+                    if(!validRecord(item)||seen.has(item.id))continue;
+                    if(item.status==="pending"){
+                        if(reserved+item.credits>limit)continue;
+                        reserved+=item.credits;
+                    }
+                    records.push(item);
+                    seen.add(item.id);
+                    if(records.length>=200)break;
+                }
+            }
+        }catch(error){}
+        return true;
+    }
+    function ready(){
+        return getOwner()!==null&&getOwner()===owner&&root.classList.contains("active");
+    }
+    function save(){
+        if(getOwner()!==owner||!owner)return;
+        try{localStorage.setItem(storagePrefix+owner,JSON.stringify(records));}
+        catch(error){notice.textContent="Le navigateur ne permet pas de conserver les défis démo après l’actualisation.";}
+    }
+    function reserved(){return records.reduce((n,r)=>n+(r.status==="pending"?r.credits:0),0);}
+    function available(){return Math.max(0,limit-reserved());}
+    function format(n){return new Intl.NumberFormat("fr-FR").format(n);}
+    function node(tag,cls,value){
+        const el=document.createElement(tag);
+        if(cls)el.className=cls;
+        if(value!==undefined)el.textContent=String(value);
+        return el;
+    }
+    function control(text,action,id){
+        const el=node("button","action mild",text);el.type="button";
+        el.dataset.paryajAction=action;if(id)el.dataset.recordId=id;
+        return el;
+    }
+    function summary(item){
+        return games[item.game]+" · "+item.rounds+" manches · "+item.duration+" min · "+item.board+" × "+item.board;
+    }
+    function recordCard(item){
+        const article=node("article","ticket"),person=node("div","person"),info=node("div"),initial=node("span","avatar",item.opponent.charAt(0).toUpperCase());
+        info.append(node("h3","name",item.opponent),node("span","muted",games[item.game]+" · "+item.rounds+" manches"));
+        person.append(initial,info);article.append(person);
+        article.append(node("div",item.status==="pending"?"state-label":"state-label done-label",item.status==="pending"?"Démo · En attente":"Annulé · crédits fictifs libérés"));
+        const line=node("div","ticket-line"),amt=node("div");amt.append(node("div","amount",format(item.credits)),node("span","muted","crédits / joueur"));
+        line.append(amt,control(item.status==="pending"?"Suivre":"Détails","record",item.id));article.append(line);
+        return article;
+    }
+    function render(){
+        const pending=records.filter(r=>r.status==="pending"),finished=records.filter(r=>r.status==="cancelled");
+        document.getElementById("flashParyajCredits").textContent=format(available());
+        document.getElementById("flashParyajInitial").textContent=(String(currentUsername||"Joueur").trim().charAt(0)||"J").toUpperCase();
+        const pendingBox=document.getElementById("flashParyajPendingCards"),finishedBox=document.getElementById("flashParyajFinishedCards");
+        pendingBox.replaceChildren(...pending.map(recordCard));
+        finishedBox.replaceChildren(...finished.slice(0,3).map(recordCard));
+        document.getElementById("flashParyajPendingExample").hidden=pending.length!==0;
+        document.getElementById("flashParyajHistoryEmpty").hidden=finished.length!==0;
+    }
+    function open(label){
+        if(!ready())return false;
+        title.textContent=label;
+        body.replaceChildren();
+        if(!dialog.open)dialog.showModal();
+        return true;
+    }
+    function paragraph(value){body.append(node("p",null,value));}
+    function result(value){body.append(node("div","result",value));}
+    function newDemo(item){
+        if(!ready()||!validSettings(item)||item.credits>available())return false;
+        if(records.filter(r=>r.status==="pending").length>=30)return false;
+        const row={...item,id:"demo-"+Date.now().toString(36)+"-"+(++serial).toString(36),createdAt:Date.now(),status:"pending"};
+        // Avoid overwriting an older local demo even following a rapid reload.
+        while(records.some(r=>r.id===row.id))row.id+="-"+(++serial).toString(36);
+        records.unshift(row);
+        const pending=records.filter(r=>r.status==="pending"),closed=records.filter(r=>r.status!=="pending");
+        records=[...pending,...closed.slice(0,170)];
+        notice.textContent="Défi démo créé. Aucun joueur réel ni argent réel engagé.";
+        save();render();dialog.close();return true;
+    }
+    function cancelDemo(id){
+        if(!ready())return false;
+        const item=records.find(r=>r.id===id&&r.status==="pending");
+        if(!item)return false;
+        records=records.filter(r=>r!==item);
+        records.unshift({...item,status:"cancelled",cancelledAt:Date.now()});
+        notice.textContent="Défi démo annulé. Les crédits fictifs sont de nouveau disponibles.";
+        save();render();dialog.close();return true;
+    }
+    function openWallet(){
+        if(!open("Portefeuille de démonstration"))return;
+        result(format(available())+" crédits fictifs disponibles");
+        paragraph(format(reserved())+" crédits fictifs réservés aux défis démo.");
+        paragraph("Ce solde est simulé, il n’a aucune valeur monétaire. Il est totalement séparé du portefeuille Flash Wallet. Aucun dépôt, retrait ou transfert d’argent.");
+    }
+    function openHistory(){
+        if(!open("Historique des paris démo"))return;
+        if(!records.length){paragraph("Aucun défi de démonstration créé sur cet appareil.");return;}
+        records.forEach(item=>{
+            const card=node("div","result");
+            card.append(node("div",null,item.opponent+" · "+(item.status==="pending"?"En attente":"Annulé")),node("div","muted",summary(item)+" · "+format(item.credits)+" crédits fictifs"));
+            body.append(card);
+        });
+    }
+    function openRecord(id){
+        const item=records.find(r=>r.id===id);
+        if(!item||!open(item.status==="pending"?"Suivre le pari démo":"Détails du pari démo"))return;
+        result(item.opponent);paragraph(summary(item));
+        result(format(item.credits)+" crédits fictifs par joueur");
+        paragraph(item.status==="pending"?"En attente (simulation locale). Aucune invitation réelle n’a été envoyée.":"Annulé (simulation). Aucun argent réel engagé.");
+        if(item.status==="pending"){
+            const cancel=control("Annuler le défi démo","cancel",item.id);cancel.classList.add("danger");body.append(cancel);
+        }
+    }
+    function openSample(key){
+        const sample=samples[key];if(!sample||!open("Défi de "+sample.opponent))return;
+        paragraph(summary(sample));result(format(sample.credits)+" crédits fictifs par joueur");
+        paragraph("Joueur et défi fictifs. Tu peux simuler un pari sans contacter de joueur réel.");
+        const btn=control("Tester ce défi","simulate",key);btn.className="action";btn.disabled=sample.credits>available();body.append(btn);
+        if(btn.disabled)paragraph("Crédits fictifs disponibles insuffisants.");
+    }
+    function selectField(label,name,options,value){
+        const wrapper=node("label",null,label),select=node("select");
+        select.name=name;
+        for(const [id,display] of options){
+            const option=node("option",null,display);option.value=String(id);select.append(option);
+        }
+        select.value=String(value);wrapper.append(select);return {wrapper,select};
+    }
+    function openCreate(){
+        if(!open("Créer un pari"))return;
+        paragraph("Mise fictive. Aucune invitation réelle et aucun paiement.");
+        if(available()<1){result("Il n’y a plus de crédits fictifs disponibles.");paragraph("Annule un défi démo pour libérer des crédits.");return;}
+        const form=node("form"),grid=node("div","form-rows");
+        const game=selectField("Jeu","game",[["gomoku","Gomoku"],["mopyon","Mopyon 3×3"]],"gomoku");
+        const rounds=selectField("Nombre de manches","rounds",[2,4,6,8,10].map(n=>[n,n+" manches"]),10);
+        const duration=selectField("Durée","duration",Array.from({length:30},(_,i)=>[i+1,(i+1)+" min"]),5);
+        const board=selectField("Taille du tableau","board",Array.from({length:8},(_,i)=>[i+13,(i+13)+" × "+(i+13)]),15);
+        const amountLabel=node("label",null,"Mise fictive par joueur"),amount=node("input");
+        amount.type="number";amount.name="credits";amount.min="1";amount.max=String(available());amount.step="1";amount.value=String(Math.min(50,available()));amount.required=true;
+        amountLabel.append(amount);
+        grid.append(game.wrapper,amountLabel,rounds.wrapper,duration.wrapper,board.wrapper);
+        form.append(grid);
+        const error=node("p","error");error.setAttribute("role","alert");
+        const submit=node("button","action","Créer une démo");submit.type="submit";
+        form.append(error,submit);body.append(form);
+        game.select.addEventListener("change",()=>{board.wrapper.hidden=game.select.value==="mopyon";});
+        form.addEventListener("submit",event=>{
+            event.preventDefault();
+            if(!dialog.open||!ready()||submit.disabled||!form.reportValidity())return;
+            const item={opponent:"Adversaire à choisir (démo)",game:game.select.value,duration:Number(duration.select.value),rounds:Number(rounds.select.value),board:game.select.value==="mopyon"?3:Number(board.select.value),credits:Number(amount.value)};
+            submit.disabled=true;
+            if(!newDemo(item)){error.textContent="Paramètres invalides, crédits fictifs insuffisants ou limite de défis démo atteinte.";submit.disabled=false;}
+        });
+    }
+    root.addEventListener("click",event=>{
+        const button=event.target.closest("[data-paryaj-action]");
+        if(!button||!root.contains(button)||!ready()||button.disabled)return;
+        const action=button.dataset.paryajAction,id=button.dataset.recordId;
+        if(action==="create")openCreate();
+        else if(action==="wallet")openWallet();
+        else if(action==="history")openHistory();
+        else if(action==="record")openRecord(id);
+        else if(action==="cancel")cancelDemo(id);
+        else if(action==="simulate"){
+            if(!samples[id])return;
+            button.disabled=true;
+            if(!newDemo(samples[id])){button.disabled=false;paragraph("Impossible de créer ce défi démo. Vérifie les crédits fictifs disponibles.");}
+        }else if(Object.prototype.hasOwnProperty.call(samples,action))openSample(action);
+    });
+    document.getElementById("flashParyajClose").addEventListener("click",()=>dialog.close());
+    document.getElementById("flashParyajBack").addEventListener("click",()=>showAccountMenu());
+    window.openFlashParyajScreen=function(){
+        if(!loadAccount()){showScreen("accountScreen");return;}
+        notice.textContent="";
+        showScreen("flashParyajScreen");render();
+    };
 })();
 </script>
 </body>
