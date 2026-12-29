@@ -2845,8 +2845,8 @@ td, th { overflow-wrap: anywhere; }
 #arenaSpectatorBoardTitle #arenaRound{white-space:nowrap}
 #onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard{
  order:8;display:block!important;box-sizing:border-box;aspect-ratio:1;width:calc(100% - 24px)!important;max-width:none!important;
- margin:0 12px!important;padding:11px!important;border:2px solid #f0ca72!important;border-radius:10px!important;
- background:linear-gradient(115deg,#bd8846,#e8c58c 36%,#d0a36a 86%)!important;box-shadow:inset 0 0 0 4px #79552c45,0 5px 13px #0005!important
+ margin:0 12px!important;padding:11px!important;border:2px solid var(--arena-board-edge,#f0ca72)!important;border-radius:10px!important;
+ background:linear-gradient(115deg,var(--arena-board-dark,#bd8846),var(--arena-board-light,#e8c58c) 36%,var(--arena-board,#d0a36a) 86%)!important;box-shadow:inset 0 0 0 4px var(--arena-board-inset,#79552c45),0 5px 13px #0005!important
 }
 #onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard>.letters,
 #onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard>.numbers,
@@ -2857,9 +2857,9 @@ td, th { overflow-wrap: anywhere; }
 }
 #onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard .cell{cursor:default;overflow:visible}
 #onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard .cell::before,
-#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard .cell::after{background:#654a31}
-#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard .stone.black{background:radial-gradient(circle at 33% 27%,#4f5360,#151820 69%,#08090e);border:1px solid #0e0d0e;box-shadow:0 2px 3px #0004}
-#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard .stone.red{background:radial-gradient(circle at 35% 25%,#ff9d8c,#df4051 63%,#a62235);border:1px solid #a22536;box-shadow:0 2px 3px #0004}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard .cell::after{background:var(--arena-board-grid,#654a31)}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard .stone.black{background:radial-gradient(circle at 33% 27%,#4f5360,#151820 69%,#08090e);border:1px solid var(--arena-black-edge,#0e0d0e);box-shadow:0 2px 3px #0004}
+#onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard .stone.red{background:radial-gradient(circle at 35% 25%,#ff9d8c,#df4051 63%,#a62235);border:1px solid var(--arena-red-edge,#a22536);box-shadow:0 2px 3px #0004}
 #onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard .stone.last-move{outline:2px solid #fff;outline-offset:-3px}
 #onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard.spectator-mopyon-board .cell{border:1px solid #654a31}
 #onlineGameScreen:is(.spectator-match-view,.arena-duel-view) #onlineBoard.spectator-mopyon-board .cell::before,
@@ -2963,7 +2963,7 @@ td, th { overflow-wrap: anywhere; }
 #onlineGameScreen.arena-duel-view #onlineGameBack{display:none!important}
 
 /* Arena Duel: local board theme (player only). */
-#onlineGameScreen.arena-duel-view[data-arena-board-theme="gold"],#arenaBoardThemeDialog [data-board-theme="gold"]{--arena-board:#d0a36a;--arena-board-light:#e9c790;--arena-board-dark:#bd8846;--arena-board-grid:#654a31;--arena-board-edge:#f0ca72;--arena-black-edge:#0e0d0e;--arena-red-edge:#a22536;}
+#onlineGameScreen.arena-duel-view[data-arena-board-theme="gold"],#arenaBoardThemeDialog [data-board-theme="gold"]{--arena-board:#d0a36a;--arena-board-light:#e8c58c;--arena-board-dark:#bd8846;--arena-board-grid:#654a31;--arena-board-edge:#f0ca72;--arena-black-edge:#0e0d0e;--arena-red-edge:#a22536;}
 #onlineGameScreen.arena-duel-view[data-arena-board-theme="silver"],#arenaBoardThemeDialog [data-board-theme="silver"]{--arena-board:#dbe3ed;--arena-board-light:#edf2f7;--arena-board-dark:#b9c4d3;--arena-board-grid:#596c7d;--arena-board-edge:#dfc573;--arena-black-edge:#111821;--arena-red-edge:#a22536;}
 #onlineGameScreen.arena-duel-view[data-arena-board-theme="sky"],#arenaBoardThemeDialog [data-board-theme="sky"]{--arena-board:#b4d8f4;--arena-board-light:#cce7fa;--arena-board-dark:#85b9e5;--arena-board-grid:#3c648c;--arena-board-edge:#87c9ff;--arena-black-edge:#111821;--arena-red-edge:#a22536;}
 #onlineGameScreen.arena-duel-view[data-arena-board-theme="jade"],#arenaBoardThemeDialog [data-board-theme="jade"]{--arena-board:#a8d2bd;--arena-board-light:#c9e7d3;--arena-board-dark:#7fb7a2;--arena-board-grid:#416f5e;--arena-board-edge:#aad8b4;--arena-black-edge:#111821;--arena-red-edge:#a22536;}
@@ -2971,15 +2971,9 @@ td, th { overflow-wrap: anywhere; }
 #onlineGameScreen.arena-duel-view[data-arena-board-theme="night"],#arenaBoardThemeDialog [data-board-theme="night"]{--arena-board:#344860;--arena-board-light:#4b5e7d;--arena-board-dark:#26374e;--arena-board-grid:#91a6c6;--arena-board-edge:#e4bf70;--arena-black-edge:#99aabe;--arena-red-edge:#ff9fae;}
 #onlineGameScreen.arena-duel-view[data-arena-board-theme="white"],#arenaBoardThemeDialog [data-board-theme="white"]{--arena-board:#ffffff;--arena-board-light:#ffffff;--arena-board-dark:#f3f5f7;--arena-board-grid:#8b929c;--arena-board-edge:#d7dde5;--arena-black-edge:#10151d;--arena-red-edge:#a22536;}
 
-#onlineGameScreen.arena-duel-view[data-arena-board-theme] #onlineBoard{
- background:linear-gradient(115deg,var(--arena-board-dark),var(--arena-board-light) 36%,var(--arena-board) 86%)!important;
- border-color:var(--arena-board-edge)!important;box-shadow:inset 0 0 0 4px #0002,0 5px 13px #0005!important
-}
-#onlineGameScreen.arena-duel-view[data-arena-board-theme] #onlineBoard .cell::before,
-#onlineGameScreen.arena-duel-view[data-arena-board-theme] #onlineBoard .cell::after{background:var(--arena-board-grid)}
-#onlineGameScreen.arena-duel-view[data-arena-board-theme] #onlineBoard .stone.black{border-color:var(--arena-black-edge)}
-#onlineGameScreen.arena-duel-view[data-arena-board-theme] #onlineBoard .stone.red{border-color:var(--arena-red-edge)}
-#onlineGameScreen.arena-duel-view #onlineBoard .stone.last-move{outline:none}
+/* Non-default colors retain their personal frame; gold shares Arena Live's exact finish.
+   Both modes use the same stone rendering and last-move outline. */
+#onlineGameScreen.arena-duel-view[data-arena-board-theme]:not([data-arena-board-theme="gold"]){--arena-board-inset:#0002}
 #onlineGameScreen.arena-duel-view[data-arena-board-theme] #onlineBoard.spectator-mopyon-board .cell{border-color:var(--arena-board-grid)!important}
 #onlineGameScreen.arena-duel-view[data-arena-board-theme="night"] .spectator-mopyon-mark.mark-x{color:#a0d6ff}
 #onlineGameScreen.arena-duel-view[data-arena-board-theme="night"] .spectator-mopyon-mark.mark-o{color:#ffb5bf}
@@ -4291,7 +4285,7 @@ td, th { overflow-wrap: anywhere; }
     <dialog id="arenaViewersDialog" aria-labelledby="arenaViewersTitle"><div class="audience-head"><div><h2 id="arenaViewersTitle">Espektatè an dirèk</h2><p id="arenaViewersTotal" aria-live="polite">Koneksyon…</p></div><button id="arenaViewersClose" type="button" aria-label="Fèmen">×</button></div><p id="arenaViewersEmpty">Ap chaje lis la…</p><ul id="arenaViewersList" aria-label="Moun k ap gade match la"></ul></dialog>
     <div id="arenaDuelMedia" class="arena-duel-only"><button id="arenaDuelCamera" type="button" aria-pressed="false">📹 Kamera OFF</button><button id="arenaDuelMic" type="button" aria-pressed="false">🎙 Mikwo OFF</button></div>
     <div id="arenaDuelActions" class="arena-duel-only"><button id="arenaDuelUndo" type="button" disabled>↩ Rejwe dènye pion</button><button id="arenaBoardThemeOpen" type="button" aria-label="Chwazi koulè tablo" aria-haspopup="dialog" aria-controls="arenaBoardThemeDialog" aria-expanded="false" title="Chwazi koulè tablo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18h1.5a1.8 1.8 0 0 0 1.2-3.2 1.8 1.8 0 0 1 1.2-3.2H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="10" cy="6.8" r=".8"/><circle cx="14" cy="6.8" r=".8"/><circle cx="17" cy="10" r=".8"/></svg></button><button id="arenaDuelLeave" type="button">↪ Kite match</button></div>
-    <dialog id="arenaBoardThemeDialog" aria-labelledby="arenaBoardThemeTitle"><div class="arena-theme-head"><div><h2 id="arenaBoardThemeTitle">Chwazi koulè tablo ou</h2><p>Sèlman pou ou</p></div><button id="arenaBoardThemeClose" type="button" aria-label="Fèmen">×</button></div><div class="arena-theme-choices"><button class="arena-theme-choice" type="button" data-board-theme="gold" aria-pressed="true"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Bwa lò</span></button><button class="arena-theme-choice" type="button" data-board-theme="silver" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Gris ajan</span></button><button class="arena-theme-choice" type="button" data-board-theme="sky" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Ble syèl</span></button><button class="arena-theme-choice" type="button" data-board-theme="jade" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Vèt jad</span></button><button class="arena-theme-choice" type="button" data-board-theme="violet" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Vyolèt</span></button><button class="arena-theme-choice" type="button" data-board-theme="night" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Nwa Premium</span></button><button class="arena-theme-choice" type="button" data-board-theme="white" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Blan</span></button></div></dialog>
+    <dialog id="arenaBoardThemeDialog" aria-labelledby="arenaBoardThemeTitle"><div class="arena-theme-head"><div><h2 id="arenaBoardThemeTitle">Chwazi koulè tablo ou</h2><p>Sèlman pou ou</p></div><button id="arenaBoardThemeClose" type="button" aria-label="Fèmen">×</button></div><div class="arena-theme-choices"><button class="arena-theme-choice" type="button" data-board-theme="gold" aria-pressed="true"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Bwa lò · Arena Live</span></button><button class="arena-theme-choice" type="button" data-board-theme="silver" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Gris ajan</span></button><button class="arena-theme-choice" type="button" data-board-theme="sky" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Ble syèl</span></button><button class="arena-theme-choice" type="button" data-board-theme="jade" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Vèt jad</span></button><button class="arena-theme-choice" type="button" data-board-theme="violet" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Vyolèt</span></button><button class="arena-theme-choice" type="button" data-board-theme="night" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Nwa Premium</span></button><button class="arena-theme-choice" type="button" data-board-theme="white" aria-pressed="false"><span class="arena-theme-swatch" aria-hidden="true"></span><span>Blan</span></button></div></dialog>
     <div id="arenaSpectatorScore" class="arena-spectator-only" aria-label="Score ak tan match la">
         <div class="arena-seat"><div class="arena-player-name"><span id="arenaPlayer1Name">Jwè 1</span> <span id="arenaPlayer1Grade" class="arena-grade"></span></div><div class="arena-clock"><span id="arenaPlayer1Mark">⚫</span> <b id="arenaPlayer1Clock">--:--</b></div></div>
         <div class="arena-total"><span id="arenaPlayer1Score">0</span><i>:</i><span id="arenaPlayer2Score">0</span></div>
@@ -8938,7 +8932,8 @@ function updateUndoUI() {
 }
 
 function arenaBoardThemeKey(){
-    return 'flash_arena_board_theme_v1:'+String(currentPlayerId||currentUsername||'local');
+    // Start once with the approved Arena Live board; later personal selections remain saved.
+    return 'flash_arena_board_theme_v2:'+String(currentPlayerId||currentUsername||'local');
 }
 function applyArenaBoardTheme(theme,save=false){
     const allowed=['gold','silver','sky','jade','violet','night','white'];
