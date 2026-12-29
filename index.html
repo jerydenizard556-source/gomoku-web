@@ -2570,33 +2570,29 @@ td, th { overflow-wrap: anywhere; }
 
 <link rel="stylesheet" href="./flash-universe.css?v=3">
 <style id="flash-direct-invite-style">
-#flashDirectInviteDialog{width:min(440px,calc(100% - 28px));max-height:calc(100% - 32px);overflow:auto;margin:auto;padding:24px;border:1px solid #c39a59;border-radius:16px;background:linear-gradient(145deg,#182637,#0d1725);color:#f7f5ef;font:14px/1.45 Inter,system-ui,sans-serif;box-shadow:0 25px 70px #000a;text-align:left;box-sizing:border-box}
-#flashDirectInviteDialog::backdrop{background:#050a14c2;backdrop-filter:blur(3px)}
-#flashDirectInviteDialog:not([open]){display:none}
-#flashDirectInviteDialog *{box-sizing:border-box}
-#flashDirectInviteDialog .flash-direct-invite-header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:20px}
-#flashDirectInviteDialog h2{font-size:23px;line-height:1.15;letter-spacing:-.045em;font-weight:750;margin:0 0 6px}
-#flashDirectInviteDialog .flash-direct-invite-header p{font-size:12px;color:#c4cedd;margin:0;overflow-wrap:anywhere}
-#flashDirectInviteDialog .flash-direct-invite-header strong{color:#e9c17a}
-#flashDirectInviteDialog button{font:inherit;cursor:pointer;margin:0}
-#flashDirectInviteDialog .flash-direct-invite-close{flex:none;width:34px;height:34px;padding:0;border:1px solid #ffffff26;border-radius:8px;background:#111b2a;color:#cbd4e2;font-size:23px;line-height:1}
-#flashDirectInviteDialog .flash-direct-invite-fields{display:grid;grid-template-columns:1fr;gap:14px}
-#flashDirectInviteDialog label{display:flex;flex-direction:column;gap:6px;color:#c1cbd9;font-size:12px;font-weight:650;text-align:left}
-#flashDirectInviteDialog select{width:100%;min-height:44px;font:14px Inter,system-ui,sans-serif;border:1px solid #54617a68;border-radius:8px;padding:10px 12px;background:#0c1624;color:#f7f5ef;outline:none}
-#flashDirectInviteDialog select:focus,#flashDirectInviteDialog button:focus-visible{outline:2px solid #e9c17a;outline-offset:2px}
-#flashDirectInviteDialog .flash-direct-invite-status{margin:10px 0 0;color:#ffb4b9;font-size:12px;line-height:1.4}
-#flashDirectInviteDialog .flash-direct-invite-status:empty{display:none}
-#flashDirectInviteDialog .flash-direct-invite-actions{display:flex;gap:10px;margin-top:21px}
-#flashDirectInviteDialog .flash-direct-invite-actions button{min-height:45px;border-radius:8px;font-size:12px;font-weight:700;padding:10px 13px}
-#flashDirectInviteDialog .flash-direct-invite-secondary{border:1px solid #ffffff2b;background:transparent;color:#f1f3f8;flex:1}
-#flashDirectInviteDialog .flash-direct-invite-primary{border:1px solid #e9c17a;background:linear-gradient(115deg,#f2d29b,#d8a85d);color:#15202a;flex:1.6}
-#flashDirectInviteDialog button:disabled{opacity:.6;cursor:wait}
-#onlineScreen #flash-online-arena #inviteSettings>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;margin:0;gap:8px}
-#onlineScreen #flash-online-arena #inviteSettings>summary::-webkit-details-marker{display:none}
-#onlineScreen #flash-online-arena #inviteSettings>summary:after{content:"⌄";font-size:17px;color:var(--gold);flex:none}
-#onlineScreen #flash-online-arena #inviteSettings[open]>summary:after{content:"⌃"}
-#onlineScreen #flash-online-arena #inviteSettings[open]>summary{margin-bottom:15px}
-@media(max-width:480px){#flashDirectInviteDialog{padding:20px}#flashDirectInviteDialog select{font-size:16px}#flashDirectInviteDialog .flash-direct-invite-actions button{padding:11px 8px}}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog){width:min(440px,calc(100% - 28px));max-height:calc(100% - 32px);overflow:auto;margin:auto;padding:24px;border:1px solid #c39a59;border-radius:16px;background:linear-gradient(145deg,#182637,#0d1725);color:#f7f5ef;font:14px/1.45 Inter,system-ui,sans-serif;box-shadow:0 25px 70px #000a;text-align:left;box-sizing:border-box}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog)::backdrop{background:#050a14c2;backdrop-filter:blur(3px)}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog):not([open]){display:none}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) *{box-sizing:border-box}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) .flash-direct-invite-header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:20px}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) h2{font-size:23px;line-height:1.15;letter-spacing:-.045em;font-weight:750;margin:0 0 6px}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) .flash-direct-invite-header p{font-size:12px;color:#c4cedd;margin:0;overflow-wrap:anywhere}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) .flash-direct-invite-header strong{color:#e9c17a}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) button{font:inherit;cursor:pointer;margin:0}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) .flash-direct-invite-close{flex:none;width:34px;height:34px;padding:0;border:1px solid #ffffff26;border-radius:8px;background:#111b2a;color:#cbd4e2;font-size:23px;line-height:1}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) .flash-direct-invite-fields{display:grid;grid-template-columns:1fr;gap:14px}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) label{display:flex;flex-direction:column;gap:6px;color:#c1cbd9;font-size:12px;font-weight:650;text-align:left}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) select{width:100%;min-height:44px;font:14px Inter,system-ui,sans-serif;border:1px solid #54617a68;border-radius:8px;padding:10px 12px;background:#0c1624;color:#f7f5ef;outline:none}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) select:focus,:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) button:focus-visible{outline:2px solid #e9c17a;outline-offset:2px}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) .flash-direct-invite-status{margin:10px 0 0;color:#ffb4b9;font-size:12px;line-height:1.4}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) .flash-direct-invite-status:empty{display:none}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) .flash-direct-invite-actions{display:flex;gap:10px;margin-top:21px}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) .flash-direct-invite-actions button{min-height:45px;border-radius:8px;font-size:12px;font-weight:700;padding:10px 13px}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) .flash-direct-invite-secondary{border:1px solid #ffffff2b;background:transparent;color:#f1f3f8;flex:1}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) .flash-direct-invite-primary{border:1px solid #e9c17a;background:linear-gradient(115deg,#f2d29b,#d8a85d);color:#15202a;flex:1.6}
+:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) button:disabled{opacity:.6;cursor:wait}
+#onlineScreen #flash-online-arena .fo-lower{grid-template-columns:minmax(0,1fr)!important}
+@media(max-width:480px){:is(#flashDirectInviteDialog,#flashSearchSettingsDialog){padding:20px}:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) select{font-size:16px}:is(#flashDirectInviteDialog,#flashSearchSettingsDialog) .flash-direct-invite-actions button{padding:11px 8px}}
 </style>
 </head>
 
@@ -2625,6 +2621,26 @@ td, th { overflow-wrap: anywhere; }
     <div class="flash-direct-invite-actions">
       <button type="button" id="flashDirectInviteCancel" class="flash-direct-invite-secondary">Annuler</button>
       <button type="submit" id="flashDirectInviteSend" class="flash-direct-invite-primary">Envoyer l'invitation</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="flashSearchSettingsDialog" aria-labelledby="flashSearchSettingsTitle">
+  <form id="inviteSettings">
+    <header class="flash-direct-invite-header">
+      <div><h2 id="flashSearchSettingsTitle">Trouver un adversaire</h2><p>Choisis les paramètres de ton prochain match.</p></div>
+      <button type="button" id="flashSearchSettingsClose" class="flash-direct-invite-close" aria-label="Fermer">×</button>
+    </header>
+    <div class="flash-direct-invite-fields">
+          <label>Durée du match<select id="inviteDuration" autofocus><option value="1">1 minute</option><option value="2">2 minutes</option><option value="3">3 minutes</option><option value="4">4 minutes</option><option value="5" selected>5 minutes</option><option value="6">6 minutes</option><option value="7">7 minutes</option><option value="8">8 minutes</option><option value="9">9 minutes</option><option value="10">10 minutes</option><option value="11">11 minutes</option><option value="12">12 minutes</option><option value="13">13 minutes</option><option value="14">14 minutes</option><option value="15">15 minutes</option><option value="16">16 minutes</option><option value="17">17 minutes</option><option value="18">18 minutes</option><option value="19">19 minutes</option><option value="20">20 minutes</option><option value="21">21 minutes</option><option value="22">22 minutes</option><option value="23">23 minutes</option><option value="24">24 minutes</option><option value="25">25 minutes</option><option value="26">26 minutes</option><option value="27">27 minutes</option><option value="28">28 minutes</option><option value="29">29 minutes</option><option value="30">30 minutes</option></select></label>
+          <label>Nombre de matchs à jouer<select id="inviteSeriesLimit"><option value="2">2 matchs</option><option value="4">4 matchs</option><option value="6">6 matchs</option><option value="8">8 matchs</option><option value="10" selected>10 matchs</option></select></label>
+          <label>Gwosè tablo<select id="inviteBoardSize"><option value="13">13 × 13</option><option value="14">14 × 14</option><option value="15" selected>15 × 15</option><option value="16">16 × 16</option><option value="17">17 × 17</option><option value="18">18 × 18</option><option value="19">19 × 19</option><option value="20">20 × 20</option></select></label>
+          <label>Koulè tablo sou telefòn pa w<select id="boardStyleSelect"><option value="classic">Klasik blan</option><option value="midnight">Nuit ble</option><option value="mint">Vèt mant</option><option value="rose">Woz dous</option><option value="sand">Sab klè</option></select></label>
+            </div>
+    <p id="flashSearchSettingsStatus" role="status" class="flash-direct-invite-status"></p>
+    <div class="flash-direct-invite-actions">
+      <button type="button" id="flashSearchSettingsCancel" class="flash-direct-invite-secondary">Annuler</button>
+      <button type="submit" id="flashSearchSettingsStart" class="flash-direct-invite-primary">Lancer la recherche</button>
     </div>
   </form>
 </dialog>
@@ -3695,7 +3711,7 @@ td, th { overflow-wrap: anywhere; }
     <main class="fo-content">
       <div class="fo-heading"><div><h1>Jouer en ligne</h1><p>Affronte les joueurs de la communauté Flash Gomoku.</p></div><div class="fo-room"><span>Code : <span id="roomCode">---</span></span><span>Joueur : <span id="playerNumber">---</span></span></div></div>
       <div class="fo-choices">
-        <div class="fo-featured"><div class="fo-hero-art" aria-hidden="true"></div><div class="fo-featured-copy"><h2>Trouver un<br>adversaire</h2><p>Lance une recherche et prépare ton prochain match.</p><button type="button" class="fo-primary" id="findOpponentBtn"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg> Trouver un adversaire</button></div></div>
+        <div class="fo-featured"><div class="fo-hero-art" aria-hidden="true"></div><div class="fo-featured-copy"><h2>Trouver un<br>adversaire</h2><p>Lance une recherche et prépare ton prochain match.</p><button type="button" class="fo-primary" id="findOpponentBtn" aria-haspopup="dialog" aria-controls="flashSearchSettingsDialog"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg> Trouver un adversaire</button></div></div>
         <div class="fo-secondary-actions"><button class="fo-action" id="friendModeBtn" type="button"><span class="fo-action-icon"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></svg></span><span><b>Jouer avec un ami</b><small>Créer ou rejoindre une partie</small></span><svg class="fo-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button><button class="fo-action" id="waitingRoomBtn" type="button"><span class="fo-action-icon"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12m-12 20h12M8 2v4a4 4 0 0 0 2 3.5L12 12l-2 2.5A4 4 0 0 0 8 18v4m8-20v4a4 4 0 0 1-2 3.5L12 12l2 2.5a4 4 0 0 1 2 3.5v4"/></svg></span><span><b>Salle d'attente</b><small>Retrouver ta partie</small></span><svg class="fo-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button><button class="fo-action" id="spectatorModeBtn" type="button"><span class="fo-action-icon"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>Regarder un match</b><small>Suivre les matchs en direct</small></span><svg class="fo-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
       </div>
       <div id="searchingBox" class="searching-box fo-interaction">
@@ -3705,12 +3721,6 @@ td, th { overflow-wrap: anywhere; }
         <h3>Jouer avec un ami</h3><div class="fo-join"><input class="fo-room-input" id="roomInput" type="text" maxlength="6" placeholder="CODE PARTIE" aria-label="Code partie"><button class="fo-primary" type="button" id="createBtn">Créer une partie</button><button class="fo-sub-btn" type="button" id="joinBtn">Rejoindre une partie</button></div>
       </div>
       <div class="fo-lower">
-        <details class="fo-panel settings" id="inviteSettings"><summary class="fo-panel-head"><h2><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="none"/><circle cx="15" cy="17" r="3" fill="none"/></svg> Paramètres de recherche</h2></summary><div class="fo-settings-grid">
-          <label class="fo-field">Durée du match<select id="inviteDuration"><option value="1">1 minute</option><option value="2">2 minutes</option><option value="3">3 minutes</option><option value="4">4 minutes</option><option value="5" selected>5 minutes</option><option value="6">6 minutes</option><option value="7">7 minutes</option><option value="8">8 minutes</option><option value="9">9 minutes</option><option value="10">10 minutes</option><option value="11">11 minutes</option><option value="12">12 minutes</option><option value="13">13 minutes</option><option value="14">14 minutes</option><option value="15">15 minutes</option><option value="16">16 minutes</option><option value="17">17 minutes</option><option value="18">18 minutes</option><option value="19">19 minutes</option><option value="20">20 minutes</option><option value="21">21 minutes</option><option value="22">22 minutes</option><option value="23">23 minutes</option><option value="24">24 minutes</option><option value="25">25 minutes</option><option value="26">26 minutes</option><option value="27">27 minutes</option><option value="28">28 minutes</option><option value="29">29 minutes</option><option value="30">30 minutes</option></select></label>
-          <label class="fo-field">Nombre de matchs à jouer<select id="inviteSeriesLimit"><option value="2">2 matchs</option><option value="4">4 matchs</option><option value="6">6 matchs</option><option value="8">8 matchs</option><option value="10" selected>10 matchs</option></select></label>
-          <label class="fo-field">Gwosè tablo<select id="inviteBoardSize"><option value="13">13 × 13</option><option value="14">14 × 14</option><option value="15" selected>15 × 15</option><option value="16">16 × 16</option><option value="17">17 × 17</option><option value="18">18 × 18</option><option value="19">19 × 19</option><option value="20">20 × 20</option></select></label>
-          <label class="fo-field">Koulè tablo sou telefòn pa w<select id="boardStyleSelect"><option value="classic">Klasik blan</option><option value="midnight">Nuit ble</option><option value="mint">Vèt mant</option><option value="rose">Woz dous</option><option value="sand">Sab klè</option></select></label>
-        </div></details>
         <section class="fo-panel players" id="onlinePlayersBox"><div class="fo-panel-head"><h2><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></svg> Joueurs en ligne</h2><div id="onlinePlayersStatus" class="online-players-status">Chargement des joueurs...</div></div><div id="onlinePlayersList" class="online-players-list"></div></section>
       </div>
       <div id="onlineError" class="error fo-toast" role="status"></div>
@@ -4070,7 +4080,7 @@ function showScreen(id) {
         if(!flashOfflineScreens.has(id)){id='accountScreen';try{setAuthMode('login');}catch(e){}}
         else if(!flashGuestAgeConfirmed){flashRequireAge(id);return;}
     }
-    if(id!=="onlineScreen"){const inviteDialog=document.getElementById("flashDirectInviteDialog");if(inviteDialog?.open)inviteDialog.close();}
+    if(id!=="onlineScreen"){const inviteDialog=document.getElementById("flashDirectInviteDialog");if(inviteDialog?.open)inviteDialog.close();closeFlashSearchSettings();}
     screens.forEach(function(screen) {
         screen.classList.remove("active");
     });
@@ -6057,7 +6067,7 @@ function renderOnlinePlayers(list) {
     });
 }
 function requestOnlinePlayers(){if(socket&&socket.readyState===WebSocket.OPEN)socket.send(JSON.stringify({type:"online_players"}));}
-function showGameInvite(id,from,duration,size,seriesLimit){if(document.getElementById('flashDirectInviteDialog')?.open)closeDirectInviteDialog();pendingGameInviteId=id||null;const b=document.getElementById("gameInviteBox"),m=document.getElementById("gameInviteMessage");if(b&&m){m.textContent="🎮 "+(from||"Un joueur")+" vous invite à jouer — "+(duration||5)+" min · "+(seriesLimit||10)+" matchs · tableau "+(size||15)+"×"+(size||15)+".";b.style.display="block";}}
+function showGameInvite(id,from,duration,size,seriesLimit){closeFlashSearchSettings();if(document.getElementById('flashDirectInviteDialog')?.open)closeDirectInviteDialog();pendingGameInviteId=id||null;const b=document.getElementById("gameInviteBox"),m=document.getElementById("gameInviteMessage");if(b&&m){m.textContent="🎮 "+(from||"Un joueur")+" vous invite à jouer — "+(duration||5)+" min · "+(seriesLimit||10)+" matchs · tableau "+(size||15)+"×"+(size||15)+".";b.style.display="block";}}
 function hideGameInvite(){pendingGameInviteId=null;const b=document.getElementById("gameInviteBox"),m=document.getElementById("gameInviteMessage");if(b)b.style.display="none";if(m)m.textContent="";}
 let flashDirectInviteTarget=null;
 function openDirectInviteDialog(id,name){
@@ -6123,63 +6133,60 @@ let searchingForOpponent = false;
    TROUVER ADVERSAIRE
 ================================================== */
 
-document
-    .getElementById("findOpponentBtn")
-    .addEventListener(
-        "click",
-        function() {
+let flashSearchPreviousSettings=null;
+const flashSearchSettingIds=["inviteDuration","inviteSeriesLimit","inviteBoardSize","boardStyleSelect"];
 
-            searchingForOpponent = true;
-
-            document
-                .getElementById(
-                    "friendBox"
-                )
-                .classList.remove(
-                    "show"
-                );
-
-            document
-                .getElementById(
-                    "searchingBox"
-                )
-                .classList.add(
-                    "show"
-                );
-
-            document
-                .getElementById(
-                    "onlineError"
-                )
-                .textContent = "";
-
-            onlineConnectionMode =
-                "matchmaking";
-
-            connectServer(
-                function() {
-
-                    if (
-                        !socket ||
-                        socket.readyState !==
-                        WebSocket.OPEN
-                    ) {
-                        return;
-                    }
-
-                    const duration=Number(document.getElementById("inviteDuration")?.value||5);
-                    const boardSize=Number(document.getElementById("inviteBoardSize")?.value||15);
-                    const seriesLimit=Number(document.getElementById("inviteSeriesLimit")?.value||10);
-                    socket.send(JSON.stringify({
-                        type:"find_match",
-                        duration_minutes:Math.max(1,Math.min(30,duration)),
-                        board_size:Math.max(13,Math.min(20,boardSize)),
-                        series_limit:[2,4,6,8,10].includes(seriesLimit)?seriesLimit:10
-                    }));
-                }
-            );
-        }
-    );
+function openFlashSearchSettings(){
+    const dialog=document.getElementById("flashSearchSettingsDialog");
+    if(dialog.open||(searchingForOpponent&&document.getElementById("searchingBox").classList.contains("show")))return;
+    flashSearchPreviousSettings=flashSearchSettingIds.map(id=>document.getElementById(id).value);
+    document.getElementById("flashSearchSettingsStatus").textContent="";
+    document.getElementById("flashSearchSettingsStart").disabled=false;
+    dialog.showModal();
+}
+function closeFlashSearchSettings(confirmed=false){
+    const dialog=document.getElementById("flashSearchSettingsDialog");
+    if(!dialog?.open)return;
+    if(!confirmed&&flashSearchPreviousSettings){
+        flashSearchSettingIds.forEach((id,index)=>{document.getElementById(id).value=flashSearchPreviousSettings[index];});
+        applyBoardStyle(flashSearchPreviousSettings[3]);
+    }
+    flashSearchPreviousSettings=null;
+    dialog.close();
+}
+function startFlashMatchSearch(settings){
+    searchingForOpponent=true;
+    document.getElementById("friendBox").classList.remove("show");
+    document.getElementById("searchingBox").classList.add("show");
+    document.getElementById("onlineError").textContent="";
+    onlineConnectionMode="matchmaking";
+    connectServer(function(){
+        if(!searchingForOpponent||onlineConnectionMode!=="matchmaking"||!socket||socket.readyState!==WebSocket.OPEN)return;
+        socket.send(JSON.stringify({
+            type:"find_match",
+            duration_minutes:settings.duration,
+            board_size:settings.boardSize,
+            series_limit:settings.seriesLimit
+        }));
+    });
+}
+document.getElementById("findOpponentBtn").addEventListener("click",openFlashSearchSettings);
+document.getElementById("flashSearchSettingsClose").addEventListener("click",()=>closeFlashSearchSettings());
+document.getElementById("flashSearchSettingsCancel").addEventListener("click",()=>closeFlashSearchSettings());
+document.getElementById("flashSearchSettingsDialog").addEventListener("cancel",event=>{event.preventDefault();closeFlashSearchSettings();});
+document.getElementById("inviteSettings").addEventListener("submit",function(event){
+    event.preventDefault();
+    const dialog=document.getElementById("flashSearchSettingsDialog"),btn=document.getElementById("flashSearchSettingsStart");
+    if(!dialog.open||btn.disabled)return;
+    const duration=Number(document.getElementById("inviteDuration").value),boardSize=Number(document.getElementById("inviteBoardSize").value),seriesLimit=Number(document.getElementById("inviteSeriesLimit").value);
+    if(!Number.isInteger(duration)||duration<1||duration>30||!Number.isInteger(boardSize)||boardSize<13||boardSize>20||![2,4,6,8,10].includes(seriesLimit)){
+        document.getElementById("flashSearchSettingsStatus").textContent="Veuillez choisir des paramètres valides.";
+        return;
+    }
+    btn.disabled=true;
+    closeFlashSearchSettings(true);
+    startFlashMatchSearch({duration,boardSize,seriesLimit});
+});
 
 /* ==================================================
    ANNULER RECHERCHE
