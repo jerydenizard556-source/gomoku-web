@@ -4613,7 +4613,7 @@ document.getElementById('dashboardBetCard')?.addEventListener('click',()=>openFl
 document.getElementById('dashboardChallengeCard')?.addEventListener('click',openWalletFromDashboard);
 document.getElementById('dashboardOnlineCard')?.addEventListener('click',()=>document.getElementById('accountOnlineBtn')?.click());
 document.getElementById('dashboardFriendCard')?.addEventListener('click',()=>document.getElementById('accountOnlineBtn')?.click());
-document.getElementById('dashboardRobotCard')?.addEventListener('click',()=>showScreen('localScreen'));
+document.getElementById('dashboardRobotCard')?.addEventListener('click',()=>{resetRobotGame();showScreen('robotScreen');});
 document.getElementById('dashboardSpectatorCard')?.addEventListener('click',()=>openSpectatorList('accountMenuScreen'));
 document.getElementById('dashboardRankingBtn')?.addEventListener('click',openRankingScreen);
 document.getElementById('dashboardRankingCard')?.addEventListener('click',openRankingScreen);
@@ -5847,9 +5847,7 @@ document
 
             stopAllTimers();
 
-            showScreen(
-                "homeScreen"
-            );
+            if(accountConnected){showAccountMenu();}else{showScreen("homeScreen");}
         }
     );
 
