@@ -4600,7 +4600,7 @@ function t(input){
  return value===null?input:lead+value+tail;
 }
 const roots='#homeScreen,#rankingScreen,#onlineScreen,#waitingRoomScreen,#spectatorScreen,#onlineGameScreen,#robotScreen,#localScreen,#winScreen,#mrjGamesScreen,#gameInviteBox,#flashInviteBusyNotice,#flashDirectInviteDialog,#flashSearchSettingsDialog';
-const excluded='script,style,svg,canvas,[data-flash-no-translate],#onlineBlackName,#onlineRedName,#arenaPlayer1Name,#arenaPlayer2Name,#waitingPlayer1,#waitingPlayer2,#flashDirectInvitePlayer,#roomCode,#gameRoomCode,#waitingRoomCode,#playerNumber,#tournamentCommsRoom,.online-player-name > span:first-child,.live-match-button > strong,.audience-name,.audience-avatar,.tournament-chat-line,#ticChatMessages,#mrjChatBannerSender,#mrjChatBannerText,.tournament-camera-tile small:not(.camera-mic-state),.spectator-camera-placeholder strong,#onlineBlackTimer .timer-label,#onlineRedTimer .timer-label,#ticPeople strong,#ticLive span,#quizQuestion,#quizAnswers,.fla-player-name,.fla-avatar';
+const excluded='script,style,svg,canvas,[data-flash-no-translate],#onlineBlackName,#onlineRedName,#arenaPlayer1Name,#arenaPlayer2Name,#flashDirectInvitePlayer,#roomCode,#gameRoomCode,#waitingRoomCode,#playerNumber,#tournamentCommsRoom,.online-player-name > span:first-child,.live-match-button > strong,.audience-name,.audience-avatar,.tournament-chat-line,#ticChatMessages,#mrjChatBannerSender,#mrjChatBannerText,.tournament-camera-tile small:not(.camera-mic-state),.spectator-camera-placeholder strong,#onlineBlackTimer .timer-label,#onlineRedTimer .timer-label,#ticPeople strong,#ticLive span,#quizQuestion,#quizAnswers,.fla-player-name,.fla-avatar';
 const textCache=new WeakMap(),attrCache=new WeakMap();
 function protectedElement(e){return !e||!e.closest(roots)||!!e.closest(excluded);}
 function skipText(e){return protectedElement(e)||!!e.closest('option:not([value])')||!!e.closest('[data-i18n]');}
@@ -7878,7 +7878,7 @@ function connectServer(callback) {
                 if (data.type === "direct_match") {
                     onlineRoom=data.room; onlinePlayer=Number(data.player); onlineSessionToken=data.session_token||null; onlineConnectionMode="direct_invite"; onlineLastMove=null; onlineRematchRequest=null; onlineUndoRequest=null;
                     const n=document.getElementById("onlineMatchNotice"); if(n){n.textContent=data.message||"🎮 Match accepté ! La partie va commencer.";setTimeout(function(){n.textContent="";},5000);}
-                    document.getElementById("roomCode").textContent="Match direct"; document.getElementById("playerNumber").textContent=onlinePlayer; document.getElementById("gameRoomCode").textContent="Direct"; document.getElementById("onlineError").textContent="";
+                    document.getElementById("roomCode").textContent=window.FlashGameI18n?.t("Match direct")||"Match direct"; document.getElementById("playerNumber").textContent=onlinePlayer; document.getElementById("gameRoomCode").textContent=window.FlashGameI18n?.t("Direct")||"Direct"; document.getElementById("onlineError").textContent="";
                     showScreen("onlineGameScreen"); createBoard(document.getElementById("onlineBoard"),onlineClick); startOnlineDisplayTimer(); joinTournamentCameraRoom(onlineRoom); showTournamentMatchComms(true); return;
                 }
 
@@ -8565,15 +8565,15 @@ function updateOnlineScoreDisplay() {
     const blackName = document.getElementById("onlineBlackName");
     const redName = document.getElementById("onlineRedName");
 
-    if (blackName) blackName.textContent = p1.username || p1.name || "Joueur 1";
-    if (redName) redName.textContent = p2.username || p2.name || "Joueur 2";
+    if (blackName) blackName.textContent = p1.username || p1.name || (window.FlashGameI18n?.t("Joueur 1")||"Joueur 1");
+    if (redName) redName.textContent = p2.username || p2.name || (window.FlashGameI18n?.t("Joueur 2")||"Joueur 2");
     [["onlineBlackAvatar",p1.avatar_url],["onlineRedAvatar",p2.avatar_url]].forEach(([id,url])=>{const img=document.getElementById(id);if(!img)return;img.hidden=!url;if(url)img.src=url;else img.removeAttribute("src");});
 
     const blackTimerLabel = document.querySelector("#onlineBlackTimer .timer-label");
     const redTimerLabel = document.querySelector("#onlineRedTimer .timer-label");
     const mopyonViewer=arenaIsMopyon();
-    if (blackTimerLabel) blackTimerLabel.textContent = (mopyonViewer?"X ":"⚫ ") + (p1.username || p1.name || "Joueur 1");
-    if (redTimerLabel) redTimerLabel.textContent = (mopyonViewer?"O ":"🔴 ") + (p2.username || p2.name || "Joueur 2");
+    if (blackTimerLabel) blackTimerLabel.textContent = (mopyonViewer?"X ":"⚫ ") + (p1.username || p1.name || (window.FlashGameI18n?.t("Joueur 1")||"Joueur 1"));
+    if (redTimerLabel) redTimerLabel.textContent = (mopyonViewer?"O ":"🔴 ") + (p2.username || p2.name || (window.FlashGameI18n?.t("Joueur 2")||"Joueur 2"));
     renderSpectatorCameraSlots();
 
     document
@@ -10966,7 +10966,7 @@ function showTournamentMatchComms(show){
   const panel=document.getElementById("tournamentMatchComms");
   if(panel)panel.style.display=show?"block":"none";
   const room=document.getElementById("tournamentCommsRoom");
-  if(room)room.textContent=show&&onlineRoom?"Chanm "+onlineRoom:"";
+  if(room)room.textContent=show&&onlineRoom?(window.FlashGameI18n?.t("Salle")||"Chanm")+" "+onlineRoom:"";
   const request=document.getElementById("onlineTournamentVoiceRequest");
   const start=document.getElementById("onlineTournamentVoiceStart");
   if(request)request.style.display="none";
