@@ -1,0 +1,33 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.flashdengames.adtest'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.flashdengames.adtest'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '0.1-ad-test'
+        // Only Google sample IDs are used in this diagnostic build.
+        manifestPlaceholders = [admobAppId: 'ca-app-pub-3940256099942544~3347511713']
+        buildConfigField 'String', 'ADMOB_APP_ID', '"ca-app-pub-3940256099942544~3347511713"'
+        buildConfigField 'String', 'ADMOB_INTERSTITIAL_ID', '"ca-app-pub-3940256099942544/1033173712"'
+    }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+// This module is a diagnostic host, not the final application. Do not permit a release variant.
+androidComponents {
+    beforeVariants(selector().withBuildType('release')) { variantBuilder ->
+        variantBuilder.enable = false
+    }
+}
+
+dependencies {
+    implementation 'com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0'
+    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+}
