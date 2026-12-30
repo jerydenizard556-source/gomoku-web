@@ -3900,51 +3900,56 @@ td, th { overflow-wrap: anywhere; }
 
 <!-- ROBOT -->
 
-<section id="robotScreen" class="screen">
 
-    <h1>🤖 Jouer avec Robot</h1>
-
-    <div class="game-info">
-
-        <div id="robotStatus" class="status">
-            À ton tour
-        </div>
-
-        <div class="timers">
-
-            <div id="robotBlackTimer" class="player-timer active">
-                <span class="timer-label">⚫ Noir</span>
-                <span id="robotBlackTime" class="timer-value">10:00</span>
-            </div>
-
-            <div id="robotRedTimer" class="player-timer">
-                <span class="timer-label">🔴 Robot</span>
-                <span id="robotRedTime" class="timer-value">10:00</span>
-            </div>
-
-        </div>
-
-    </div>
-
-    <div id="robotBoard" class="board-area"></div>
-
-    <div class="game-actions">
-
-        <button class="action-button" id="robotUndo">
-            ↩️ Annuler
-        </button>
-
-        <button class="action-button" id="robotRestart">
-            🔄 Recommencer
-        </button>
-
-    </div>
-
-    <button class="back-button" id="robotBack">
-        ← Retour
-    </button>
-
+<section id="robotScreen" class="screen" data-flash-no-translate>
+ <div class="flash-ia-shell">
+  <header class="flash-ia-header"><div><strong>🤖 FLASH GOMOKU</strong><small data-rai="subtitle">Entraînement contre l’IA</small></div><span>Flash IA</span></header>
+  <div class="flash-ia-players">
+   <div id="robotBlackTimer" class="player-timer"><span class="timer-label" data-rai="you">⚫ Vous</span><small data-rai="player">Joueur Flash</small><strong id="robotBlackScore">0</strong><span id="robotBlackTime" class="timer-value">10:00</span></div>
+   <div id="robotRedTimer" class="player-timer"><span class="timer-label" id="robotName">Master</span><small id="robotElo">Elo estimé : 2255</small><strong id="robotRedScore">0</strong><span id="robotRedTime" class="timer-value">10:00</span></div>
+  </div>
+  <div class="flash-ia-status"><span id="robotRound">Manche 1 / 10</span><span id="robotStatus" role="status">Choisissez votre robot</span></div>
+  <div id="robotBoard" class="board-area"></div>
+  <div id="robotResult" class="flash-ia-result" role="status" hidden></div>
+  <div class="game-actions flash-ia-actions">
+   <button class="action-button" id="robotUndo" data-rai="undo">↩ Annuler</button>
+   <button class="action-button" id="robotRestart" data-rai="restart">↻ Recommencer</button>
+   <button class="action-button" id="robotNext" data-rai="next" hidden>Manche suivante</button>
+  </div>
+  <div class="flash-ia-settings">
+   <h2 data-rai="choose">Choisir le robot</h2>
+   <div id="robotChoices" role="radiogroup"></div>
+   <div class="flash-ia-options">
+    <label><span data-rai="size">Dimensions du plateau</span><select id="robotSize"><option value="15">15 × 15</option><option value="19">19 × 19</option><option value="20">20 × 20</option></select></label>
+    <label><span data-rai="rounds">Nombre de manches</span><select id="robotRounds"><option>2</option><option>4</option><option>6</option><option>8</option><option selected>10</option></select></label>
+    <label><span data-rai="time">Temps par joueur</span><select id="robotTime"><option value="5">5 min</option><option value="10" selected>10 min</option><option value="15">15 min</option></select></label>
+   </div>
+   <button id="robotStart" class="flash-ia-primary">Jouer contre Master</button>
+  </div>
+  <button class="back-button" id="robotBack" data-rai="back">← Retour</button>
+ </div>
 </section>
+<style id="flash-ia-style">
+#robotScreen .flash-ia-shell{max-width:720px;margin:0 auto;padding:14px 12px 28px;text-align:center}
+#robotScreen .flash-ia-header{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:14px 16px;border:1px solid #30405b;border-radius:13px;background:#0b1628;margin-bottom:12px;gap:10px}
+#robotScreen .flash-ia-header strong{display:block;color:#e4c17a;font-size:clamp(15px,4vw,22px);letter-spacing:.4px}#robotScreen .flash-ia-header small{display:block;color:#aebdd2;margin-top:3px}
+#robotScreen .flash-ia-header>span{border-radius:20px;background:#153e32;color:#abf1ce;border:1px solid #28634d;padding:6px 10px;white-space:nowrap;font-weight:700;font-size:12px}
+#robotScreen .flash-ia-players{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px}
+#robotScreen .flash-ia-players .player-timer{display:flex;flex-direction:column;align-items:center;min-width:0;background:#142034;border-radius:13px;padding:12px 5px;gap:4px}
+#robotScreen .flash-ia-players .timer-label{font-weight:750;font-size:15px;color:#edf3ff}#robotScreen .flash-ia-players small{color:#9eacc2;font-size:11px}#robotScreen .flash-ia-players strong{font-size:28px;color:#e4c17a}
+#robotScreen .flash-ia-status{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 15px;color:#c7d1e2;font-size:13px;margin:10px 0}#robotStatus{color:#e4c17a;font-weight:700}
+#robotScreen .flash-ia-settings{background:#111d30;border:1px solid #273b58;border-radius:15px;padding:14px;margin-top:12px;text-align:left}
+#robotScreen .flash-ia-settings h2{font-size:17px;color:#f3f5fa;margin:0 0 12px}
+#robotChoices{display:grid;grid-template-columns:1fr;gap:7px}
+#robotChoices button{display:flex;align-items:center;gap:12px;text-align:left;background:#182538;border:1px solid #324056;padding:10px 12px;border-radius:9px;color:#f1f5ff;cursor:pointer;min-height:52px}
+#robotChoices button[aria-checked="true"]{background:#2e2b25;border-color:#d6b16b}#robotChoices button:disabled{cursor:default;opacity:.7}#robotChoices button>span:nth-child(2){flex:1;min-width:0}#robotChoices button strong,#robotChoices button small{display:block}#robotChoices button small{color:#aabbd2;font-size:11px;margin-top:3px}#robotChoices button>b{color:#e4c17a;font-size:13px}
+#robotScreen .flash-ia-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}#robotScreen .flash-ia-options label{font-size:12px;color:#c5d0df;display:flex;flex-direction:column;gap:6px}
+#robotScreen .flash-ia-options select{width:100%;min-width:0;background:#0b1628;border:1px solid #344967;color:white;border-radius:8px;padding:10px 5px;font:inherit}
+#robotScreen .flash-ia-primary{background:#d6b16b;color:#101827;border:1px solid #efcb84;border-radius:9px;width:100%;font-weight:800;padding:13px;cursor:pointer}#robotScreen .flash-ia-primary:disabled{opacity:.55;cursor:default}
+#robotScreen .flash-ia-result{background:#15233b;color:#f8d89a;border:1px solid #d6b16b;border-radius:12px;padding:13px;margin:12px 0;font-weight:750}
+#robotScreen [hidden]{display:none!important}
+@media(min-width:620px){#robotChoices{grid-template-columns:1fr 1fr}}
+</style>
 
 <!-- LOCAL -->
 
@@ -4649,6 +4654,7 @@ function showScreen(id) {
     if(id!=="onlineGameScreen"){const viewerDialog=document.getElementById("arenaViewersDialog");if(viewerDialog?.open)viewerDialog.close();}
     if(id!=="onlineGameScreen"||onlineConnectionMode==="spectator"||!Number(onlinePlayer)){const themeDialog=document.getElementById("arenaBoardThemeDialog");if(themeDialog?.open)themeDialog.close();}
     if(id!=="profileScreen"){const renameDialog=document.getElementById("flashRenameDialog");if(renameDialog?.open)renameDialog.close();}
+    if(id!=="robotScreen"&&document.getElementById("robotScreen")?.classList.contains("active"))stopRobotTimer();
     screens.forEach(function(screen) {
         screen.classList.remove("active");
     });
@@ -5374,602 +5380,213 @@ function renderLocalBoard() {
    ROBOT
 ================================================== */
 
-let robotBoard = {};
-let robotTurn = "black";
-let robotGameOver = false;
-let robotHistory = [];
 
-function updateRobotTimers() {
-
-    document
-        .getElementById("robotBlackTime")
-        .textContent =
-        formatTime(robotBlackTime);
-
-    document
-        .getElementById("robotRedTime")
-        .textContent =
-        formatTime(robotRedTime);
-
-    const blackBox =
-        document.getElementById(
-            "robotBlackTimer"
-        );
-
-    const redBox =
-        document.getElementById(
-            "robotRedTimer"
-        );
-
-    blackBox.classList.toggle(
-        "active",
-        robotTurn === "black" &&
-        !robotGameOver
-    );
-
-    redBox.classList.toggle(
-        "active",
-        robotTurn === "red" &&
-        !robotGameOver
-    );
-
-    blackBox.classList.toggle(
-        "warning",
-        robotBlackTime <= 60
-    );
-
-    redBox.classList.toggle(
-        "warning",
-        robotRedTime <= 60
-    );
+const flashRobotLevels=[
+ {name:"Class F",elo:956,win:.64,block:.20,noise:2200,spread:7,def:.35,look:0},
+ {name:"Class E",elo:1101,win:.78,block:.40,noise:1100,spread:5,def:.55,look:0},
+ {name:"Class D",elo:1289,win:.90,block:.68,noise:500,spread:3,def:.75,look:0},
+ {name:"Class C",elo:1522,win:1,block:.88,noise:120,spread:2,def:.90,look:0},
+ {name:"Class B",elo:1786,win:1,block:1,noise:30,spread:2,def:1.02,look:0},
+ {name:"Class A",elo:1910,win:1,block:1,noise:0,spread:1,def:1.12,look:5},
+ {name:"Expert",elo:2158,win:1,block:1,noise:0,spread:1,def:1.15,look:9},
+ {name:"Master",elo:2255,win:1,block:1,noise:0,spread:1,def:1.20,look:14}
+];
+function flashRobotLine(board,size,row,col,color){
+ for(const [dr,dc] of [[1,0],[0,1],[1,1],[1,-1]]){
+  let count=1;
+  for(const sign of [-1,1]){
+   let r=row+dr*sign,c=col+dc*sign;
+   while(r>=0&&r<size&&c>=0&&c<size&&board[r+","+c]===color){count++;r+=dr*sign;c+=dc*sign;}
+  }
+  if(count===5)return true;
+ }
+ return false;
+}
+function flashRobotCandidates(board,size){
+ const keys=Object.keys(board),out=[],seen=new Set();
+ if(!keys.length)return [{row:Math.floor(size/2),col:Math.floor(size/2)}];
+ for(const key of keys){
+  const [row,col]=key.split(",").map(Number);
+  for(let dr=-2;dr<=2;dr++)for(let dc=-2;dc<=2;dc++){
+   const r=row+dr,c=col+dc,k=r+","+c;
+   if(r>=0&&r<size&&c>=0&&c<size&&!board[k]&&!seen.has(k)){seen.add(k);out.push({row:r,col:c});}
+  }
+ }
+ return out;
+}
+function flashRobotShape(board,size,m,color){
+ let value=0;
+ for(const [dr,dc] of [[1,0],[0,1],[1,1],[1,-1]]){
+  let count=1,open=0;
+  for(const sign of [-1,1]){
+   let r=m.row+dr*sign,c=m.col+dc*sign;
+   while(r>=0&&r<size&&c>=0&&c<size&&board[r+","+c]===color){count++;r+=dr*sign;c+=dc*sign;}
+   if(r>=0&&r<size&&c>=0&&c<size&&!board[r+","+c])open++;
+  }
+  if(count===5)value+=100000;
+  else if(count===4)value+=open===2?18000:open===1?7000:0;
+  else if(count===3)value+=open===2?1800:open===1?400:0;
+  else if(count===2)value+=open===2?180:open===1?45:0;
+  // An overline has no winning value.
+  // Also reward gapped exact-five windows with four stones and one empty.
+  if(count<4)for(let start=-4;start<=0;start++){
+   let stones=0,empties=0,valid=true;
+   for(let i=0;i<5;i++){
+    const r=m.row+(start+i)*dr,c=m.col+(start+i)*dc;
+    if(r<0||r>=size||c<0||c>=size){valid=false;break;}
+    const v=(r===m.row&&c===m.col)?color:board[r+","+c];
+    if(v===color)stones++;else if(!v)empties++;else{valid=false;break;}
+   }
+   if(valid&&stones===4&&empties===1){
+    const before=board[(m.row+(start-1)*dr)+","+(m.col+(start-1)*dc)];
+    const after=board[(m.row+(start+5)*dr)+","+(m.col+(start+5)*dc)];
+    if(before!==color&&after!==color)value+=2200;
+   }
+  }
+ }
+ return value;
+}
+function flashRobotThreats(board,size,color,limit=2){
+ let wins=0;
+ for(const m of flashRobotCandidates(board,size)){
+  if(flashRobotLine(board,size,m.row,m.col,color)&&++wins>=limit)return wins;
+ }
+ return wins;
+}
+function flashRobotChoose(board,size,level,rng=Math.random){
+ const cfg=flashRobotLevels[level]||flashRobotLevels[7];
+ const candidates=flashRobotCandidates(board,size);
+ if(!candidates.length)return null;
+ const immediate=color=>candidates.filter(m=>flashRobotLine(board,size,m.row,m.col,color));
+ const wins=immediate("red"),blocks=immediate("black");
+ if(wins.length&&rng()<cfg.win)return wins[0];
+ if(blocks.length&&rng()<cfg.block)return blocks[0];
+ const mid=(size-1)/2;
+ // If this level misses a direct tactic, make the miss meaningful rather than
+ // rediscovering it automatically through the static score.
+ const avoid=new Set([...wins,...blocks].map(m=>m.row+","+m.col));
+ const pool=(avoid.size&&candidates.some(m=>!avoid.has(m.row+","+m.col)))?candidates.filter(m=>!avoid.has(m.row+","+m.col)):candidates;
+ const ranked=pool.map(m=>({m,score:flashRobotShape(board,size,m,"red")+cfg.def*flashRobotShape(board,size,m,"black")+Math.max(0,12-(Math.abs(m.row-mid)+Math.abs(m.col-mid)))+rng()*cfg.noise})).sort((a,b)=>b.score-a.score);
+ if(cfg.look){
+  for(const item of ranked.slice(0,cfg.look)){
+   const k=item.m.row+","+item.m.col;board[k]="red";
+   const own=flashRobotThreats(board,size,"red"),opp=flashRobotThreats(board,size,"black");
+   let reply=0;
+   if(level>=6&&!own){
+    for(const m of flashRobotCandidates(board,size))reply=Math.max(reply,flashRobotShape(board,size,m,"black"));
+   }
+   delete board[k];
+   item.score+=own*12000-opp*45000-reply*(level===7?.85:.55);
+  }
+  return ranked.slice(0,cfg.look).sort((a,b)=>b.score-a.score)[0].m;
+ }
+ return ranked[Math.min(ranked.length-1,Math.floor(rng()*cfg.spread))].m;
 }
 
-function startRobotTimer() {
 
-    stopRobotTimer();
-
-    robotTimerInterval =
-        setInterval(function() {
-
-            if (robotGameOver) {
-                return;
-            }
-
-            if (robotTurn === "black") {
-
-                robotBlackTime--;
-
-                if (robotBlackTime <= 0) {
-
-                    robotBlackTime = 0;
-                    robotGameOver = true;
-
-                    updateRobotTimers();
-                    stopRobotTimer();
-
-                    showWinScreen(
-                        "🤖 Le robot gagne ! Ton temps est écoulé."
-                    );
-
-                    return;
-                }
-
-            } else {
-
-                robotRedTime--;
-
-                if (robotRedTime <= 0) {
-
-                    robotRedTime = 0;
-                    robotGameOver = true;
-
-                    updateRobotTimers();
-                    stopRobotTimer();
-
-                    showWinScreen(
-                        "⚫ Tu gagnes ! Le temps du robot est écoulé."
-                    );
-
-                    return;
-                }
-            }
-
-            updateRobotTimers();
-
-        }, 1000);
-
-    updateRobotTimers();
+const flashRobotText={"subtitle":["Entraînement contre l’IA","Training against AI","Entrenamiento contra la IA","Antrènman kont IA","Treino contra a IA"],"you":["⚫ Vous","⚫ You","⚫ Tú","⚫ Ou","⚫ Você"],"player":["Joueur Flash","Flash player","Jugador Flash","Jwè Flash","Jogador Flash"],"undo":["↩ Annuler","↩ Undo","↩ Deshacer","↩ Anile kou","↩ Desfazer"],"restart":["↻ Recommencer","↻ Restart","↻ Reiniciar","↻ Rekòmanse","↻ Reiniciar"],"next":["Manche suivante","Next round","Siguiente ronda","Pwochen manch","Próxima rodada"],"choose":["Choisir le robot","Choose the bot","Elegir robot","Chwazi robo a","Escolher robô"],"size":["Dimensions du plateau","Board size","Tamaño del tablero","Dimansyon tablo a","Tamanho do tabuleiro"],"rounds":["Nombre de manches","Number of rounds","Número de rondas","Kantite manch","Número de rodadas"],"time":["Temps par joueur","Time per player","Tiempo por jugador","Tan pou chak jwè","Tempo por jogador"],"back":["← Retour","← Back","← Volver","← Retounen","← Voltar"],"ready":["Choisissez votre robot","Choose your bot","Elige tu robot","Chwazi robo ou","Escolha seu robô"],"turn":["À ton tour","Your turn","Tu turno","Se tou pa ou","Sua vez"],"thinking":["Flash IA réfléchit…","Flash IA is thinking…","Flash IA está pensando…","Flash IA ap reflechi…","Flash IA está pensando…"],"round":["Manche","Round","Ronda","Manch","Rodada"],"elo":["Elo estimé","Estimated Elo","Elo estimado","Elo estime","Elo estimado"],"play":["Jouer contre","Play against","Jugar contra","Jwe kont","Jogar contra"],"won":["Tu as gagné la manche !","You won the round!","¡Ganaste la ronda!","Ou genyen manch lan!","Você venceu a rodada!"],"lost":["Flash IA gagne la manche !","Flash IA wins the round!","¡Flash IA gana la ronda!","Flash IA genyen manch lan!","Flash IA venceu a rodada!"],"draw":["Match nul !","Draw!","¡Empate!","Match nil!","Empate!"],"seriesWin":["Tu as gagné la série !","You won the series!","¡Ganaste la serie!","Ou genyen seri a!","Você venceu a série!"],"seriesLose":["Flash IA gagne la série !","Flash IA wins the series!","¡Flash IA gana la serie!","Flash IA genyen seri a!","Flash IA venceu a série!"],"seriesDraw":["Série nulle !","Series drawn!","¡Serie empatada!","Seri a nil!","Série empatada!"],"reset":["Recommencer la série ?","Restart the series?","¿Reiniciar la serie?","Rekòmanse seri a?","Reiniciar a série?"],"board":["Plateau Gomoku. Flèches et Entrée pour jouer.","Gomoku board. Arrow keys and Enter to play.","Tablero Gomoku. Flechas y Enter para jugar.","Tablo Gomoku. Flèch ak Enter pou jwe.","Tabuleiro Gomoku. Setas e Enter para jogar."],"end":["Série terminée","Series complete","Serie terminada","Seri fini","Série concluída"],"newSeries":["Nouvelle série","New series","Nueva serie","Nouvo seri","Nova série"],"replay":["Revanche","Rematch","Revancha","Revanj","Revanche"],"d0":["Très facile","Very easy","Muy fácil","Trè fasil","Muito fácil"],"d1":["Facile","Easy","Fácil","Fasil","Fácil"],"d2":["Normal","Normal","Normal","Nòmal","Normal"],"d3":["Intermédiaire","Intermediate","Intermedio","Entèmedyè","Intermediário"],"d4":["Avancé","Advanced","Avanzado","Avanse","Avançado"],"d5":["Difficile","Hard","Difícil","Difisil","Difícil"],"d6":["Très difficile","Very hard","Muy difícil","Trè difisil","Muito difícil"],"d7":["Maître","Master","Maestro","Mèt","Mestre"]};
+function rai(key){return flashRobotText[key]?.[Math.max(0,["fr","en","es","ht","pt"].indexOf(document.documentElement.lang))]||key;}
+const robotEl=id=>document.getElementById(id);
+let robotBoard={},robotTurn="black",robotGameOver=false,robotHistory=[];
+let robotSize=15,robotLevel=7,robotRound=1,robotTotal=10,robotMinutes=10,robotScores=[0,0],robotPhase="idle",robotStatusKey="ready",robotResultKey="",robotPending=null;
+function flashRobotCancel(){if(robotPending!==null){clearTimeout(robotPending);robotPending=null;}}
+function stopRobotTimer(){if(robotTimerInterval!==null){clearInterval(robotTimerInterval);robotTimerInterval=null;}flashRobotCancel();}
+function updateRobotTimers(){
+ robotEl("robotBlackTime").textContent=formatTime(robotBlackTime);robotEl("robotRedTime").textContent=formatTime(robotRedTime);
+ for(const [color,time] of [["black",robotBlackTime],["red",robotRedTime]]){
+  const el=robotEl(color==="black"?"robotBlackTimer":"robotRedTimer");
+  el.classList.toggle("active",robotPhase==="playing"&&robotTurn===color);
+  el.classList.toggle("warning",robotPhase==="playing"&&time<=60);
+ }
 }
-
-function stopRobotTimer() {
-
-    if (robotTimerInterval) {
-
-        clearInterval(
-            robotTimerInterval
-        );
-
-        robotTimerInterval = null;
-    }
+function flashRobotRefresh(){
+ const busy=robotPhase==="playing"||robotPhase==="between", b=flashRobotLevels[robotLevel];
+ robotEl("robotScreen").querySelectorAll("[data-rai]").forEach(el=>{el.textContent=rai(el.dataset.rai);});
+ robotEl("robotName").textContent="🤖 "+b.name;robotEl("robotElo").textContent=rai("elo")+" : "+b.elo;
+ robotEl("robotRound").textContent=rai("round")+" "+robotRound+" / "+robotTotal;
+ robotEl("robotStatus").textContent=rai(robotStatusKey);
+ robotEl("robotBlackScore").textContent=robotScores[0];robotEl("robotRedScore").textContent=robotScores[1];
+ robotEl("robotResult").hidden=!robotResultKey;robotEl("robotResult").textContent=robotResultKey?rai(robotResultKey):"";
+ robotEl("robotChoices").setAttribute("aria-label",rai("choose"));
+ for(const btn of robotEl("robotChoices").querySelectorAll("button")){
+  const n=Number(btn.dataset.level);btn.disabled=busy;btn.setAttribute("aria-checked",String(n===robotLevel));btn.querySelector("small").textContent=rai("d"+n);btn.querySelector("b").textContent=String(flashRobotLevels[n].elo);btn.querySelector(".robot-checked").textContent=n===robotLevel?"●":"○";
+ }
+ ["robotSize","robotRounds","robotTime"].forEach(id=>robotEl(id).disabled=busy);
+ robotEl("robotStart").disabled=busy;robotEl("robotStart").textContent=rai("play")+" "+b.name;
+ robotEl("robotNext").hidden=robotPhase!=="between";robotEl("robotUndo").disabled=robotPhase!=="playing"||!robotHistory.length;
+ robotEl("robotRestart").textContent=rai(robotPhase==="complete"?"replay":"restart");
+ const board=robotEl("robotBoard").querySelector(".board");if(board){board.setAttribute("aria-label",rai("board"));board.title=rai("board");}
+ updateRobotTimers();
 }
-
-function resetRobotGame() {
-
-    stopRobotTimer();
-
-    robotBoard = {};
-    robotTurn = "black";
-    robotGameOver = false;
-    robotHistory = [];
-
-    robotBlackTime = START_TIME;
-    robotRedTime = START_TIME;
-
-    document
-        .getElementById("robotStatus")
-        .textContent =
-        "À ton tour";
-
-    createBoard(
-        document.getElementById(
-            "robotBoard"
-        ),
-        robotClick
-    );
-
-    updateRobotTimers();
-    startRobotTimer();
+function flashRobotDrawBoard(){
+ createBoard(robotEl("robotBoard"),robotClick,robotSize);
+ for(const key of Object.keys(robotBoard)){const [r,c]=key.split(",").map(Number);drawStone(robotEl("robotBoard").querySelector(".board").children[r*robotSize+c],robotBoard[key]);}
 }
-
-function robotClick(row, col, cell) {
-
-    if (robotGameOver) {
-        return;
-    }
-
-    if (robotTurn !== "black") {
-        return;
-    }
-
-    const key =
-        row + "," + col;
-
-    if (robotBoard[key]) {
-        return;
-    }
-
-    robotHistory.push({
-        row: row,
-        col: col,
-        color: "black"
-    });
-
-    robotBoard[key] =
-        "black";
-    playStoneBip();
-
-    drawStone(
-        cell,
-        "black"
-    );
-
-    if (
-        checkWin(
-            robotBoard,
-            row,
-            col,
-            "black"
-        )
-    ) {
-
-        robotGameOver = true;
-
-        showWinScreen(
-            "⚫ Tu as gagné !"
-        );
-
-        return;
-    }
-
-    robotTurn = "red";
-
-    document
-        .getElementById("robotStatus")
-        .textContent =
-        "🤖 Le robot réfléchit...";
-
-    updateRobotTimers();
-
-    setTimeout(
-        robotMove,
-        350
-    );
+function flashRobotReadSettings(){
+ robotSize=Number(robotEl("robotSize").value);robotTotal=Number(robotEl("robotRounds").value);robotMinutes=Number(robotEl("robotTime").value);
 }
-
-function robotMove() {
-
-    if (robotGameOver) {
-        return;
-    }
-
-    const bestMove =
-        findBestRobotMove();
-
-    if (!bestMove) {
-        return;
-    }
-
-    const row =
-        bestMove.row;
-
-    const col =
-        bestMove.col;
-
-    const key =
-        row + "," + col;
-
-    robotHistory.push({
-        row: row,
-        col: col,
-        color: "red"
-    });
-
-    robotBoard[key] =
-        "red";
-    playStoneBip();
-
-    const boardElement =
-        document.querySelector(
-            "#robotBoard .board"
-        );
-
-    const index =
-        row * BOARD_SIZE + col;
-
-    const cell =
-        boardElement.children[index];
-
-    drawStone(
-        cell,
-        "red"
-    );
-
-    if (
-        checkWin(
-            robotBoard,
-            row,
-            col,
-            "red"
-        )
-    ) {
-
-        robotGameOver = true;
-
-        showWinScreen(
-            "🤖 Le robot a gagné !"
-        );
-
-        return;
-    }
-
-    if (
-        Object.keys(robotBoard).length >= 400
-    ) {
-
-        robotGameOver = true;
-
-        showWinScreen(
-            "🤝 Match nul !"
-        );
-
-        return;
-    }
-
-    robotTurn = "black";
-
-    document
-        .getElementById("robotStatus")
-        .textContent =
-        "À ton tour";
-
-    updateRobotTimers();
+function resetRobotGame(){
+ stopRobotTimer();flashRobotReadSettings();robotRound=1;robotScores=[0,0];robotBoard={};robotTurn="black";robotHistory=[];robotGameOver=false;robotPhase="idle";robotStatusKey="ready";robotResultKey="";robotBlackTime=robotRedTime=robotMinutes*60;
+ flashRobotDrawBoard();flashRobotRefresh();
 }
-
-function findBestRobotMove() {
-    // Niveau MASTER : gagne si possible, bloque les menaces immédiates,
-    // puis privilégie les attaques et défenses qui créent des menaces multiples.
-    const winningMove = findWinningMove("red");
-    if (winningMove) return winningMove;
-
-    const blockingMove = findWinningMove("black");
-    if (blockingMove) return blockingMove;
-
-    const candidates = [];
-    const occupied = Object.keys(robotBoard);
-    if (occupied.length === 0) {
-        return { row: Math.floor(BOARD_SIZE / 2), col: Math.floor(BOARD_SIZE / 2) };
-    }
-
-    // Analyse surtout les cases proches des pions déjà posés pour rester rapide.
-    const seen = new Set();
-    for (const item of occupied) {
-        const [r0, c0] = item.split(',').map(Number);
-        for (let dr = -2; dr <= 2; dr++) {
-            for (let dc = -2; dc <= 2; dc++) {
-                const row = r0 + dr, col = c0 + dc;
-                if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) continue;
-                const key = row + ',' + col;
-                if (!robotBoard[key] && !seen.has(key)) {
-                    seen.add(key);
-                    candidates.push({ row, col });
-                }
-            }
-        }
-    }
-
-    let bestMove = candidates[0] || { row: Math.floor(BOARD_SIZE / 2), col: Math.floor(BOARD_SIZE / 2) };
-    let bestScore = -Infinity;
-
-    for (const move of candidates) {
-        const key = move.row + ',' + move.col;
-        // L'attaque du robot et la défense contre les menaces du joueur sont évaluées.
-        robotBoard[key] = 'red';
-        const attack = scoreMasterPosition(move.row, move.col, 'red');
-        const robotWinsNext = countWinningMoves('red', 2);
-        delete robotBoard[key];
-
-        robotBoard[key] = 'black';
-        const defense = scoreMasterPosition(move.row, move.col, 'black');
-        const playerWinsNext = countWinningMoves('black', 2);
-        delete robotBoard[key];
-
-        const center = (BOARD_SIZE - 1) / 2;
-        const centerBonus = Math.max(0, 12 - (Math.abs(move.row-center) + Math.abs(move.col-center)) * 0.5);
-        const score = attack * 1.12 + defense * 1.08 + robotWinsNext * 18000 - playerWinsNext * 22000 + centerBonus;
-        if (score > bestScore) {
-            bestScore = score;
-            bestMove = move;
-        }
-    }
-    return bestMove;
+function flashRobotBeginRound(){
+ stopRobotTimer();robotBoard={};robotHistory=[];robotTurn="black";robotGameOver=false;robotPhase="playing";robotStatusKey="turn";robotResultKey="";robotBlackTime=robotRedTime=robotMinutes*60;
+ flashRobotDrawBoard();flashRobotRefresh();
+ robotTimerInterval=setInterval(()=>{
+  if(robotPhase!=="playing"||!robotEl("robotScreen").classList.contains("active"))return;
+  if(robotTurn==="black")robotBlackTime=Math.max(0,robotBlackTime-1);else robotRedTime=Math.max(0,robotRedTime-1);
+  if(!robotBlackTime||!robotRedTime)flashRobotFinish(robotBlackTime?"black":"red");else updateRobotTimers();
+ },1000);
 }
-
-function countWinningMoves(color, stopAt = 2) {
-    let count = 0;
-    for (let row = 0; row < BOARD_SIZE; row++) {
-        for (let col = 0; col < BOARD_SIZE; col++) {
-            const key = row + ',' + col;
-            if (robotBoard[key]) continue;
-            robotBoard[key] = color;
-            const wins = checkWin(robotBoard, row, col, color);
-            delete robotBoard[key];
-            if (wins && ++count >= stopAt) return count;
-        }
-    }
-    return count;
+function flashRobotStart(){if(robotPhase==="playing"||robotPhase==="between")return;resetRobotGame();flashRobotBeginRound();}
+function flashRobotFinish(winner){
+ if(robotPhase!=="playing")return;stopRobotTimer();robotGameOver=true;
+ if(winner==="black")robotScores[0]++;else if(winner==="red")robotScores[1]++;
+ robotResultKey=winner==="black"?"won":winner==="red"?"lost":"draw";
+ if(robotRound===robotTotal){robotPhase="complete";robotStatusKey="end";robotResultKey=robotScores[0]>robotScores[1]?"seriesWin":robotScores[1]>robotScores[0]?"seriesLose":"seriesDraw";}
+ else {robotPhase="between";robotStatusKey=robotResultKey;}
+ flashRobotRefresh();
 }
-
-function scoreMasterPosition(row, col, color) {
-    const directions = [[1,0],[0,1],[1,1],[1,-1]];
-    let total = 0;
-    for (const [dr, dc] of directions) {
-        let count = 1, open = 0;
-        for (const sign of [-1, 1]) {
-            let r = row + dr * sign, c = col + dc * sign;
-            while (r >= 0 && r < BOARD_SIZE && c >= 0 && c < BOARD_SIZE && robotBoard[r + ',' + c] === color) {
-                count++; r += dr * sign; c += dc * sign;
-            }
-            if (r >= 0 && r < BOARD_SIZE && c >= 0 && c < BOARD_SIZE && !robotBoard[r + ',' + c]) open++;
-        }
-        // 4+ : urgence; 3 ouverts : menace à bloquer/créer; 2 : préparation.
-        if (count >= 5) total += 100000;
-        else if (count === 4 && open === 2) total += 18000;
-        else if (count === 4 && open === 1) total += 9000;
-        else if (count === 3 && open === 2) total += 2400;
-        else if (count === 3 && open === 1) total += 650;
-        else if (count === 2 && open === 2) total += 180;
-        else if (count === 2 && open === 1) total += 45;
-        else total += count * 4;
-    }
-    return total;
+function flashRobotPlace(row,col,color,cell){
+ const k=row+","+col;if(robotBoard[k]||row<0||row>=robotSize||col<0||col>=robotSize)return false;
+ robotBoard[k]=color;robotHistory.push({row,col,color});playStoneBip();drawStone(cell,color);
+ if(flashRobotLine(robotBoard,robotSize,row,col,color)){flashRobotFinish(color);return true;}
+ if(robotHistory.length===robotSize*robotSize){flashRobotFinish(null);return true;}
+ return true;
 }
-
-function findWinningMove(color) {
-
-    for (
-        let row = 0;
-        row < BOARD_SIZE;
-        row++
-    ) {
-
-        for (
-            let col = 0;
-            col < BOARD_SIZE;
-            col++
-        ) {
-
-            const key =
-                row + "," + col;
-
-            if (robotBoard[key]) {
-                continue;
-            }
-
-            robotBoard[key] =
-                color;
-
-            const win =
-                checkWin(
-                    robotBoard,
-                    row,
-                    col,
-                    color
-                );
-
-            delete robotBoard[key];
-
-            if (win) {
-
-                return {
-                    row: row,
-                    col: col
-                };
-            }
-        }
-    }
-
-    return null;
+function robotClick(row,col,cell){
+ if(robotPhase!=="playing"||robotTurn!=="black"||!flashRobotPlace(row,col,"black",cell))return;
+ if(robotPhase!=="playing")return;
+ robotTurn="red";robotStatusKey="thinking";flashRobotRefresh();robotPending=setTimeout(()=>{robotPending=null;robotMove();},300);
 }
-
-function evaluatePosition(
-    row,
-    col,
-    color
-) {
-
-    let score = 0;
-
-    const center = 9.5;
-
-    const distance =
-        Math.abs(row - center) +
-        Math.abs(col - center);
-
-    score += 30 - distance;
-
-    const directions = [
-        [1, 0],
-        [0, 1],
-        [1, 1],
-        [1, -1]
-    ];
-
-    for (const direction of directions) {
-
-        const dr = direction[0];
-        const dc = direction[1];
-
-        let count = 0;
-
-        for (
-            let step = 1;
-            step <= 4;
-            step++
-        ) {
-
-            const r =
-                row + dr * step;
-
-            const c =
-                col + dc * step;
-
-            if (
-                r < 0 ||
-                r >= BOARD_SIZE ||
-                c < 0 ||
-                c >= BOARD_SIZE
-            ) {
-                break;
-            }
-
-            const key =
-                r + "," + c;
-
-            if (
-                robotBoard[key] === color
-            ) {
-
-                count++;
-
-            } else {
-
-                break;
-            }
-        }
-
-        score += count * 20;
-    }
-
-    return score;
+function robotMove(){
+ if(robotPhase!=="playing"||robotTurn!=="red"||!robotEl("robotScreen").classList.contains("active"))return;
+ const m=flashRobotChoose(robotBoard,robotSize,robotLevel);if(!m){flashRobotFinish(null);return;}
+ const cell=robotEl("robotBoard").querySelector(".board").children[m.row*robotSize+m.col];
+ flashRobotPlace(m.row,m.col,"red",cell);
+ if(robotPhase==="playing"){robotTurn="black";robotStatusKey="turn";flashRobotRefresh();}
 }
-
-function undoRobot() {
-
-    if (robotHistory.length === 0) {
-        return;
-    }
-
-    const lastRobot =
-        robotHistory.pop();
-
-    delete robotBoard[
-        lastRobot.row + "," +
-        lastRobot.col
-    ];
-
-    if (robotHistory.length > 0) {
-
-        const lastPlayer =
-            robotHistory.pop();
-
-        delete robotBoard[
-            lastPlayer.row + "," +
-            lastPlayer.col
-        ];
-    }
-
-    robotTurn = "black";
-    robotGameOver = false;
-
-    createBoard(
-        document.getElementById(
-            "robotBoard"
-        ),
-        robotClick
-    );
-
-    renderRobotBoard();
-
-    document
-        .getElementById("robotStatus")
-        .textContent =
-        "À ton tour";
-
-    updateRobotTimers();
-    startRobotTimer();
+function undoRobot(){
+ if(robotPhase!=="playing"||!robotHistory.length)return;
+ flashRobotCancel();const last=robotHistory.pop();delete robotBoard[last.row+","+last.col];
+ if(last.color==="red"&&robotHistory.length){const human=robotHistory.pop();delete robotBoard[human.row+","+human.col];}
+ robotTurn="black";robotStatusKey="turn";flashRobotDrawBoard();flashRobotRefresh();
 }
-
-function renderRobotBoard() {
-
-    const boardElement =
-        document.querySelector(
-            "#robotBoard .board"
-        );
-
-    if (!boardElement) {
-        return;
-    }
-
-    for (const key in robotBoard) {
-
-        const parts =
-            key.split(",");
-
-        const row =
-            Number(parts[0]);
-
-        const col =
-            Number(parts[1]);
-
-        const index =
-            row * BOARD_SIZE + col;
-
-        drawStone(
-            boardElement.children[index],
-            robotBoard[key]
-        );
-    }
+function flashRobotRestart(){
+ if(robotPhase==="complete"){flashRobotStart();return;}
+ if(robotPhase==="playing"||robotPhase==="between"){if(!window.confirm(rai("reset")))return;}
+ resetRobotGame();
 }
+function flashRobotSetup(){
+ const choices=robotEl("robotChoices");
+ flashRobotLevels.forEach((b,i)=>{const btn=document.createElement("button");btn.type="button";btn.dataset.level=i;btn.setAttribute("role","radio");btn.innerHTML='<span aria-hidden="true">🤖</span><span><strong>'+b.name+'</strong><small></small></span><b></b><span class="robot-checked" aria-hidden="true"></span>';btn.addEventListener("click",()=>{if(!btn.disabled){robotLevel=i;flashRobotRefresh();}});choices.appendChild(btn);});
+ ["robotSize","robotRounds","robotTime"].forEach(id=>robotEl(id).addEventListener("change",()=>{if(robotPhase!=="playing"&&robotPhase!=="between")resetRobotGame();}));
+ robotEl("robotStart").addEventListener("click",flashRobotStart);
+ robotEl("robotNext").addEventListener("click",()=>{if(robotPhase==="between"){robotRound++;flashRobotBeginRound();}});
+ new MutationObserver(()=>flashRobotRefresh()).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+ flashRobotRefresh();
+}
+flashRobotSetup();
 
 /* ==================================================
    EXACTEMENT 5
@@ -6198,7 +5815,7 @@ document
     .getElementById("robotRestart")
     .addEventListener(
         "click",
-        resetRobotGame
+        flashRobotRestart
     );
 
 document
