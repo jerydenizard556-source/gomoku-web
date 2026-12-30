@@ -3557,23 +3557,24 @@ td, th { overflow-wrap: anywhere; }
 <section id="profileScreen" class="screen mrj-profile-screen">
   <div class="mrjp-shell">
     <header class="mrjp-topbar">
-      <div class="mrjp-brand"><span class="mrjp-brand-icon">⚫</span><span>Flash <b>Gomoku</b></span></div>
-      <div class="mrjp-top-actions"><span class="mrjp-live-mark"><i></i> PLAYER CENTER</span><button type="button" class="mrjp-home" id="profileHomeTop" aria-label="Retounen nan dashboard">⌂</button></div>
+      <div class="mrjp-brand"><span class="mrjp-brand-icon" aria-hidden="true">⚡</span><span>FLASH <b>GOMOKU</b></span></div>
+      <div class="mrjp-top-actions"><button type="button" class="mrjp-home" id="profileMenuTop" aria-label="Paramètres du profil">⚙</button><button type="button" class="mrjp-home" id="profileHomeTop" aria-label="Retour à l’accueil">⌂</button></div>
     </header>
 
     <section class="mrjp-hero" id="profileOverview">
       <div class="mrjp-avatar-wrap"><div class="mrjp-crown">♛</div><div class="mrjp-avatar" id="profileAvatar">♟</div><button type="button" class="mrjp-avatar-upload" id="profileAvatarUploadBtn" aria-label="Chanje foto pwofil">📷</button><input type="file" id="profileAvatarFileInput" accept="image/jpeg,image/png,image/webp" hidden><span class="mrjp-avatar-ring"></span><span class="mrjp-rank-ribbon" id="profileRank">JWÈ Flash</span></div>
       <div class="mrjp-identity">
         <span class="mrjp-eyebrow">PWOFIL JWÈ</span>
-        <h1 id="profileUsername">---</h1>
+        <div class="royal-name-line"><h1 id="profileUsername">---</h1><button type="button" class="royal-pencil" id="profileNameEdit" aria-label="Changer mon nom" title="Changer mon nom">✎</button></div>
         <span class="mrjp-name-level" id="profileNameLevel" aria-label="Grad jwè a"><b class="mrjp-rank-title" id="profileNameLevelSig">NOVIS</b><small class="mrjp-rank-code" id="profileNameRankCode" aria-label="Sig rang"></small></span>
         <p id="profileAccountStatus">Kont Flash</p>
         <div class="mrjp-idline">ID JWÈ <strong id="profilePlayerId">---</strong></div>
       </div>
-      <div class="mrjp-rating-card"><span class="mrjp-rating-icon">🏆</span><small>PWEN KLASMAN</small><strong id="profilePoints">—</strong><span class="mrjp-rating-caption">Klasman ofisyèl Flash</span></div>
+      <div class="mrjp-rating-card"><small>POINTS DE CLASSEMENT</small><strong id="profilePoints">—</strong><span class="mrjp-rating-caption">Classement officiel Flash</span></div>
+      <button type="button" id="profileEditPrimary" class="royal-primary">Modifier mon profil</button><p id="profileNameStatus" class="royal-name-status" role="status" aria-live="polite"></p>
     </section>
 
-    <details id="gomokuVictoryArchive" style="margin:14px auto;padding:14px;border:1px solid #405778;border-radius:12px;background:#101d35;color:#e5edff;text-align:left"><summary style="cursor:pointer;font-weight:800;color:#f4d57e">📚 Achiv match mwen</summary><p style="color:#aebdd4">Tout rezilta ofisyèl ki anrejistre sou kont ou. Achiv sa yo pa efase chak mwa.</p><p id="gomokuArchiveCount" aria-live="polite">Louvri pou chaje achiv ou yo.</p><div id="gomokuArchiveList"></div></details>
+
     <section class="mrjp-stats" id="profileStatsArea" aria-label="Estatistik jwè">
       <article class="mrjp-stat mrjp-stat-blue"><span>🎮</span><strong id="profileMatches">—</strong><small>MATCH JWE</small></article>
       <article class="mrjp-stat mrjp-stat-green"><span>🏆</span><strong id="profileWins">—</strong><small>VIKTWA</small></article>
@@ -3581,6 +3582,15 @@ td, th { overflow-wrap: anywhere; }
       <article class="mrjp-stat mrjp-stat-purple"><span>👥</span><strong id="profileWinRate">—</strong><small>POUSANTAJ VIKTWA</small></article>
     </section>
 
+    <section class="mrjp-panel royal-space" id="profileRoyalSpace">
+      <h2>Mon espace</h2>
+      <button type="button" id="profileIdentityAction" class="royal-space-row"><span aria-hidden="true">✎</span><strong>Identité du joueur</strong><span class="royal-chevron" aria-hidden="true">›</span></button>
+      <button type="button" id="profilePhotoAction" class="royal-space-row"><span aria-hidden="true">▣</span><strong>Photo de profil</strong><span class="royal-chevron" aria-hidden="true">›</span></button>
+      <button type="button" id="profileAwardsAction" class="royal-space-row"><span aria-hidden="true">✦</span><strong>Mes récompenses</strong><span class="royal-chevron" aria-hidden="true">›</span></button>
+      <button type="button" id="profileHistoryAction" class="royal-space-row"><span aria-hidden="true">◷</span><strong>Historique</strong><span class="royal-chevron" aria-hidden="true">›</span></button>
+      <button type="button" id="profileSecurityAction" class="royal-space-row"><span aria-hidden="true">◈</span><strong>Sécurité</strong><span class="royal-chevron" aria-hidden="true">›</span></button>
+    </section>
+    <details id="gomokuVictoryArchive" style="margin:14px auto;padding:14px;border:1px solid #405778;border-radius:12px;background:#101d35;color:#e5edff;text-align:left"><summary style="cursor:pointer;font-weight:800;color:#f4d57e">📚 Achiv match mwen</summary><p style="color:#aebdd4">Tout rezilta ofisyèl ki anrejistre sou kont ou. Achiv sa yo pa efase chak mwa.</p><p id="gomokuArchiveCount" aria-live="polite">Louvri pou chaje achiv ou yo.</p><div id="gomokuArchiveList"></div></details>
     <section class="mrjp-panel mrjp-chart-panel">
       <div class="mrjp-panel-head"><div><span class="mrjp-section-icon">▥</span><div><h2>Evolisyon Rating</h2><p>Swiv pwogrè pwen ou sou tan.</p></div></div><span class="mrjp-data-tag">DONE OFISYÈL</span></div>
       <div class="mrjp-chart-empty" id="profileRatingHistory"><span class="mrjp-chart-symbol">⌁</span><strong>Istwa rating lan poko disponib</strong><small>Grafik la ap parèt lè sèvè a bay istorik rating jwè a. Nou pap mete fo done nan grafik la.</small></div>
@@ -3605,17 +3615,27 @@ td, th { overflow-wrap: anywhere; }
       </section>
     </div>
 
-    <nav class="mrjp-bottom-nav" aria-label="Navigasyon pwofil">
-      <button type="button" class="active" data-profile-nav="profile"><span>♟</span><small>Pwofil</small></button>
-      <button type="button" data-profile-nav="stats"><span>▥</span><small>Estatistik</small></button>
-      <button type="button" data-profile-nav="ranking"><span>🏆</span><small>Klasman</small></button>
-      <button type="button" data-profile-nav="badges"><span>✦</span><small>Badj</small></button>
-      <button type="button" data-profile-nav="settings"><span>⚙</span><small>Anviwònman</small></button>
+    <nav class="mrjp-bottom-nav" aria-label="Navigation du profil">
+      <button type="button" data-profile-nav="home"><span>⌂</span><small>Accueil</small></button>
+      <button type="button" data-profile-nav="play"><span>♟</span><small>Jouer</small></button>
+      <button type="button" data-profile-nav="ranking"><span>▥</span><small>Classement</small></button>
+      <button type="button" class="active" data-profile-nav="profile"><span>◉</span><small>Profil</small></button>
     </nav>
     <div class="mrjp-footer"><span id="profileDataStatus" role="status" aria-live="polite">Done estatistik yo ap tann klasman ofisyèl la.</span><button type="button" class="mrjp-back" id="profileBack">← Retounen nan dashboard</button></div>
   </div>
 </section>
 
+<dialog id="flashRenameDialog" aria-labelledby="flashRenameTitle">
+  <form id="flashRenameForm">
+    <div class="royal-dialog-head"><div><h2 id="flashRenameTitle">Modifier mon nom</h2><p>Votre identité sur Flash Gomoku</p></div><button type="button" id="flashRenameClose" aria-label="Fermer">×</button></div>
+    <label for="flashRenameInput">Nouveau pseudo</label>
+    <input id="flashRenameInput" name="username" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" minlength="3" maxlength="50" pattern="[A-Za-z0-9_]+" required>
+    <small>3 à 50 caractères : lettres, chiffres et _.</small>
+    <div class="royal-dialog-note">Un changement tous les 30 jours. Vos points, votre classement, vos statistiques et votre solde restent inchangés.</div>
+    <p id="flashRenameStatus" role="status" aria-live="polite"></p>
+    <div class="royal-dialog-actions"><button type="button" id="flashRenameCancel">Annuler</button><button type="submit" id="flashRenameSave">Enregistrer</button></div>
+  </form>
+</dialog>
 <div class="mrjp-avatar-modal" id="profileAvatarModal" hidden>
   <div class="mrjp-avatar-dialog" role="dialog" aria-modal="true" aria-labelledby="profileAvatarModalTitle">
     <h2 id="profileAvatarModalTitle">Chwazi avatar ou</h2>
@@ -4601,6 +4621,7 @@ function showScreen(id) {
     if(id!=="flashParyajScreen"){const paryajDialog=document.getElementById("flashParyajDialog");if(paryajDialog?.open)paryajDialog.close();}
     if(id!=="onlineGameScreen"){const viewerDialog=document.getElementById("arenaViewersDialog");if(viewerDialog?.open)viewerDialog.close();}
     if(id!=="onlineGameScreen"||onlineConnectionMode==="spectator"||!Number(onlinePlayer)){const themeDialog=document.getElementById("arenaBoardThemeDialog");if(themeDialog?.open)themeDialog.close();}
+    if(id!=="profileScreen"){const renameDialog=document.getElementById("flashRenameDialog");if(renameDialog?.open)renameDialog.close();}
     screens.forEach(function(screen) {
         screen.classList.remove("active");
     });
@@ -6323,7 +6344,8 @@ function refreshMrjPlayerProfile() {
         profileUsername: username,
         profileUsernameInfo: username,
         profileEmail: currentEmail || "---",
-        profilePlayerId: currentPlayerId || "---"
+        profilePlayerId: currentPlayerId || "---",
+        profilePlayerIdInfo: currentPlayerId || "---"
     };
     Object.entries(values).forEach(([id, value]) => {
         const node = document.getElementById(id);
@@ -6381,6 +6403,63 @@ function refreshMrjPlayerProfile() {
     const status = document.getElementById("profileDataStatus");
     if (status) status.textContent = player ? "Estatistik mete ajou · " + (leaderboardPeriod === "all" ? "Tout tan" : "Peryòd klasman an") : "Estatistik yo ap tann done klasman ofisyèl yo.";
 }
+
+let flashRenamePending=false,flashRenameTimer=null;
+function flashRenameSetBusy(busy){
+    flashRenamePending=busy;
+    const button=document.getElementById("flashRenameSave");
+    if(button){button.disabled=busy;button.textContent=busy?"Enregistrement…":"Enregistrer";}
+}
+function openFlashRename(){
+    if(!accountConnected){showAccountMessage("Konekte sou kont ou pou chanje pseudo ou.",false);return;}
+    const dialog=document.getElementById("flashRenameDialog"),input=document.getElementById("flashRenameInput"),status=document.getElementById("flashRenameStatus");
+    if(!dialog||dialog.open)return;
+    input.value=currentUsername||"";
+    status.textContent=flashRenamePending?"Ap tann repons sèvè a…":"";
+    status.className="";
+    dialog.showModal();
+    input.focus();input.select();
+}
+function flashRenameResult(data){
+    if(String(data.player_id)!==String(currentPlayerId))return;
+    if(data.type==="change_username_result"){
+        clearTimeout(flashRenameTimer);flashRenameTimer=null;flashRenameSetBusy(false);
+    }
+    const status=document.getElementById("flashRenameStatus"),footer=document.getElementById("profileNameStatus"),dialog=document.getElementById("flashRenameDialog");
+    if(data.success&&data.username){
+        currentUsername=data.username;
+        for(const player of leaderboardPlayers)if(String(player.player_id)===String(currentPlayerId))player.username=currentUsername;
+        if(flashLeaderboardSelf&&String(flashLeaderboardSelf.player_id)===String(currentPlayerId))flashLeaderboardSelf.username=currentUsername;
+        updateAccountDisplay();refreshDashboardUser();refreshMrjPlayerProfile();
+        if(document.getElementById("rankingScreen")?.classList.contains("active")&&socket?.readyState===WebSocket.OPEN)loadPlayerLeaderboard(leaderboardPeriod);
+        if(footer)footer.textContent=data.message||"Pseudo ou chanje avèk siksè.";
+        if(dialog?.open){dialog.close();}
+    }else if(status){
+        let msg=data.message||"Chanjman an pa reyisi.";
+        if(data.next_allowed_at){const next=new Date(data.next_allowed_at);if(!Number.isNaN(next.getTime()))msg+=" Pwochen chanjman: "+next.toLocaleDateString("fr-FR")+".";}
+        status.textContent=msg;status.className="royal-error";
+    }
+}
+["profileNameEdit","profileEditPrimary","profileIdentityAction"].forEach(id=>document.getElementById(id)?.addEventListener("click",openFlashRename));
+["flashRenameClose","flashRenameCancel"].forEach(id=>document.getElementById(id)?.addEventListener("click",()=>document.getElementById("flashRenameDialog")?.close()));
+document.getElementById("flashRenameForm")?.addEventListener("submit",event=>{
+    event.preventDefault();
+    if(flashRenamePending)return;
+    const input=document.getElementById("flashRenameInput"),status=document.getElementById("flashRenameStatus"),name=input.value.trim();
+    status.className="royal-error";
+    if(!/^[A-Za-z0-9_]{3,50}$/.test(name)){status.textContent="Pseudo a dwe gen 3–50 karaktè: lèt, chif oswa _.";return;}
+    if(name===currentUsername){status.textContent="Se deja pseudo ou genyen an.";return;}
+    if(!accountConnected||!socket||socket.readyState!==WebSocket.OPEN){status.textContent="Sèvè a pa konekte. Eseye ankò apre rekoneksyon.";return;}
+    status.className="";status.textContent="Ap sove nouvo pseudo a…";flashRenameSetBusy(true);
+    try{socket.send(JSON.stringify({type:"change_username",username:name}));}
+    catch(e){flashRenameSetBusy(false);status.textContent="Koneksyon koupe. Eseye ankò.";return;}
+    flashRenameTimer=setTimeout(()=>{flashRenameSetBusy(false);status.textContent="Sèvè a poko reponn. Rekonekte epi verifye pseudo ou anvan ou eseye ankò.";status.className="royal-error";},15000);
+});
+document.getElementById("profileMenuTop")?.addEventListener("click",()=>document.getElementById("profileRoyalSpace")?.scrollIntoView({behavior:"smooth",block:"start"}));
+document.getElementById("profilePhotoAction")?.addEventListener("click",()=>openMrjAvatarPicker());
+document.getElementById("profileAwardsAction")?.addEventListener("click",()=>document.getElementById("profileBadges")?.scrollIntoView({behavior:"smooth",block:"start"}));
+document.getElementById("profileHistoryAction")?.addEventListener("click",()=>{const archive=document.getElementById("gomokuVictoryArchive");if(archive){archive.open=true;archive.scrollIntoView({behavior:"smooth",block:"start"});window.requestPlayerMatchHistory?.();}});
+document.getElementById("profileSecurityAction")?.addEventListener("click",()=>{if(!accountConnected)return;showScreen("accountScreen");openPasswordReset();document.getElementById("resetEmail").value=currentEmail||"";});
 
 let mrjPendingAvatarImage=null;
 function closeMrjAvatarEditor(){const modal=document.getElementById("profileAvatarModal");if(modal)modal.hidden=true;mrjPendingAvatarImage=null;const editor=document.getElementById("mrjAvatarPhotoEditor");if(editor)editor.hidden=true;const gallery=document.getElementById("mrjAvatarGallery");if(gallery)gallery.hidden=false;}
@@ -6465,6 +6544,8 @@ document.querySelectorAll("[data-profile-nav]").forEach(function(button) {
             item.classList.toggle("active", item === button);
         });
         const target = button.dataset.profileNav;
+        if(target==="home"){showAccountMenu();return;}
+        if(target==="play"){document.getElementById("accountOnlineBtn")?.click();return;}
         if (target === "ranking") {
             document.getElementById("dashboardRankingBtn")?.click();
             return;
@@ -6516,6 +6597,7 @@ document.getElementById("logoutBtn").addEventListener("click", function() {
     currentPlayerId = null;
     currentUsername = null;
     currentEmail = null;
+    clearTimeout(flashRenameTimer);flashRenameTimer=null;flashRenameSetBusy(false);document.getElementById("profileNameStatus").textContent="";
     accountToken = null;
     accountRequestInProgress = false;
     document.getElementById("registerUsername").value = "";
@@ -7564,6 +7646,7 @@ function connectServer(callback) {
                     return;
                 }
 
+                if (data.type === "change_username_result" || data.type === "username_changed") { flashRenameResult(data); return; }
                 if (data.type === "update_avatar_result") {
                     const status=document.getElementById("profileAvatarUploadStatus");
                     if(status) status.textContent=data.message || (data.success ? "Foto sove." : "Upload la pa reyisi.");
@@ -12833,6 +12916,101 @@ el("fcFooterAbout2")?.addEventListener("click",()=>{if(typeof showScreen==="func
 @media(max-width:760px){#rankingScreen .fla-variant{width:calc(100% - 16px);margin:8px auto 18px}}
 @media(max-width:520px){#rankingScreen .fla-variant{width:calc(100% - 10px)}#rankingScreen .fla-runner-group.one-runner{grid-template-columns:minmax(0,1fr)}#rankingScreen .fla-runner .fla-grade .flash-grade-name{font-size:9px}#rankingScreen .fla-variant .fla-reload{min-width:40px}}
 
+</style>
+
+<style id="flash-royal-profile">
+#profileScreen.mrj-profile-screen{--royal-gold:#d7b36d;max-width:940px;width:min(940px,100%);margin:18px auto;padding:0;border:0;border-radius:20px;background:#101112;color:#f5f1e9;box-shadow:none;box-sizing:border-box}
+#profileScreen .mrjp-shell{--p-line:#50412b;--p-muted:#bcb5a6;max-width:940px;padding:0 0 16px;border:1px solid #3a3428;border-radius:20px;background:#101112;box-shadow:0 18px 52px #0006;overflow:hidden}
+#profileScreen .mrjp-topbar{min-height:64px;background:#101112;border-color:#393225;padding:14px 22px}
+#profileScreen .mrjp-brand{font-size:18px;letter-spacing:1px;color:#f1d69d;font-weight:850}
+#profileScreen .mrjp-brand b,#profileScreen .mrjp-brand-icon{color:#d7b36d}
+#profileScreen .mrjp-top-actions{gap:8px}
+#profileScreen .mrjp-home{width:36px;height:36px;padding:0;border:1px solid #51452e;background:#22201b;color:#e0c388;border-radius:9px;font-size:18px;box-shadow:none}
+#profileScreen .mrjp-hero{display:flex;flex-direction:column;align-items:center;gap:13px;margin:18px 20px 14px;padding:24px;border:1px solid #80643b;border-radius:17px;background:radial-gradient(ellipse at 50% 0,#3c3221 0,transparent 55%),#1d1c18;box-shadow:0 10px 28px #0004;text-align:center}
+#profileScreen .mrjp-avatar-wrap{width:100px;margin:0}
+#profileScreen .mrjp-crown,#profileScreen .mrjp-avatar-ring,#profileScreen .mrjp-rank-ribbon{display:none}
+#profileScreen .mrjp-avatar{width:90px;height:90px;margin:0 auto;border:2px solid #e7c17b;background:#3a3325;color:#e7c17b;font-size:39px;box-shadow:0 0 0 5px #d7b36d13;cursor:pointer}
+#profileScreen .mrjp-avatar-upload{width:29px;height:29px;right:0;bottom:0;border:1px solid #f1d19b;background:#3b3224;color:#f5daa1;font-size:12px}
+#profileScreen .mrjp-identity{min-width:0;width:100%;text-align:center}
+#profileScreen .mrjp-eyebrow{display:none}
+#profileScreen .royal-name-line{display:flex;justify-content:center;align-items:center;gap:9px;max-width:100%;margin:0 0 4px}
+#profileScreen .royal-name-line h1{font-size:clamp(24px,4.6vw,36px);line-height:1.16;color:#f5f1e9;min-width:0;overflow-wrap:anywhere;margin:0}
+#profileScreen .royal-pencil{flex:0 0 34px;width:34px;height:34px;min-width:0;padding:0;display:grid;place-items:center;font-size:22px;line-height:1;background:#2a261e;border:1px solid #655130;border-radius:9px;color:#e7c17b;box-shadow:none;cursor:pointer}
+#profileScreen .mrjp-name-level{background:#27231b;border-color:#76603b;margin:6px 0;color:#e7c17b}
+#profileScreen .mrjp-name-level>.mrjp-rank-title{color:#e7c17b}
+#profileScreen .mrjp-rank-code{background:#2b261c;border-color:#745b37;box-shadow:none;padding:0 4px}
+#profileScreen .mrjp-identity p{font-size:12px;color:#c7bead}
+#profileScreen .mrjp-idline{margin:10px 0 0;padding:0;border:0;color:#a39b8a;font-size:10px}
+#profileScreen .mrjp-idline strong{font-size:11px;color:#d2c6af}
+#profileScreen .mrjp-rating-card{background:transparent;border:0;padding:2px 0 0;text-align:center}
+#profileScreen .mrjp-rating-card>small{color:#bcb5a6;font-size:10px;letter-spacing:1.2px}
+#profileScreen .mrjp-rating-card>strong{color:#e7c17b;font-size:clamp(33px,6vw,43px);line-height:1.05;margin:7px 0 2px;font-weight:850}
+#profileScreen .mrjp-rating-caption{color:#b3a68f;font-size:11px}
+#profileScreen .royal-primary{width:100%;max-width:460px;min-height:45px;margin:3px 0 0;padding:11px 18px;border:1px solid #edca88;border-radius:9px;background:#d7b36d;color:#191711;font-size:14px;font-weight:800;box-shadow:none;cursor:pointer;text-transform:none}
+#profileScreen .royal-primary:hover{background:#edd099}
+#profileScreen .royal-name-status{margin:0;color:#9fdeb2;font-size:12px;line-height:1.35}
+#profileScreen .royal-name-status:empty{display:none}
+#profileScreen .mrjp-stats{margin:0 20px 14px;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#profileScreen .mrjp-stat{min-height:96px;background:#1c1d1e;border:1px solid #37342b;border-radius:11px;padding:12px 8px;box-shadow:none}
+#profileScreen .mrjp-stat>span{font-size:16px;opacity:.8}
+#profileScreen .mrjp-stat>strong{color:#e6c17f;font-size:26px;margin:4px 0;line-height:1.05}
+#profileScreen .mrjp-stat>small{color:#bcb5a6;font-size:9px;letter-spacing:.25px}
+#profileScreen .mrjp-panel{background:#1c1d1e;border:1px solid #39352d;margin:0 20px 14px;padding:16px;border-radius:12px;box-shadow:none;text-align:left}
+#profileScreen .mrjp-panel h2{font-size:16px;color:#f5f1e9}
+#profileScreen .mrjp-panel-head p,#profileScreen .mrjp-info-row span,#profileScreen .mrjp-info-note,#profileScreen .mrjp-badge-item small,#profileScreen .mrjp-chart-empty small,#profileScreen .mrjp-match-empty small{color:#bcb5a6}
+#profileScreen .mrjp-section-icon,#profileScreen .mrjp-badge-item>span{background:#332c20;color:#d7b36d}
+#profileScreen .mrjp-chart-empty,#profileScreen .mrjp-match-empty,#profileScreen .mrjp-badge-item{background:#171819;border-color:#514630}
+#profileScreen .mrjp-chart-symbol,#profileScreen .mrjp-data-tag{color:#d7b36d}
+#profileScreen .mrjp-data-tag{border-color:#5c4b2f}
+#profileScreen .mrjp-outline-btn,#profileScreen .mrjp-back{background:#29251c;border-color:#655234;color:#ebd3a2;box-shadow:none}
+#profileScreen .royal-space{padding:16px}
+#profileScreen .royal-space h2{margin:0 0 8px}
+#profileScreen .royal-space-row{display:flex;align-items:center;gap:12px;width:100%;min-height:45px;border:0;border-bottom:1px solid #353229;border-radius:0;background:transparent;padding:9px 0;color:#f0ebe2;text-align:left;box-shadow:none;font-size:13px;text-transform:none;cursor:pointer}
+#profileScreen .royal-space-row:last-child{border-bottom:0}
+#profileScreen .royal-space-row>span:first-child{width:24px;text-align:center;color:#dfbe7d;font-size:20px}
+#profileScreen .royal-space-row strong{font-size:13px;font-weight:600}
+#profileScreen .royal-chevron{margin-left:auto;color:#988b70;font-size:24px}
+#profileScreen .royal-space-row:hover{color:#e7c17b}
+#profileScreen #gomokuVictoryArchive{margin:0 20px 14px!important;padding:14px!important;border:1px solid #443b2b!important;background:#1c1d1e!important;color:#f4eee1!important}
+#profileScreen #gomokuVictoryArchive p{color:#bcb5a6!important}
+#profileScreen .mrjp-bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr));background:#171819;border-color:#37342b;border-radius:12px}
+#profileScreen .mrjp-bottom-nav button{color:#a9a293;border-right-color:#37342b;background:transparent;box-shadow:none;text-transform:none}
+#profileScreen .mrjp-bottom-nav button.active{color:#edcf91;background:#2c271e;box-shadow:inset 0 2px #d7b36d}
+#profileScreen .mrjp-footer{color:#aaa18f}
+#profileScreen button:focus-visible,#flashRenameDialog button:focus-visible,#flashRenameDialog input:focus-visible{outline:2px solid #e7c17b;outline-offset:3px}
+#flashRenameDialog{width:min(430px,calc(100vw - 28px));max-width:100%;margin:auto;padding:20px;border:1px solid #9e7f46;border-radius:16px;background:#1c1d1e;color:#f5f1e9;box-shadow:0 20px 70px #000a;box-sizing:border-box;font:inherit}
+#flashRenameDialog::backdrop{background:#050505b5;backdrop-filter:blur(4px)}
+#flashRenameDialog form{display:grid;gap:12px}
+#flashRenameDialog .royal-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#flashRenameDialog h2{color:#e7c17b;margin:0;font-size:21px}
+#flashRenameDialog p{margin:3px 0 0;color:#bbb4a5;font-size:12px;line-height:1.45}
+#flashRenameDialog label{font-size:13px;font-weight:700;color:#f5f1e9}
+#flashRenameDialog input{width:100%;box-sizing:border-box;background:#111214;color:#f5f1e9;border:1px solid #645234;border-radius:9px;padding:12px;font:inherit;min-height:45px}
+#flashRenameDialog small{color:#bcb5a6;font-size:11px}
+#flashRenameDialog .royal-dialog-note{font-size:12px;line-height:1.5;color:#d6c9ad;background:#332b1e;border:1px solid #54462e;border-radius:9px;padding:12px}
+#flashRenameDialog .royal-dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#flashRenameDialog button{border:1px solid #645234;border-radius:9px;background:#27241d;color:#ecd5a4;padding:11px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:none;text-transform:none;min-width:0}
+#flashRenameDialog #flashRenameClose{font-size:22px;width:34px;height:34px;line-height:1;padding:0}
+#flashRenameDialog #flashRenameSave{background:#d7b36d;border-color:#d7b36d;color:#191711}
+#flashRenameDialog #flashRenameSave:disabled{opacity:.55;cursor:wait}
+#flashRenameDialog #flashRenameStatus:empty{display:none}
+#flashRenameDialog #flashRenameStatus.royal-error{color:#f1a09b}
+@media(max-width:760px){
+ #profileScreen.mrj-profile-screen{margin:9px auto;padding:0;width:100%;border-radius:14px}
+ #profileScreen .mrjp-shell{border-radius:14px}
+ #profileScreen .mrjp-topbar{padding:11px 13px;min-height:54px}
+ #profileScreen .mrjp-brand{font-size:15px;letter-spacing:.55px}
+ #profileScreen .mrjp-brand-icon{font-size:22px}
+ #profileScreen .mrjp-hero{margin:12px 10px;padding:19px 14px;gap:11px}
+ #profileScreen .mrjp-avatar-wrap{width:88px}
+ #profileScreen .mrjp-avatar{width:78px;height:78px;font-size:34px}
+ #profileScreen .mrjp-stats{margin:0 10px 12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #profileScreen .mrjp-stat{min-height:84px;padding:11px 6px}
+ #profileScreen .mrjp-panel,#profileScreen #gomokuVictoryArchive{margin:0 10px 12px!important;padding:13px!important}
+ #profileScreen .mrjp-bottom-nav{margin:12px 10px 0}
+ #profileScreen .mrjp-bottom-nav button small{font-size:9px}
+ #profileScreen .mrjp-panel-head{flex-wrap:wrap}
+}
 </style>
 </body>
 </html>
