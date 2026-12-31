@@ -27,6 +27,8 @@ jobs:
           mkdir -p /tmp/flash-origin-test
           javac -d /tmp/flash-origin-test app/src/main/java/com/flashdengames/preview/OriginPolicy.java tests/OriginPolicyTest.java
           java -cp /tmp/flash-origin-test com.flashdengames.preview.OriginPolicyTest
+      - name: Set up Android command line tools
+        uses: android-actions/setup-android@v3
       - name: Install Android SDK
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Compile private debug preview
