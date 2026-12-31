@@ -31,7 +31,7 @@ import java.util.List;
 
 /**
  * Private validation client for the owner's actual Vercel site.
- * No local replacement games, JS injection, native bridge, or ad requests.
+ * No local replacement games, native bridge, or ad requests.
  * No changes to production website or APIs. Not a Play-ready build.
  */
 public final class MainActivity extends Activity {
@@ -195,7 +195,18 @@ public final class MainActivity extends Activity {
     @Override protected void onResume() {super.onResume();if(web!=null)web.onResume();}
     @Override protected void onPause() {if(web!=null)web.onPause();CookieManager.getInstance().flush();super.onPause();}
     @Override public void onBackPressed() {
-        if(web!=null && web.canGoBack())web.goBack();else super.onBackPressed();
+        // Public Flash screens use in-page navigation, not browser history.
+        // Delegate only to the page's own existing Back button on the verified origin.
+        final WebView current=web;
+        if(current==null || !OriginPolicy.trusted(current.getUrl())) { browserBack(); return; }
+        current.evaluateJavascript("(function(){var b=document.querySelector('#accountScreen.active #accountBack,#aboutScreen.active #aboutBack');"
+                +"if(b && b.getClientRects().length){b.click();return true;}return false;})()", value -> {
+            if(web!=current || isFinishing() || isDestroyed())return;
+            if(!"true".equals(value))browserBack();
+        });
+    }
+    private void browserBack() {
+        if(web!=null && web.canGoBack()) web.goBack(); else super.onBackPressed();
     }
     @Override protected void onDestroy() {
         denyMedia();
