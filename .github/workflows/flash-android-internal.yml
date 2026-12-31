@@ -21,8 +21,6 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
-      - name: Install Android SDK
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Verify game assets
         run: |
           node --check flash-android/app/src/main/assets/games.js
@@ -36,6 +34,10 @@ jobs:
           npm install --no-save --package-lock=false playwright@1.55.0
           npx playwright install --with-deps chromium
           node tests/smoke.cjs
+      - name: Set up Android command-line tools
+        uses: android-actions/setup-android@v4
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Build debug APK and unsigned release bundle
         working-directory: flash-android
         run: gradle --no-daemon :app:assembleDebug :app:bundleRelease
