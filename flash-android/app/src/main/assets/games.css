@@ -1,0 +1,340 @@
+
+/* Flash Games HUB */
+.mrjg-screen{width:min(1100px,100%);margin:0 auto;padding:22px 14px;color:#f8fafc;text-align:left}
+.mrjg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.mrjg-head h1{margin:0;color:#f5bd32;font-size:clamp(25px,4vw,36px)}
+.mrjg-head p{margin:5px 0 0;color:#9fb1c8}
+.mrjg-back{border:1px solid #38506d;border-radius:10px;background:#14243a;color:#fff;padding:10px 14px;cursor:pointer}
+.mrjg-section-title{font-size:17px;color:#f5bd32;margin:22px 0 10px}
+.mrjg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:13px}
+.mrjg-card{min-height:150px;border:1px solid #234365;border-radius:15px;padding:17px;background:linear-gradient(145deg,#10233a,#081322);color:#fff;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:7px;cursor:pointer}
+.mrjg-card:hover{border-color:#f5bd32;transform:translateY(-2px)}
+.mrjg-card:disabled{opacity:.48;cursor:not-allowed;transform:none}
+.mrjg-card .emoji{font-size:30px}
+.mrjg-card strong{font-size:17px}
+.mrjg-card small{color:#a9bad0;line-height:1.4}
+.mrjg-tag{font-size:10px;font-weight:800;letter-spacing:.07em;color:#f5bd32;border:1px solid #725a25;border-radius:30px;padding:4px 8px}
+.mrjg-play{margin-top:18px;padding:18px;border:1px solid #234365;border-radius:16px;background:#081322}
+.mrjg-play h2{margin:0 0 8px;color:#f5bd32}
+.mrjg-muted{color:#a9bad0}
+.mrjg-controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.mrjg-controls button,.mrjg-primary{border:1px solid #a17c28;border-radius:9px;background:#273449;color:#fff;padding:10px 14px;font-weight:700;cursor:pointer}
+.mrjg-primary{background:#8a6517}
+.mrjg-status{min-height:26px;color:#f5bd32;font-weight:700;margin:8px 0}
+.mrjg-board{display:grid;gap:7px;width:min(100%,420px);margin:14px auto}
+.mrjg-tic{grid-template-columns:repeat(3,1fr)}
+.mrjg-tic button{aspect-ratio:1;border:1px solid #52647b;border-radius:12px;background:#14243a;color:#f5bd32;font-size:clamp(38px,10vw,64px);font-weight:900;cursor:pointer}
+.mrjg-tic button:disabled{cursor:default}
+.mrjg-2048{grid-template-columns:repeat(4,1fr);padding:9px;border-radius:12px;background:#34445a}
+.mrjg-2048 div{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;background:#17263a;font-size:clamp(18px,4vw,27px);font-weight:900;color:#fff}
+.mrjg-memory{grid-template-columns:repeat(4,1fr);max-width:460px}
+.mrjg-memory button{aspect-ratio:1;border:1px solid #52647b;border-radius:10px;background:#172b45;color:#fff;font-size:clamp(22px,6vw,36px);cursor:pointer}
+.mrjg-memory button.matched{background:#174b39;border-color:#3b9c70}
+.mrjg-note{font-size:12px;color:#91a5c1;margin-top:12px}
+@media(max-width:520px){.mrjg-screen{padding:16px 8px}.mrjg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mrjg-card{min-height:142px;padding:12px}.mrjg-play{padding:12px}}
+
+
+.mrjg-snake{width:min(100%,430px);aspect-ratio:1;display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px;padding:7px;margin:14px auto;border-radius:12px;background:#26364a;touch-action:manipulation}
+.mrjg-snake i{display:block;min-width:0;aspect-ratio:1;border-radius:3px;background:#101d2d}
+.mrjg-snake i.snake-head{background:#f5bd32;border-radius:5px;box-shadow:0 0 8px #f5bd3280}
+.mrjg-snake i.snake-body{background:#3aa879}
+.mrjg-snake i.snake-food{display:grid;place-items:center;background:#101d2d;font-style:normal;font-size:clamp(8px,2vw,16px)}
+.mrjg-snake-controls{justify-content:center}
+.mrjg-snake-controls span{display:flex;gap:8px}
+.mrjg-snake-controls button{min-width:48px;min-height:44px;font-size:20px}
+
+
+/* Snake: polished arcade presentation */
+.snake-intro{max-width:620px;margin:0 auto 14px;text-align:center;color:#a9bad0}
+.snake-intro p{margin:0;line-height:1.55}
+.snake-toolbar{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0;color:#dbe7f5;font-weight:700}
+.snake-level{min-width:145px;padding:10px 14px;border:1px solid #b78b2d;border-radius:10px;background:#14243a;color:#fff;font:inherit;cursor:pointer}
+.snake-stats{width:min(100%,430px);margin:0 auto 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.snake-stats>div{padding:10px 8px;border:1px solid #29425f;border-radius:11px;background:linear-gradient(145deg,#152a43,#0d1b2c);text-align:center}
+.snake-stats small{display:block;color:#9fb1c8;font-size:10px;letter-spacing:.09em;font-weight:800}
+.snake-stats strong{display:block;margin-top:4px;color:#f5bd32;font-size:22px;font-variant-numeric:tabular-nums}
+.mrjg-snake{width:min(100%,430px);aspect-ratio:1;display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px;padding:8px;margin:14px auto;border:1px solid #3a506b;border-radius:15px;background:linear-gradient(145deg,#20354d,#142438);box-shadow:0 14px 36px #0005;touch-action:none;user-select:none}
+.mrjg-snake i{display:block;min-width:0;aspect-ratio:1;border-radius:3px;background:#0c1928}
+.mrjg-snake i.snake-head{background:#ffe08a;border-radius:5px;box-shadow:0 0 10px #f5bd32aa}
+.mrjg-snake i.snake-body{background:linear-gradient(145deg,#45c18a,#20815e);border-radius:4px}
+.mrjg-snake i.snake-food{display:grid;place-items:center;background:#0c1928;color:#ff6464;font-size:clamp(9px,2.1vw,17px);font-style:normal;text-shadow:0 0 9px #ff6464}
+.snake-message{min-height:25px;text-align:center;color:#f5bd32;font-weight:700;margin:9px auto}
+.snake-actions{justify-content:center}
+.snake-actions button{min-width:130px}
+.mrjg-snake-controls{justify-content:center;align-items:center}
+.mrjg-snake-controls span{display:flex;gap:8px}
+.mrjg-snake-controls button{min-width:50px;min-height:46px;font-size:21px;touch-action:manipulation}
+.snake-help{text-align:center}
+@media(max-width:520px){.snake-stats strong{font-size:19px}.mrjg-snake{gap:1px;padding:5px;border-radius:10px}.mrjg-snake-controls button{min-width:54px;min-height:48px}}
+
+/* On-screen analog joystick for Snake */
+.snake-joystick-wrap{display:flex;flex-direction:column;align-items:center;gap:7px;margin:18px auto 14px;color:#a9bad0;text-align:center}
+.snake-joystick-label{font-size:11px;font-weight:900;letter-spacing:.18em;color:#f5bd32}
+.snake-joystick{position:relative;width:154px;height:154px;border-radius:50%;border:2px solid #526780;background:radial-gradient(circle at 35% 30%,#314761,#142338 72%);box-shadow:inset 0 4px 18px #0008,0 8px 22px #0005;touch-action:none;user-select:none;cursor:grab}
+.snake-joystick:before,.snake-joystick:after{content:"";position:absolute;background:#71849b55}
+.snake-joystick:before{width:1px;height:76%;left:50%;top:12%}
+.snake-joystick:after{height:1px;width:76%;top:50%;left:12%}
+.snake-joystick-cross{position:absolute;inset:18%;border:1px dashed #71849b55;border-radius:50%}
+.snake-joystick-knob{position:absolute;left:50%;top:50%;width:62px;height:62px;border-radius:50%;transform:translate(-50%,-50%);background:linear-gradient(145deg,#f8d77b,#c58b20);border:3px solid #ffe6a3;box-shadow:0 5px 14px #0008,inset 0 2px 5px #fff8;display:grid;place-items:center;pointer-events:none}
+.snake-joystick-knob span{width:19px;height:19px;border-radius:50%;background:#7a5014;box-shadow:inset 0 2px 4px #0006}
+@media(max-width:520px){.snake-joystick{width:142px;height:142px}.snake-joystick-knob{width:58px;height:58px}}
+
+
+/* Nokia-inspired Snake: seamless wall wrap and smooth snake artwork */
+.mrjg-snake{position:relative;display:block;overflow:hidden;padding:0;gap:0;border:1px solid #55704b;background-color:#182b22;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px),radial-gradient(ellipse at 50% 40%,#284432,#13251d 80%);background-size:calc(100% / 18) calc(100% / 18),calc(100% / 18) calc(100% / 18),100% 100%;}
+.snake-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}
+.snake-outline{fill:none;stroke:#102a1b;stroke-width:1.02;stroke-linecap:round;stroke-linejoin:round;}
+.snake-body-art{fill:none;stroke:#3ebd68;stroke-width:.78;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 .06px .08px #06150c);}
+.snake-head-shape{fill:#64d77d;stroke:#17643a;stroke-width:.13;}
+.snake-eye{fill:#fff;stroke:#12351f;stroke-width:.035;}
+.snake-pupil{fill:#102318;}
+.snake-tongue{fill:none;stroke:#f04c58;stroke-width:.075;stroke-linecap:round;stroke-linejoin:round;}
+.snake-apple circle{fill:#f34c4c;stroke:#8d2028;stroke-width:.07;}
+.snake-apple path{fill:none;stroke:#9a5c2a;stroke-width:.07;stroke-linecap:round;}
+.snake-apple ellipse{fill:#7ed45a;stroke:#347c39;stroke-width:.035;}
+
+
+/* Snake refresh: vivid emerald body, premium forest board and crisp food feedback */
+.mrjg-snake{
+ border:1px solid #4edb91;
+ background-color:#071d19;
+ background-image:
+  linear-gradient(#8dffba12 1px,transparent 1px),
+  linear-gradient(90deg,#8dffba12 1px,transparent 1px),
+  radial-gradient(ellipse at 50% 42%,#1d5940 0%,#103629 56%,#071b17 100%);
+ box-shadow:0 0 0 1px #0b3828,0 16px 42px #0008,inset 0 0 35px #020c09aa;
+}
+.snake-outline{stroke:#062b1b;stroke-width:1.08;filter:drop-shadow(0 0 .12px #000);}
+.snake-body-art{
+ stroke:#21a85b;stroke-width:.84;stroke-linecap:round;stroke-linejoin:round;
+ filter:drop-shadow(0 0 .12px #a4ffc0) drop-shadow(0 .08px .12px #03140c);
+}
+.snake-head-shape{fill:#8af5a4;stroke:#08743b;stroke-width:.13;filter:drop-shadow(0 0 .1px #d2ffe0);}
+.snake-eye{fill:#fff;stroke:#07552c;stroke-width:.04;}
+.snake-pupil{fill:#062516;}
+.snake-tongue{stroke:#ff5268;stroke-width:.085;}
+.snake-apple circle{fill:#ff405b;stroke:#a91135;stroke-width:.075;filter:drop-shadow(0 0 .12px #ff9aab);}
+.snake-apple ellipse{fill:#9bf06a;stroke:#3d963c;stroke-width:.04;}
+.snake-message{color:#8af5b0;text-shadow:0 0 12px #21a85b55;}
+.snake-stats>div{border-color:#28684b;background:linear-gradient(145deg,#123b2b,#0a211a);}
+.snake-stats strong{color:#8af5b0;}
+.snake-joystick-label{color:#8af5b0;}
+.snake-level{border-color:#34885c;}
+
+/* MR JERY Temple Run premium presentation */
+.mrjg-runner{display:block;width:min(100%,900px);height:auto;aspect-ratio:900/560;margin:14px auto;border:1px solid #b58a4c;border-radius:16px;background:#16382c;box-shadow:0 18px 46px #0008;touch-action:none;user-select:none}
+.temple-canvas{border:2px solid #b99152;box-shadow:0 0 0 1px #4d3823,0 18px 48px #0009}
+.temple-hud{max-width:900px}
+.temple-hud>span{display:flex;flex-direction:column;gap:4px;align-items:center;font-size:10px;letter-spacing:.12em;color:#c7b58e}
+.temple-hud b{font-size:22px;letter-spacing:0;color:#f4cb78}
+.runner-controls{justify-content:center}
+.runner-controls button{min-width:92px}
+#templeStart{background:linear-gradient(145deg,#bd8b3e,#79501f);border-color:#e2bd78;color:#fff7e6}
+#templeLeft,#templeRight,#templeJump,#templeSlide{background:linear-gradient(145deg,#293d32,#14241e);border-color:#806b45}
+
+
+/* Immersive MR JERY endless runners */
+.immersive-runner{
+ width:min(100%,960px);
+ aspect-ratio:8/5;
+ border:2px solid #d2a653;
+ border-radius:18px;
+ background:#153d36;
+ box-shadow:0 0 0 1px #4b351d,0 22px 55px #000a,inset 0 0 30px #0005;
+ touch-action:none;
+}
+.runner-stats.temple-hud{
+ display:flex;justify-content:center;gap:clamp(18px,5vw,64px);
+ margin:14px auto 10px;padding:12px 16px;
+ border:1px solid #75572c;border-radius:14px;
+ background:linear-gradient(120deg,#14271f,#263326 55%,#14271f);
+ box-shadow:0 8px 22px #0005;
+}
+.runner-stats.temple-hud>span{display:flex;flex-direction:column;gap:4px;align-items:center;font-size:10px;letter-spacing:.14em;color:#d5c49d}
+.runner-stats.temple-hud b{font-size:clamp(18px,3vw,25px);letter-spacing:0;color:#ffda7d;text-shadow:0 2px 10px #d18b2e55}
+#irStart{background:linear-gradient(145deg,#e5b85c,#86521c);border:1px solid #ffdf91;color:#fff8e7;box-shadow:0 5px 14px #0005}
+#irLeft,#irRight,#irJump,#irSlide{background:linear-gradient(145deg,#304d46,#142820);border-color:#8d7548}
+@media(max-width:600px){
+ .immersive-runner{border-radius:10px}
+ .runner-stats.temple-hud{gap:12px;padding:9px 5px}
+ .runner-stats.temple-hud>span{font-size:8px}
+ .runner-controls button{min-width:calc(33.333% - 8px);padding:10px 7px;font-size:12px}
+}
+
+
+/* Real 3D Temple Run scene */
+.mrj-temple3d{
+ position:relative;width:min(100%,1080px);height:clamp(360px,62vw,620px);min-height:360px;
+ margin:10px auto 14px;overflow:hidden;border:2px solid #c59a50;border-radius:16px;
+ background:linear-gradient(#829b78,#203d29);box-shadow:0 18px 48px #000b,0 0 0 1px #4b351d;
+ touch-action:none;isolation:isolate
+}
+.mrj-temple3d canvas{display:block;width:100%;height:100%;outline:0;touch-action:none}
+.mrj-3d-loading,.mrj-3d-error{
+ position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ padding:28px;text-align:center;color:#f8e9c5;font-weight:900;letter-spacing:.12em;
+ background:radial-gradient(ellipse at center,#38563d,#0c2118 78%)
+}
+.mrj-3d-error{letter-spacing:0;line-height:1.6;color:#ffd7b3}
+#irStart:disabled{opacity:.55;cursor:wait}
+@media(max-width:600px){
+ .mrj-temple3d{height:440px;min-height:340px;border-radius:10px}
+}
+
+/* Wide-screen landscape layout for Temple Run */
+.mrj-temple3d{
+ width:min(100%,1200px);
+ aspect-ratio:16/9;
+ height:auto;
+ min-height:0;
+ max-height:680px;
+ margin:10px auto 14px;
+ overflow:hidden;
+}
+.mrj-temple3d:fullscreen{
+ width:100vw;
+ height:100vh;
+ max-width:none;
+ max-height:none;
+ aspect-ratio:auto;
+ margin:0;
+ border:0;
+ border-radius:0;
+}
+.mrj-temple3d:fullscreen canvas{width:100%;height:100%}
+@media(max-width:700px){
+ .mrj-temple3d{width:100%;aspect-ratio:16/9;height:auto;min-height:0}
+ .mrj-temple3d:fullscreen{width:100vw;height:100vh}
+}
+
+/* MR JERY Jungle Quest: original 2D side-scrolling adventure */
+.ariana-hud{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:12px auto;padding:10px;border:1px solid #247b78;border-radius:12px;background:#082d32;color:#d4f8e9}
+.ariana-hud span{font-size:11px;letter-spacing:.06em}.ariana-hud b{color:#ffdc69;font-size:17px;margin-left:4px}
+.ariana-stage{position:relative;width:100%;max-width:960px;margin:12px auto;border:2px solid #d4ac4f;border-radius:13px;overflow:hidden;background:#075d62;box-shadow:0 14px 36px #0008}
+.ariana-stage canvas,.ariana-stage-3d #aqCanvas{display:block;width:100%;height:100%;aspect-ratio:16/9;touch-action:none}.ariana-stage-3d{aspect-ratio:16/9;min-height:250px;background:#16251b}.ariana-stage-3d #aqCanvas canvas{display:block;width:100%;height:100%}
+.ariana-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#031c1cbd;color:#fff2c5;font-size:clamp(17px,3vw,28px);font-weight:900;text-align:center}
+.ariana-overlay[hidden]{display:none}
+.ariana-overlay button{border:1px solid #ffe29a;border-radius:10px;padding:12px 24px;background:linear-gradient(145deg,#e7b94f,#80531b);color:white;font-weight:900;cursor:pointer}
+.ariana-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:12px auto}
+.ariana-controls button{min-width:68px;min-height:48px;border:1px solid #b98e3c;border-radius:11px;background:linear-gradient(145deg,#254d43,#102c29);color:#fff;font-weight:900;touch-action:none}
+@media(max-width:600px){.ariana-hud{gap:7px;padding:8px}.ariana-hud span{font-size:9px}.ariana-hud b{font-size:14px}.ariana-controls button{flex:1;min-width:0;padding:8px 5px}}
+
+/* Jungle Quest - polished 2D side-scroller inspired by the supplied reference */
+.ariana-stage-2d{position:relative;width:100%;max-width:1180px;aspect-ratio:16/9;min-height:0;margin:12px auto;border:2px solid #b99443;border-radius:12px;overflow:hidden;background:#075d62;box-shadow:0 14px 36px #0009;isolation:isolate}
+.ariana-stage-2d canvas{display:block;width:100%;height:100%;aspect-ratio:16/9;touch-action:none}
+.ariana-stage-2d .aq-hud{position:absolute;z-index:3;left:1.2%;top:2.5%;display:flex;align-items:center;gap:clamp(9px,2vw,28px);padding:8px 13px;border:1px solid #388d91;border-radius:12px;background:linear-gradient(110deg,rgba(3,35,43,.94),rgba(7,58,63,.9));box-shadow:0 4px 12px #001b24a8;color:#e9f7f2;font-size:clamp(8px,1.25vw,15px);font-weight:800;letter-spacing:.035em}
+.ariana-stage-2d .aq-hud b{display:block;color:#fff;font-size:clamp(12px,1.8vw,20px);line-height:1.05}
+.ariana-stage-2d .aq-player span{display:block;color:#ff6076;letter-spacing:2px;font-size:clamp(8px,1.2vw,14px)}
+.ariana-stage-2d .aq-level{margin-left:auto;border:1px solid #3b8a8d;border-radius:9px;padding:4px 10px;background:#06363c;color:#ffdf75;white-space:nowrap}
+.ariana-stage-2d .aq-touch{position:absolute;z-index:4;bottom:3%;display:flex;gap:8px}
+.ariana-stage-2d .aq-left{left:2%}.ariana-stage-2d .aq-right{right:2%}
+.ariana-stage-2d .aq-touch button{width:clamp(38px,5vw,58px);height:clamp(38px,5vw,58px);border:3px solid #d7a83c;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffe17a,#b87a16 65%,#593a12);box-shadow:0 3px 0 #503714,0 0 0 2px #493719;color:#fff8d4;font-size:clamp(16px,2.3vw,25px);font-weight:900;text-shadow:0 2px 3px #54330d;touch-action:none}
+.ariana-stage-2d .ariana-overlay{z-index:8}
+.ariana-stage-2d .ariana-overlay button{min-width:150px}
+@media(max-width:650px){.ariana-stage-2d{width:100%;border-radius:8px}.ariana-stage-2d .aq-hud{gap:7px;padding:5px 7px}.ariana-stage-2d .aq-level{padding:3px 5px}.ariana-stage-2d .aq-touch{bottom:2%}.ariana-stage-2d .aq-touch button{width:36px;height:36px;font-size:15px}}
+
+
+/* =========================================================
+   Flash Elite — PREMIUM BLACK & GOLD GAME HUB
+   ========================================================= */
+#mrjGamesScreen{background:radial-gradient(ellipse at 82% 8%,rgba(170,119,38,.12),transparent 34%),#080d16}
+#mrjGamesScreen .mrjg-screen{width:min(1180px,100%);padding:18px 18px 42px}
+.mrjg-elite-hero{position:relative;isolation:isolate;overflow:hidden;min-height:360px;margin:0 0 28px;padding:25px 30px 18px;border:1px solid rgba(211,166,77,.52);border-radius:22px;background:linear-gradient(112deg,#101a2a 0%,#0a111e 52%,#171b25 100%);box-shadow:0 22px 60px #0008,inset 0 1px #ffffff0b}
+.mrjg-elite-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 45%,rgba(210,161,65,.07)),radial-gradient(circle at 77% 48%,rgba(207,155,57,.2),transparent 29%)}
+.mrjg-hero-top{display:flex;align-items:center;gap:11px;position:relative;z-index:2}
+.mrjg-brand-mark{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#f4d58b,#a66c20);color:#12151b;font-size:21px;font-weight:1000;box-shadow:0 5px 18px #d59c3c44}
+.mrjg-brand-name{display:flex;flex-direction:column;gap:2px;color:#fff;font-size:16px;font-weight:1000;letter-spacing:.08em}
+.mrjg-brand-name b{font-size:9px;color:#d7ad5b;letter-spacing:.2em}
+.mrjg-live{margin-left:auto;display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #40516a;border-radius:99px;color:#b7c4d5;font-size:9px;font-weight:900;letter-spacing:.14em}
+.mrjg-live i{width:7px;height:7px;border-radius:50%;background:#48d69a;box-shadow:0 0 10px #48d69a}
+.mrjg-hero-copy{position:relative;z-index:2;width:min(57%,570px);padding:44px 0 28px}
+.mrjg-hero-kicker{color:#d9b66c;font-size:10px;font-weight:900;letter-spacing:.24em}
+.mrjg-hero-copy h1{margin:12px 0 9px;color:#f7f8fb;font-size:clamp(36px,6vw,68px);line-height:.98;letter-spacing:-.055em;font-weight:1000}
+.mrjg-hero-copy h1 em{color:#e4b85f;font-style:normal;text-shadow:0 5px 28px #d69d3b33}
+.mrjg-hero-copy p{max-width:410px;margin:14px 0 20px;color:#aebbd0;font-size:14px;line-height:1.65}
+.mrjg-hero-cta{display:inline-flex;align-items:center;gap:22px;padding:12px 17px;border:1px solid #f1d28d;border-radius:9px;background:linear-gradient(135deg,#f0cb79,#a9782b);color:#171717;font-size:11px;font-weight:1000;letter-spacing:.1em;cursor:pointer;box-shadow:0 8px 22px #d5a34a33;transition:transform .2s,filter .2s}
+.mrjg-hero-cta:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.mrjg-hero-cta span{font-size:17px}
+.mrjg-hero-visual{position:absolute;z-index:1;right:2%;top:13%;width:43%;height:72%;display:grid;place-items:center;pointer-events:none}
+.mrjg-hero-crown{position:relative;z-index:2;font-size:clamp(100px,19vw,220px);line-height:1;color:#e0b45e;text-shadow:0 0 25px #e0b45e55,0 18px 35px #000b;transform:rotate(-8deg)}
+.mrjg-hero-glow{position:absolute;width:66%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#d3a34a42 0%,#a16b2620 38%,transparent 70%);filter:blur(7px)}
+.mrjg-orbit{position:absolute;width:78%;height:38%;border:1px solid #d8b66a55;border-radius:50%;transform:rotate(-27deg)}
+.mrjg-orbit.orbit-two{width:90%;height:57%;transform:rotate(52deg);border-color:#93a5bc30}
+.mrjg-hero-side{position:absolute;right:-5px;bottom:4%;writing-mode:vertical-rl;color:#c4a56a;font-size:8px;letter-spacing:.25em}
+.mrjg-hero-stats{position:relative;z-index:2;display:flex;gap:0;width:min(460px,60%);border-top:1px solid #ffffff1c;padding-top:13px}
+.mrjg-hero-stats span{display:flex;flex-direction:column;gap:3px;min-width:100px;padding:0 22px;border-right:1px solid #ffffff1c}
+.mrjg-hero-stats span:first-child{padding-left:0}
+.mrjg-hero-stats span:last-child{border:0}
+.mrjg-hero-stats b{color:#f0cb79;font-size:19px}
+.mrjg-hero-stats small{color:#8292a8;font-size:8px;font-weight:900;letter-spacing:.16em}
+#mrjGamesScreen .mrjg-head{margin:0 0 22px;padding:13px 2px;border-bottom:1px solid #ffffff16}
+#mrjGamesScreen .mrjg-head h1{color:#f0cb79;font-size:clamp(21px,3vw,29px);letter-spacing:.025em}
+#mrjGamesScreen .mrjg-head p{font-size:12px;color:#91a0b4}
+#mrjGamesScreen .mrjg-back{border-color:#4b402a;background:#171d29;color:#e7d3a6}
+#mrjGamesScreen .mrjg-section-title{display:flex;align-items:center;gap:10px;margin:30px 0 14px;color:#f0cb79;font-size:15px;font-weight:1000;letter-spacing:.045em}
+#mrjGamesScreen .mrjg-section-title>span{display:grid;place-items:center;width:27px;height:27px;border:1px solid #8e6c32;border-radius:8px;color:#d8b66a;font-size:10px}
+#mrjGamesScreen .mrjg-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+#mrjGamesScreen .mrjg-card{position:relative;isolation:isolate;overflow:hidden;min-height:178px;padding:17px;border:1px solid #28374b;border-radius:15px;background:linear-gradient(145deg,#172336 0%,#0c1421 72%);box-shadow:0 9px 24px #0004;transition:transform .22s,border-color .22s,box-shadow .22s}
+#mrjGamesScreen .mrjg-card:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 100% 0%,rgba(212,169,87,.13),transparent 43%);opacity:.8}
+#mrjGamesScreen .mrjg-card:after{content:"";position:absolute;z-index:-1;right:-20px;bottom:-38px;width:125px;height:125px;border:1px solid #d5ad6030;border-radius:50%;box-shadow:0 0 0 15px #d5ad6008,0 0 0 31px #d5ad6005}
+#mrjGamesScreen .mrjg-card:hover{transform:translateY(-5px);border-color:#c79a49;box-shadow:0 15px 32px #0008,0 0 0 1px #c79a4922}
+#mrjGamesScreen .mrjg-card .emoji{display:grid;place-items:center;width:49px;height:49px;border:1px solid #8c6c36;border-radius:13px;background:linear-gradient(145deg,#302a20,#171d28);font-size:27px;filter:drop-shadow(0 5px 10px #0006)}
+#mrjGamesScreen .mrjg-card strong{margin-top:4px;color:#f5f6f8;font-size:15px;letter-spacing:.015em}
+#mrjGamesScreen .mrjg-card small{max-width:95%;color:#9eacc0;font-size:11px;line-height:1.55}
+#mrjGamesScreen .mrjg-tag{border-color:#725b31;background:#b78a3414;color:#e6c57f;font-size:8px;letter-spacing:.12em}
+#mrjGamesScreen #mrjgGomoku{border-color:#b38a43;background:linear-gradient(135deg,#292719,#111a27 75%);box-shadow:0 10px 28px #b68b3320}
+#mrjGamesScreen #mrjgGomoku .mrjg-tag{background:#c49a3a;color:#171717}
+#mrjGamesScreen #mrjgAriana{background:linear-gradient(145deg,#202b3a,#111824 75%)}
+#mrjGamesScreen .mrjg-play{border-color:#67512d;background:linear-gradient(145deg,#121e2e,#09111c);box-shadow:0 15px 36px #0007}
+#mrjGamesScreen .mrjg-controls button,#mrjGamesScreen .mrjg-primary{border-color:#927039;background:linear-gradient(145deg,#293346,#151d2a);color:#f5e5bf}
+#mrjGamesScreen .mrjg-primary{background:linear-gradient(145deg,#d6ad5c,#8f6426);color:#171717}
+#mrjGamesScreen .mrjg-status{color:#e5bd6d}
+#mrjGamesScreen .mrjg-note{color:#8292a8;text-align:center}
+#mrjGamesScreen .mrjg-controls:last-of-type{justify-content:center}
+@media(max-width:650px){
+ #mrjGamesScreen .mrjg-screen{padding:10px 9px 30px}
+ .mrjg-elite-hero{min-height:340px;padding:17px 16px 15px;border-radius:16px}
+ .mrjg-hero-copy{width:75%;padding:43px 0 24px}
+ .mrjg-hero-copy h1{font-size:clamp(36px,10vw,52px)}
+ .mrjg-hero-copy p{max-width:270px;font-size:12px}
+ .mrjg-hero-visual{right:-15%;top:20%;width:55%;height:55%;opacity:.72}
+ .mrjg-hero-crown{font-size:clamp(100px,29vw,155px)}
+ .mrjg-hero-side{display:none}
+ .mrjg-hero-stats{width:100%;gap:0}
+ .mrjg-hero-stats span{min-width:0;flex:1;padding:0 12px}
+ #mrjGamesScreen .mrjg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #mrjGamesScreen .mrjg-card{min-height:166px;padding:12px;border-radius:12px}
+ #mrjGamesScreen .mrjg-card .emoji{width:42px;height:42px;font-size:23px}
+ #mrjGamesScreen .mrjg-card strong{font-size:13px}
+ #mrjGamesScreen .mrjg-card small{font-size:10px}
+ #mrjGamesScreen .mrjg-section-title{font-size:12px;letter-spacing:0;gap:7px}
+}
+@media(max-width:370px){
+ .mrjg-hero-copy{width:82%}
+ .mrjg-hero-copy h1{font-size:34px}
+ .mrjg-live{font-size:8px;padding:6px 8px}
+ #mrjGamesScreen .mrjg-grid{grid-template-columns:1fr}
+ #mrjGamesScreen .mrjg-card{min-height:145px}
+}
+@media(prefers-reduced-motion:reduce){#mrjGamesScreen .mrjg-card,#mrjGamesScreen .mrjg-hero-cta{transition:none}}
+
+
+/* Step-by-step navigation: category stops -> dedicated game room -> back to hub */
+.mrjg-category-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 25px}
+.mrjg-category-nav button{display:flex;align-items:center;gap:9px;min-height:54px;padding:10px 13px;border:1px solid #39465a;border-radius:12px;background:linear-gradient(135deg,#182438,#0d1522);color:#e9edf4;text-align:left;font-size:10px;font-weight:900;letter-spacing:.06em;cursor:pointer;transition:border-color .2s,transform .2s,background .2s}
+.mrjg-category-nav button:hover{border-color:#d6ad5c;transform:translateY(-2px);background:linear-gradient(135deg,#292a26,#111b2a)}
+.mrjg-category-nav button span{font-size:19px}
+.mrjg-category-nav button b{margin-left:auto;color:#e2b75f;font-size:16px}
+.mrjg-in-game .mrjg-elite-hero,.mrjg-in-game .mrjg-head,.mrjg-in-game .mrjg-category-nav,.mrjg-in-game .mrjg-section-title,.mrjg-in-game .mrjg-grid,.mrjg-in-game .mrjg-controls,.mrjg-in-game .mrjg-note{display:none!important}
+.mrjg-in-game .mrjg-play{display:block!important;min-height:70vh;margin:0;padding:clamp(15px,3vw,30px);border:1px solid #8c6a35;border-radius:18px;background:radial-gradient(ellipse at 85% 0%,#b58a3a18,transparent 35%),linear-gradient(145deg,#111c2c,#080e18);box-shadow:0 20px 55px #0008;animation:mrjgRouteIn .24s ease-out}
+.mrjg-route-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:23px;padding-bottom:14px;border-bottom:1px solid #ffffff1c}
+.mrjg-route-top button{padding:10px 13px;border:1px solid #8c6b35;border-radius:9px;background:#252b34;color:#f2d18c;font-size:10px;font-weight:900;letter-spacing:.08em;cursor:pointer}
+.mrjg-route-top span{color:#8595aa;font-size:9px;font-weight:900;letter-spacing:.16em}
+.mrjg-route-top span b{color:#e4b85f}
+.mrjg-in-game .mrjg-play>h2{margin:0 0 15px;color:#f0cb79;font-size:clamp(23px,4vw,34px)}
+@keyframes mrjgRouteIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.mrjg-category-nav{grid-template-columns:1fr;gap:7px;margin-bottom:19px}.mrjg-category-nav button{min-height:46px}.mrjg-in-game .mrjg-play{min-height:75vh;padding:13px;border-radius:13px}.mrjg-route-top span{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.mrjg-in-game .mrjg-play{animation:none}}
+
+/* Keep in-game controls visible; hide only the hub navigation. */
+.mrjg-in-game .mrjg-play .mrjg-controls{display:flex!important;}
