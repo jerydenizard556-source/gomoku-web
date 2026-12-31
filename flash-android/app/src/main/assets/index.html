@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Flash Den Games</title>
+<link rel="stylesheet" href="games.css">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<main id="mrjGamesScreen" class="screen active mrjg-screen">
+<header class="native-header" id="nativeHeader">
+<div class="brand"><span class="bolt">ϟ</span><div>FLASH<span> DEN GAMES</span></div></div>
+<select id="lang" aria-label="Langue"><option value="fr">FR</option><option value="ht">HT</option><option value="en">EN</option><option value="es">ES</option><option value="pt">PT</option></select>
+</header>
+<section id="home" class="home">
+<div class="hero">
+<div class="hero-graphic" aria-hidden="true"><div class="halo"></div><div class="mini-board"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="hero-piece white"></span><span class="hero-piece black"></span></div>
+<div class="hero-content"><span class="eyebrow" data-label="edition"></span><h1 data-label="welcome"></h1><p data-label="intro"></p><button id="heroPlay" data-label="play"></button></div>
+</div>
+<div class="section-heading" id="gamesList"><h2 data-label="games"></h2><span data-label="offline"></span></div>
+<div class="native-grid" id="nativeGames"></div>
+<div class="settings"><button id="privacy" hidden data-label="privacy"></button><p id="adStatus" aria-live="polite"></p><p data-label="test"></p></div>
+</section>
+<section id="mrjgPlayArea" class="mrjg-play" hidden></section>
+<div id="mrjgStatus" class="mrjg-status" aria-live="polite"></div>
+</main>
+<script src="localization.js"></script>
+<script src="games.js"></script>
+</body>
+</html>
