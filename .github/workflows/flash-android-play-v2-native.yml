@@ -1,0 +1,74 @@
+name: Flash Den Games Play v2 native validation
+on:
+  push:
+    branches: [android-flash-play-v2]
+    paths: ['.github/workflows/flash-android-play-v2-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Generate bundled Flash interface
+        run: |
+          python3 flash-android-play-v2/tests/prepare_web.py . flash-android-play-v2/app/src/main/assets/web
+          node --check flash-android-play-v2/app/src/main/assets/web/games.js
+          node --check flash-android-play-v2/app/src/main/assets/web/flash-localization-v2.js
+          mkdir -p /tmp/flash-policy
+          javac -d /tmp/flash-policy flash-android-play-v2/app/src/main/java/com/flashdengames/app/OriginPolicy.java flash-android-play-v2/tests/OriginPolicyTest.java
+          java -cp /tmp/flash-policy com.flashdengames.app.OriginPolicyTest
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+          log-accepted-android-sdk-licenses: false
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Build actual unsigned update bundle
+        working-directory: flash-android-play-v2
+        run: gradle --no-daemon :app:assembleDebug :app:bundleRelease :app:assembleDebugAndroidTest
+      - name: Upload unsigned Play update
+        uses: actions/upload-artifact@v4
+        with:
+          name: flash-den-games-play-v2-unsigned
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            flash-android-play-v2/app/build/outputs/bundle/release/app-release.aab
+            flash-android-play-v2/app/build/outputs/apk/debug/app-debug.apk
+      - name: Check emulator availability
+        id: kvm
+        run: |
+          if [ -e /dev/kvm ]; then
+            sudo chmod a+rw /dev/kvm
+            if [ -w /dev/kvm ]; then echo "available=true" >> "$GITHUB_OUTPUT"; else echo "available=false" >> "$GITHUB_OUTPUT"; fi
+          else echo "available=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Test bundled UI on actual Android emulator
+        if: steps.kvm.outputs.available == 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash flash-android-play-v2/tests/run-device-validation.sh
+      - name: Upload QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flash-play-v2-native-evidence
+          if-no-files-found: ignore
+          retention-days: 7
+          path: |
+            flash-android-play-v2/device-evidence/
