@@ -36,7 +36,16 @@ public final class PreviewSmokeInstrumentation extends Instrumentation {
             activity=startActivitySync(intent);
             runOnMainSync(()->web=findWebView(activity.getWindow().getDecorView()));
             require(web!=null,"Android WebView absent");
-            await("Landing screen","document.readyState==='complete' && document.querySelector('#landingScreen.active')!==null && document.querySelectorAll('#landingScreen .fp-card').length>=12",50);
+            // Retry once via the actual native retry button if the first connection fails.
+            try {
+                await("Landing screen","document.readyState==='complete' && document.querySelector('#landingScreen.active')!==null && document.querySelectorAll('#landingScreen .fp-card').length>=12",45);
+            } catch(AssertionError first) {
+                runOnMainSync(()->{
+                    android.widget.Button retry=findVisibleRetry(activity.getWindow().getDecorView());
+                    if(retry!=null)retry.performClick();
+                });
+                await("Landing screen after retry","document.readyState==='complete' && document.querySelector('#landingScreen.active')!==null && document.querySelectorAll('#landingScreen .fp-card').length>=12",45);
+            }
             await("Real production URL","location.origin==='https://mrjerygomoku.vercel.app'",5);
             await("Mobile layout","innerWidth<=600 && document.documentElement.scrollWidth<=innerWidth+4",10);
             record("Live landing, game catalog and mobile width");
@@ -101,6 +110,12 @@ public final class PreviewSmokeInstrumentation extends Instrumentation {
     }
     private void require(boolean ok,String message) { if(!ok)throw new AssertionError(message); }
     private void record(String message){passed.add(message);Log.i("FlashPreviewQA","PASS "+message);}
+    private android.widget.Button findVisibleRetry(View v){
+        if(v.getVisibility()!=View.VISIBLE)return null;
+        if(v instanceof android.widget.Button && ((android.widget.Button)v).getText().toString().equals("Eseye ankò"))return (android.widget.Button)v;
+        if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++){android.widget.Button b=findVisibleRetry(g.getChildAt(i));if(b!=null)return b;}}
+        return null;
+    }
     private WebView findWebView(View v){
         if(v instanceof WebView)return (WebView)v;
         if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++){WebView found=findWebView(g.getChildAt(i));if(found!=null)return found;}}

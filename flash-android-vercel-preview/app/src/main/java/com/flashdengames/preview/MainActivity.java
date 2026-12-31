@@ -86,11 +86,16 @@ public final class MainActivity extends Activity {
                 if(mediaRequest!=null && !OriginPolicy.trusted(url)) denyMedia();
             }
             @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e) {
-                if(r.isForMainFrame() && OriginPolicy.trusted(r.getUrl().toString())) showConnectionError(r.getUrl().toString());
+                if(r.isForMainFrame() && OriginPolicy.trusted(r.getUrl().toString())) {
+                    android.util.Log.w("FlashPreviewNetwork","Main-frame WebView error code="+e.getErrorCode()+" description="+e.getDescription());
+                    showConnectionError(r.getUrl().toString());
+                }
             }
             @Override public void onReceivedHttpError(WebView v,WebResourceRequest r,WebResourceResponse e) {
-                if(r.isForMainFrame() && e.getStatusCode()>=500 && OriginPolicy.trusted(r.getUrl().toString()))
+                if(r.isForMainFrame() && e.getStatusCode()>=500 && OriginPolicy.trusted(r.getUrl().toString())) {
+                    android.util.Log.w("FlashPreviewNetwork","Main-frame server status="+e.getStatusCode());
                     showConnectionError(r.getUrl().toString());
+                }
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
