@@ -22,6 +22,15 @@ public final class OriginPolicyTest {
   check(!OriginPolicy.remote("http://images.unsplash.com/photo-x","GET"));
   check(!OriginPolicy.remote("https://images.unsplash.com:123/photo-x","GET"));
   check(!OriginPolicy.remote("https://images.unsplash.com@evil.test/photo-x","GET"));
-  System.out.println("20 Android origin/route isolation checks passed");
+  String c="https://mr-jery-control-center.onrender.com";
+  check(OriginPolicy.remote(c+"/premium/my-status","GET"));
+  check(OriginPolicy.remote(c+"/premium/my-status","OPTIONS"));
+  check(!OriginPolicy.remote(c+"/premium/my-status","POST"));
+  check(!OriginPolicy.remote(c+"/premium/request","POST"));
+  check(!OriginPolicy.remote(c+"/internal/premium/activate","POST"));
+  check(!OriginPolicy.remote(c+"/premium/my-status?user_id=123","GET"));
+  check(!OriginPolicy.remote(c+"/admin/premium/manual","POST"));
+  check(OriginPolicy.asset(h+"/premium-status.js","GET").equals("premium-status.js"));
+  System.out.println("28 Android origin/route isolation checks passed");
  }
 }

@@ -1,12 +1,12 @@
 """Derive the Android free-play UI from the pinned Flash production source.
-No production modifications; all financial features are absent from the Android UI.
+No production modifications; Premium is read-only and payment features are absent.
 """
 import argparse, pathlib, re, shutil
 from html.parser import HTMLParser
 
 REMOVED_IDS={
- "walletTopBtn","premiumTopBtn","dashboardBetCard","dashboardTournamentCard","walletBtn","premiumBtn",
- "flashParyajScreen","walletScreen","premiumScreen","tournamentScreen","flash-paryaj-public-script",
+ "walletTopBtn","dashboardBetCard","dashboardTournamentCard","walletBtn",
+ "flashParyajScreen","walletScreen","tournamentScreen","flash-paryaj-public-script",
  "tranzakCardModal","fxTournamentTile","fxPrizeTile",
 }
 class StripFinancialUI(HTMLParser):
@@ -34,7 +34,7 @@ class StripFinancialUI(HTMLParser):
    break
  def result(self):
   self.feed(self.s)
-  assert {"walletScreen","premiumScreen","tournamentScreen","flashParyajScreen","flash-paryaj-public-script","tranzakCardModal"}<=self.seen
+  assert {"walletScreen","tournamentScreen","flashParyajScreen","flash-paryaj-public-script","tranzakCardModal"}<=self.seen
   s=self.s
   merged=[]
   for start,end in sorted(self.spans):
@@ -47,7 +47,7 @@ def once(s,old,new):
  assert s.count(old)==1, f"Expected exactly one match: {old[:100]}"
  return s.replace(old,new,1)
 
-CSP="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://images.unsplash.com; media-src 'self' blob: data:; font-src 'self' data:; connect-src wss://gomoku-server-5h60.onrender.com https://mrjerygomoku.vercel.app/api/flash-ai-eligibility; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'"
+CSP="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://images.unsplash.com; media-src 'self' blob: data:; font-src 'self' data:; connect-src wss://gomoku-server-5h60.onrender.com https://mrjerygomoku.vercel.app/api/flash-ai-eligibility https://mr-jery-control-center.onrender.com/premium/my-status; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'"
 GUARD="""// Free-play Android edition: restrict the protocol to known ordinary game/account actions.
 const flashPlayActions=new Set('camera_join camera_leave camera_signal cancel_match change_username chat create find_match invite_player invite_response join leaderboard leave_match live_matches login logout_session match_history move online_players password_reset_confirm password_reset_request reconnect register rematch_request rematch_response reset restore_session room_reaction stop_watching support_age_confirm support_ai_chat support_ai_status support_history support_submit undo_request undo_response update_avatar voice_join voice_leave voice_mute voice_signal watch mopyon_live_matches mopyon_watch championship_list championship_detail championship_chat_history championship_join championship_launch championship_chat championship_match_start championship_create'.split(' '));
 function flashPlayGuardSocket(s){
@@ -63,7 +63,44 @@ function flashPlayGuardSocket(s){
 """
 def prepare(root,out,check_assets=True):
  s=(root/'index.html').read_text()
+ # Replace original Premium purchase surface in full, before stripping financial UI.
+ a=s.index('<section id="premiumScreen"');b=s.index('</section>',a)+len('</section>')
+ s=s[:a]+'''<section id="premiumScreen" class="screen premium-page">
+ <div class="premium-heading">
+  <span class="premium-crown" aria-hidden="true">♛</span>
+  <p class="premium-kicker">FLASH MEMBERSHIP</p>
+  <h1>Flash <em>Premium</em></h1>
+  <p class="premium-intro" id="flashPremiumIntro" data-i18n="premiumReadOnlyIntro"></p>
+ </div>
+ <div class="premium-checkout wallet-box flash-premium-membership">
+  <h2 id="flashPremiumHeading" data-i18n="premiumReadOnlyHeading"></h2>
+  <p id="flashPremiumState" role="status" aria-live="polite" data-i18n="premiumReadOnlyState"></p>
+  <div id="flashPremiumDetails" hidden><strong id="flashPremiumPlan"></strong><p id="flashPremiumExpiry" data-i18n="premiumReadOnlyExpiry"></p></div>
+  <button id="flashPremiumRefresh" class="primary-pay premium-submit" type="button" data-i18n="premiumReadOnlyRefresh"></button>
+ </div>
+ <button class="back-button" id="premiumBack" type="button" data-i18n="premiumReadOnlyBack">←</button>
+ </section>
+ <style>
+ #flashPremiumDetails[hidden],#flashPremiumBadge[hidden]{display:none!important}
+ .flash-premium-membership #flashPremiumState{font-size:15px;color:#c8d4e3;margin:18px 0}
+ .flash-premium-membership #flashPremiumState[data-kind="active"]{color:#86efac}
+ .flash-premium-membership #flashPremiumState[data-kind="error"]{color:#fca5a5}
+ #flashPremiumPlan{font-size:30px;letter-spacing:2px;color:#f4d57e}
+ #flashPremiumExpiry{font-size:14px;color:#c8d4e3}
+ #flashPremiumBadge{color:#f4d57e;font-size:11px;letter-spacing:.4px;font-weight:800}
+ </style>'''+s[b:]
+ s=once(s,'<small>Chwazi oswa jere abònman Premium ou.</small>','<small id="flashPremiumCardStatus" data-i18n="premiumReadOnlyCard">Premium</small>')
+ s=once(s,'<small id="dashboardLevel">Niveau 1</small>','<small id="dashboardLevel">Niveau 1</small><small id="flashPremiumBadge" hidden></small>')
  s=StripFinancialUI(s).result()
+ # Remove original top click listener; new isolated membership JS owns both entry points.
+ a=s.index("document.getElementById('premiumTopBtn')?.addEventListener")
+ b=s.index("document.getElementById('premiumBack')",a)
+ s=s[:a]+s[b:]
+ s=once(s,'function updateAccountDisplay() {','function updateAccountDisplay() {\n    if(!accountConnected)window.flashPremiumReset?.();')
+ s=once(s,'target.classList.add("active");','target.classList.add("active");\n        if(id==="premiumScreen")window.flashPremiumRefresh?.(true);\n        else if(id==="accountMenuScreen")window.flashPremiumRefresh?.();')
+ anchor="window.FlashGameI18n?.setLanguage(lang);"
+ s=once(s,anchor,anchor+"window.flashPremiumPaint?.();")
+
  # The pinned source references a missing legacy SVG; use the existing owner-supplied hero.
  if not (root/'assets/gomoku-arena-hero.svg').is_file():s=s.replace('/assets/gomoku-arena-hero.svg','/flash-hero.webp')
  s=once(s,'<head>','<head>\n<meta http-equiv="Content-Security-Policy" content="'+CSP+'">')
@@ -71,7 +108,7 @@ def prepare(root,out,check_assets=True):
  # The direct Challenge card previously led to Wallet; use the existing free-game invitation flow.
  s=once(s,"document.getElementById('dashboardChallengeCard')?.addEventListener('click',openWalletFromDashboard);","document.getElementById('dashboardChallengeCard')?.addEventListener('click',()=>document.getElementById('accountOnlineBtn')?.click());")
  s=once(s,'function showScreen(id) {','''function showScreen(id) {
-    if(["walletScreen","premiumScreen","flashParyajScreen","tournamentScreen"].includes(id)) id=accountConnected?"accountMenuScreen":"landingScreen";''')
+    if(["walletScreen","flashParyajScreen","tournamentScreen"].includes(id)) id=accountConnected?"accountMenuScreen":"landingScreen";''')
  s=once(s,'socket = new WebSocket(SERVER_URL);','socket = flashPlayGuardSocket(new WebSocket(SERVER_URL));')
  # Completely remove the original Wallet API, Tranzak SDK and checkout implementation.
  a=s.index('/* ==================================================\n   Flash Wallet')
@@ -91,11 +128,17 @@ async function walletRequest(){throw new Error("Unavailable in the Android free-
  # Remove payment call sites from DOM and ensure accidental actions cannot navigate.
  assert 'https://mr-jery-wallet.onrender.com' not in s
  assert 'api.tranzak.co/js' not in s
+ assert 'id="premiumScreen"' in s and 'id="premiumTopBtn"' in s and 'id="premiumBtn"' in s
+ for identifier in ['walletPremiumPlan','walletPremiumMethod','walletPremiumProof','walletPremiumSubmit','walletPremiumPreview']:
+  assert not re.search(r'\bid=["\x27]'+identifier+r'["\x27]',s)
+ assert 'data-premium-plan' not in s
+ s=once(s,'</body>','<script src="/premium-status.js"></script></body>')
  for i in REMOVED_IDS:assert not re.search(r'\bid=["\']'+re.escape(i)+r'["\']',s)
  assert not re.search(r'id=["\']dashboardDeposit',s)
  assert 'flashPlayGuardSocket(new WebSocket(SERVER_URL))' in s
  out.mkdir(parents=True,exist_ok=True)
  (out/'index.html').write_text(s)
+ shutil.copyfile(pathlib.Path(__file__).with_name('premium-status.js'),out/'premium-status.js')
  for name in ('games.js','games.css','flash-universe.css','flash-localization-v2.js'):
   shutil.copyfile(root/name,out/name)
  # Bundle the owner's original referenced artwork, never substitute new graphics.

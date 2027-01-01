@@ -86,7 +86,7 @@ public final class MainActivity extends Activity {
                             file.endsWith(".webp")?null:"UTF-8",stream);
                     } catch(java.io.IOException ex){return blocked(404,"Missing asset");}
                 }
-                // Only the existing, narrowly scoped AI eligibility endpoint and public avatar images.
+                // Only read-only membership status, AI eligibility endpoint and public avatar images.
                 if(!r.isForMainFrame() && OriginPolicy.remote(url,r.getMethod()))return null;
                 return blocked(403,"Blocked");
             }
@@ -217,7 +217,7 @@ public final class MainActivity extends Activity {
         // Delegate only to the page's own existing Back button on the verified origin.
         final WebView current=web;
         if(current==null || !OriginPolicy.entry(current.getUrl())) { browserBack(); return; }
-        current.evaluateJavascript("(function(){var b=document.querySelector('#accountScreen.active #accountBack,#aboutScreen.active #aboutBack,#onlineScreen.active #onlineBack,#waitingRoomScreen.active #waitingBack,#spectatorScreen.active #spectatorBack,#rankingScreen.active #rankingBack,#profileScreen.active #profileBack,#settingsScreen.active #settingsBack,#robotScreen.active #robotBack,#localScreen.active #localBack,#mrjGamesScreen.active #mrjgBackTop,#championshipScreen.active #championshipBack,#flashSupportScreen.active #flashSupportBack');"
+        current.evaluateJavascript("(function(){var b=document.querySelector('#accountScreen.active #accountBack,#aboutScreen.active #aboutBack,#onlineScreen.active #onlineBack,#waitingRoomScreen.active #waitingBack,#spectatorScreen.active #spectatorBack,#rankingScreen.active #rankingBack,#profileScreen.active #profileBack,#premiumScreen.active #premiumBack,#settingsScreen.active #settingsBack,#robotScreen.active #robotBack,#localScreen.active #localBack,#mrjGamesScreen.active #mrjgBackTop,#championshipScreen.active #championshipBack,#flashSupportScreen.active #flashSupportBack');"
                 +"if(document.querySelector('#onlineGameScreen.active'))return true;if(b && b.getClientRects().length){b.click();return true;}return false;})()", value -> {
             if(web!=current || isFinishing() || isDestroyed())return;
             if(!"true".equals(value))browserBack();

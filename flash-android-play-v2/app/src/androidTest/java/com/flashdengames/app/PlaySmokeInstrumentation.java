@@ -95,8 +95,28 @@ public final class PlaySmokeInstrumentation extends Instrumentation {
 
             // The test returns to the bundled home page without storing any account data.
             screenshot("flash-preview-final.jpg");
-            require("true".equals(js("['walletScreen','premiumScreen','flashParyajScreen','tournamentScreen'].every(id=>!document.getElementById(id))")),"Restricted screens absent");
-            record("Financial screens absent");
+            require("true".equals(js("['walletScreen','flashParyajScreen','tournamentScreen','walletPremiumSubmit','walletPremiumMethod','walletPremiumPlan'].every(id=>!document.getElementById(id))")),"Restricted screens absent");
+            record("Financial and external checkout screens absent");
+            // Synthetic session and mocked status endpoint ONLY. No real network account or payment.
+            require("true".equals(js("(function(){window.qaOldFetch=window.fetch;window.qaStatus={ok:true,premium:true,premium_type:'pro',expires_at:new Date(Date.now()+86400000).toISOString()};window.qaCalls=0;window.fetch=(url,opts)=>{if(url==='https://mr-jery-control-center.onrender.com/premium/my-status'){if(opts.method!=='GET'||opts.headers['X-Account-Token']!=='qa-token-no-production'||opts.redirect!=='error'||opts.credentials!=='omit')throw Error('Invalid membership request');window.qaCalls++;return Promise.resolve({ok:true,json:()=>Promise.resolve(window.qaStatus)});}return window.qaOldFetch(url,opts);};currentPlayerId=1;currentUsername='QA';accountToken='qa-token-no-production';accountConnected=true;showScreen('accountMenuScreen');return true;})()")),"Set isolated membership fixture");
+            click("#premiumBtn");
+            await("Premium route and active Pro",active("premiumScreen")+" && document.querySelector('#flashPremiumState').dataset.kind==='active' && document.querySelector('#flashPremiumPlan').textContent==='PRO' && window.qaCalls>0",10);
+            require("true".equals(js("document.querySelector('#flashPremiumExpiry').textContent.length>10 && !document.querySelector('#flashPremiumDetails').hidden")),"Membership expiry displayed");
+            screenshot("flash-preview-premium.jpg");
+            js("window.qaStatus={ok:true,premium:false};true");
+            click("#flashPremiumRefresh");
+            await("Free account","document.querySelector('#flashPremiumState').dataset.kind==='free' && document.querySelector('#flashPremiumDetails').hidden",10);
+            js("window.qaStatus={ok:true,premium:true,premium_type:'elite',expires_at:'2001-01-01T00:00:00Z'};true");
+            click("#flashPremiumRefresh");
+            await("Expired entitlement rejected","document.querySelector('#flashPremiumState').dataset.kind==='error' && document.querySelector('#flashPremiumDetails').hidden",10);
+            js("window.qaStatus={ok:true,premium:true,premium_type:'starter',expires_at:new Date(Date.now()+86400000).toISOString()};true");
+            click("#flashPremiumRefresh");
+            await("Starter active","document.querySelector('#flashPremiumPlan').textContent==='STARTER'",10);
+            nativeBack();
+            await("Native back from Premium",active("accountMenuScreen"),10);
+            js("(function(){accountConnected=false;currentPlayerId=null;currentUsername=null;accountToken=null;window.fetch=window.qaOldFetch;window.flashPremiumReset();showScreen('landingScreen');return true;})()");
+            await("Membership cleared on logout","document.querySelector('#flashPremiumBadge').hidden && document.querySelector('#flashPremiumDetails').hidden",10);
+            record("Premium read-only navigation, authenticated request shape, active plans, expiry, inactive state, invalid expiry rejection and logout clearing (mocked responses)");
             report.putString("flash_validation","PASS");
             code=Activity.RESULT_OK;
         } catch(Throwable e) {
