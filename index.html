@@ -3574,7 +3574,7 @@ td, th { overflow-wrap: anywhere; }
       <section class="fla-feature" aria-labelledby="rankingPodiumTitle"><div class="fla-section-head"><h2 id="rankingPodiumTitle">Pi bon jwè yo</h2><span>TOP 3</span></div><div class="fla-champion-layout" id="rankingPodium" aria-live="polite"><div class="fla-empty">Ap chaje klasman an...</div></div></section>
       <section class="fla-board" aria-labelledby="rankingListTitle"><div class="fla-board-head"><div><h2 id="rankingListTitle">Klasman jwè yo</h2><p id="rankingMeta" role="status">Ap chaje done yo...</p></div><label class="fla-search"><span class="fla-search-icon" aria-hidden="true"></span><input id="rankingSearch" type="search" placeholder="Chèche yon jwè…" autocomplete="off" aria-label="Chèche yon jwè"></label></div><div id="rankingTable"><div class="fla-empty">Ap chaje klasman an...</div></div></section>
       <details class="fla-guide" id="flashRankGuide"><summary>Gade tout grad Flash yo</summary><h3>7 grad pèfòmans · Rating Elo</h3><div id="flashRankGradeGuide" class="flash-guide-grid"></div><p>Grad yo ka monte oswa desann selon pwen ELO ou.</p></details>
-      <p class="fla-note">Pwen ELO monte oswa bese selon rezilta ak fòs advèsè a. Klasman jeneral la pa reset; klasman chak mwa ak semèn apa. ~ : rating pwovizwa (mwens pase 20 match ofisyèl).</p>
+      <p class="fla-note">Chak manch ki fini konte tousuit nan klasman an epi ajiste pwen ELO selon rezilta ak fòs advèsè a, san tann seri a fini. Klasman jeneral la pa reset; klasman chak mwa ak semèn apa. ~ : rating pwovizwa (mwens pase 20 manch ofisyèl), men jwè a toujou klase.</p>
     </div>
   </div>
 </section>
@@ -4507,7 +4507,7 @@ td, th { overflow-wrap: anywhere; }
 
 </div>
 
-<script id="flash-game-localization" src="/flash-localization-v2.js?v=20261230-2"></script>
+<script id="flash-game-localization" src="/flash-localization-v2.js?v=20270101-1"></script>
 <script src="/games.js?v=invite-busy-1"></script>
 <script>
 
@@ -11227,7 +11227,7 @@ function renderFilteredLeaderboard(){
   table.innerHTML=filtered.length?'<table class="fla-table" aria-label="Klasman jwè yo"><thead><tr><th scope="col">Rang</th><th scope="col">Jwè</th><th scope="col">Pwen ELO</th><th scope="col">Match</th><th scope="col">Viktwa</th><th scope="col">Defèt</th><th scope="col">Nil</th><th scope="col">Viktwa %</th></tr></thead><tbody>'+filtered.map(({p,i})=>{
     const current=String(p.player_id)===String(currentPlayerId),rate=Number(p.win_rate||0),safeRate=Number.isFinite(rate)?rate:0,track=Math.max(0,Math.min(100,safeRate));
     return '<tr class="'+(current?"is-you":"")+'"><td class="fla-row-rank '+(i<3?"top":"")+'">#'+(i+1)+'</td><td>'+arenaRankingPerson(p,true)+'</td>'+stat("ELO",p.points,"fla-row-points")+stat("Match",p.matches_played)+stat("Viktwa",p.wins,"fla-wins")+stat("Defèt",p.losses,"fla-losses")+stat("Nil",p.draws)+'<td class="fla-rate"><span class="fla-mobile-label">Viktwa %</span>'+safeRate.toFixed(1)+'%<span class="fla-rate-track" aria-hidden="true"><i style="width:'+track+'%"></i></span></td></tr>';
-  }).join("")+'</tbody></table>':'<div class="fla-empty">'+(search?"Pa jwenn jwè sa a.":"Pa gen rezilta pou peryòd sa a ankò. Jwe kèk match pou antre nan klasman an.")+'</div>';
+  }).join("")+'</tbody></table>':'<div class="fla-empty">'+(search?"Pa jwenn jwè sa a.":"Pa gen rezilta pou peryòd sa a ankò. Fini premye manch ofisyèl ou pou antre nan klasman an.")+'</div>';
 }
 document.getElementById("rankingBack")?.addEventListener("click",showAccountMenu);
 document.getElementById("rankingRefresh")?.addEventListener("click",()=>loadPlayerLeaderboard(leaderboardPeriod));
